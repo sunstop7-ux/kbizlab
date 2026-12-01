@@ -53,11 +53,17 @@ async def run():
         await pg.goto(BASE + "/", wait_until="networkidle")
         await pg.wait_for_timeout(400)
 
+        # header nav with family pill
+        await pg.screenshot(path=f"{OUT}/{TAG}-pc-nav-family-btn.png", clip={"x": 0, "y": 0, "width": 1440, "height": 90})
+
         # footer button visible & click
-        await pg.evaluate("() => document.querySelector('.site-footer').scrollIntoView({block:'end'})")
-        await pg.wait_for_timeout(700)
+        await pg.evaluate("() => {document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0, document.body.scrollHeight);}")
+        await pg.wait_for_timeout(900)
         footer_box = await pg.evaluate("""() => { const b=document.querySelector('.footer__family'); const r=b.getBoundingClientRect(); return {w:Math.round(r.width),h:Math.round(r.height),text:b.innerText.replace(/\\n/g,' | ')}; }""")
         await pg.screenshot(path=f"{OUT}/{TAG}-pc-footer-family-strip.png")
+        foot_el = await pg.query_selector(".site-footer")
+        if foot_el:
+            await foot_el.screenshot(path=f"{OUT}/{TAG}-pc-footer-full.png")
         await pg.click(".footer__family [data-family-open]")
         await pg.wait_for_timeout(600)
         s = await collect(pg, errs)
@@ -115,8 +121,8 @@ async def run():
         sub = {}
         for page in ["education.html", "books.html", "privacy.html"]:
             await pg.goto(BASE + "/" + page, wait_until="networkidle")
-            await pg.evaluate("() => document.querySelector('.site-footer').scrollIntoView({block:'end'})")
-            await pg.wait_for_timeout(400)
+            await pg.evaluate("() => {document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0, document.body.scrollHeight);}")
+            await pg.wait_for_timeout(600)
             btn = await pg.query_selector(".footer__family [data-family-open]")
             opened = False
             n = 0
@@ -167,8 +173,8 @@ async def run():
         await mp.wait_for_timeout(400)
         mclose = await mp.evaluate("() => ({open: document.getElementById('family-modal').classList.contains('is-open'), ov: document.body.style.overflow, nav: document.body.classList.contains('nav-open')})")
         # footer button on mobile
-        await mp.evaluate("() => document.querySelector('.site-footer').scrollIntoView({block:'end'})")
-        await mp.wait_for_timeout(500)
+        await mp.evaluate("() => {document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0, document.body.scrollHeight);}")
+        await mp.wait_for_timeout(800)
         await mp.screenshot(path=f"{OUT}/{TAG}-mobile-footer-family-strip.png")
         await mp.tap(".footer__family [data-family-open]")
         await mp.wait_for_timeout(600)
@@ -187,8 +193,8 @@ async def run():
         s3 = await b.new_context(viewport={"width": 360, "height": 780}, device_scale_factor=2, is_mobile=True, has_touch=True)
         sp = await s3.new_page()
         await sp.goto(BASE + "/", wait_until="networkidle")
-        await sp.evaluate("() => document.querySelector('.site-footer').scrollIntoView({block:'end'})")
-        await sp.wait_for_timeout(400)
+        await sp.evaluate("() => {document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0, document.body.scrollHeight);}")
+        await sp.wait_for_timeout(700)
         await sp.tap(".footer__family [data-family-open]")
         await sp.wait_for_timeout(500)
         res["mobile360"] = {"overflow": await sp.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth"),

@@ -117,6 +117,14 @@ ul,ol{margin:0;padding:0;list-style:none}
   transition:color .18s,background .18s;white-space:nowrap;
 }
 .nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav__family{
+  display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:7px 12px 7px 14px;border-radius:999px;
+  border:1px solid rgba(226,210,174,.45);color:var(--gold-soft);font-size:12.8px;font-weight:700;letter-spacing:-.01em;
+  white-space:nowrap;transition:background .18s,border-color .18s,color .18s;
+}
+.nav__family:hover{background:rgba(209,183,134,.16);border-color:var(--gold);color:#FCF8EE}
+.nav__family i{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#102447;font-style:normal;font-size:11px;line-height:1;font-weight:700}
+@media (max-width:1240px){.nav__family{display:none}}
 .header-actions{display:flex;align-items:center;gap:10px}
 .header-phone{font-size:14px;font-weight:700;color:#F7F3E9;letter-spacing:.01em}
 .header-phone span{color:var(--gold-soft);font-size:11px;display:block;letter-spacing:.14em;font-weight:600}
@@ -761,7 +769,9 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
   .family-modal{padding:0;align-items:flex-end}
   .family-modal__panel{max-height:93vh;width:100%;border-radius:20px 20px 0 0}
   .family-grid{grid-template-columns:1fr}
-  .family-modal__lead{font-size:13px;padding-right:44px}
+  .family-modal__head{padding:20px 20px 16px}
+  .family-modal__title{font-size:22px;margin-top:6px}
+  .family-modal__lead{font-size:12.5px;line-height:1.6;margin-top:8px;padding-right:40px}
   .family-card{padding:18px}
   .footer__family{padding:18px;gap:14px}
   .footer__family .family-btn{width:100%;justify-content:center}

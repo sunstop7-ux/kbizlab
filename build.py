@@ -11,7 +11,7 @@ import html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://sunstop7-ux.github.io/kbizlab"
-ASSET_VER = "20261201k"
+ASSET_VER = "20261201l"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -51,7 +51,7 @@ FAMILY_SITES = [
          url="https://c894fa7e-cb90-431e-ae0a-0114f4b772b9.vip.gensparksite.com/",
          label="vip.gensparksite.com"),
     dict(no="03",
-         name="강민수 프로필 · 법인컨설턴트·작가",
+         name="강민수 프로필 · 법인컨설턴트",
          desc="법인컨설턴트이자 작가인 강민수 소개와 AGI 시대에 기업이 준비할 6가지 경영 과제",
          url="https://kbizlab-minsu-kang.sunstop7.chatgpt.site/",
          label="kbizlab-minsu-kang.sunstop7.chatgpt.site"),
@@ -1202,7 +1202,7 @@ def family_modal_html():
       <div class="family-grid">{cards}</div>
     </div>
     <div class="family-modal__foot">
-      <p>각 사이트는 새 탭에서 열립니다 · 문의 {TEL} · {MAIL}</p>
+      <p>각 사이트는 새 탭에서 열립니다 · 문의 {TEL}</p>
     </div>
   </div>
 </div>"""
@@ -1376,6 +1376,8 @@ def header_html(root=""):
            ("process", "진행 과정"), ("ceo", "대표 소개"), ("books", "저서·강의"),
            ("youtube", "유튜브"), ("reviews", "후기")]
     links = "".join(f'<a href="{root}#{k}">{v}</a>' for k, v in nav)
+    links += ('<button type="button" class="nav__family" data-family-open aria-haspopup="dialog" '
+              'aria-controls="family-modal">패밀리 사이트<i aria-hidden="true">+</i></button>')
     mob = "".join(f'<a href="{root}#{k}">{v}<span>0{i+1}</span></a>' for i, (k, v) in enumerate(nav))
     return f"""<a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
@@ -1443,7 +1445,7 @@ def footer_html():
     <div class="footer__family">
       <div class="footer__family-text">
         <p class="footer__family-kicker">Family Sites</p>
-        <p>KbizLab의 다른 사이트 — 홈페이지 · 프로필 · 저서 · 자료실을 한 창에서 확인하세요.</p>
+        <p>홈페이지 · 프로필 · 저서 · 자료실을 한 창에서 확인하세요.</p>
       </div>
       {family_btn("family-btn", "패밀리 사이트")}
     </div>
