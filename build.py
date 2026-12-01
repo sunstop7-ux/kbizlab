@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261201p"
+ASSET_VER = "20261201q"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -71,7 +71,29 @@ FAMILY_SITES = [
          label="sunstop7-ux.github.io/kbizlab-books"),
 ]
 
+# ---------------------------------------------------------------------------
+# 유료회원존(컨설팅툴) — /members/ 페이지의 툴 카드 목록.
+# 추가할 때는 아래 dict 를 한 줄 더 넣고 python3 build.py 실행.
+#   no    : 카드 번호
+#   name  : 툴 이름
+#   sub   : 이름 아래 작은 표기(운영 주체)
+#   desc  : 카드 설명 — 확인된 내용만 적는다.
+#   url   : 실제 주소(새 창으로 열림)
+#   label : 카드에 표시할 도메인
+#   tags  : 이용 조건 배지
+# ---------------------------------------------------------------------------
+MEMBER_TOOLS = [
+    dict(no="01",
+         name="사내근로복지기금 컨설팅 시뮬레이터",
+         sub="KbizLab 강민수 기업성장연구소",
+         desc="사내근로복지기금 컨설팅을 위한 시뮬레이터입니다. 아이디·비밀번호로 로그인해 이용하며, 사용 신청 후 관리자 승인으로 계정이 열립니다.",
+         url="https://web-production-a93a2c64.up.railway.app/retire/presentation",
+         label="web-production-a93a2c64.up.railway.app",
+         tags=["유료회원 전용", "로그인 필요", "관리자 승인제"]),
+]
+
 ICONS = {
+    "lock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7M12 14.6v2.4"/></svg>',
     "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.1-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2L20 14l-.5 2.4a2 2 0 0 1-2.2 1.6C10.9 17.4 6.6 13.1 5 6.1a2 2 0 0 1 1.6-2.2Z"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
@@ -1337,7 +1359,7 @@ def jsonld_common() -> dict:
     return {"@context": "https://schema.org", "@graph": [org, person, service, website, faq]}
 
 
-def head(title, desc, path, jsonld=None, og_type="website", extra_head="", keywords=None):
+def head(title, desc, path, jsonld=None, og_type="website", extra_head="", keywords=None, root=""):
     canon = SITE + path
     kw = KEYWORDS if keywords is None else keywords
     ld = json.dumps(jsonld, ensure_ascii=False, indent=1) if jsonld else ""
@@ -1380,7 +1402,7 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head="", keywo
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v={ASSET_VER}">
+<link rel="stylesheet" href="{root}assets/css/style.css?v={ASSET_VER}">
 <script>
 document.documentElement.classList.add('js');
 setTimeout(function () {{ if (!window.__kbzReady) document.documentElement.classList.remove('js'); }}, 2500);
@@ -1396,9 +1418,12 @@ def header_html(root=""):
            ("process", "진행 과정"), ("ceo", "대표 소개"), ("books", "저서·강의"),
            ("youtube", "유튜브"), ("reviews", "후기")]
     links = "".join(f'<a href="{root}#{k}">{v}</a>' for k, v in nav)
+    links += (f'<a class="nav__members" href="{root}members/" aria-label="유료회원존 — 유료회원 전용 컨설팅툴">'
+              f'{ICONS["lock"]}<span>유료회원존</span></a>')
     links += ('<button type="button" class="nav__family" data-family-open aria-haspopup="dialog" '
               'aria-controls="family-modal">패밀리 사이트<i aria-hidden="true">+</i></button>')
     mob = "".join(f'<a href="{root}#{k}">{v}<span>0{i+1}</span></a>' for i, (k, v) in enumerate(nav))
+    mob += f'<a class="mobile-menu__members" href="{root}members/">유료회원존 · 컨설팅툴<span>09</span></a>'
     return f"""<a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
   <div class="container">
@@ -1422,13 +1447,13 @@ def header_html(root=""):
 </div>"""
 
 
-def footer_html():
+def footer_html(root=""):
     return f"""<footer class="site-footer">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="./">
-          <img class="brand__logo brand__logo--footer" src="assets/images/kbizlab-logo-dark.png" width="128" height="36" alt="KbizLab">
+        <a class="brand" href="{root or './'}">
+          <img class="brand__logo brand__logo--footer" src="{root}assets/images/kbizlab-logo-dark.png" width="128" height="36" alt="KbizLab">
           <span class="brand__text"><span>강민수 기업성장연구소</span></span>
         </a>
         <p>법인경영·지배구조·자본구조·가업승계 전략 자문.<br>재무와 세무의 균형을 기준으로 기업의 다음 결정을 함께 설계합니다.</p>
@@ -1437,19 +1462,21 @@ def footer_html():
       <div class="footer__cols">
         <div class="footer__col">
           <h4>바로가기</h4>
-          <a href="./#about">연구소 소개</a>
-          <a href="./#services">주요 서비스</a>
-          <a href="./#items">컨설팅 19항목</a>
-          <a href="./#process">진행 과정</a>
-          <a href="./#reviews">후기</a>
+          <a href="{root}members/">유료회원존</a>
+          <a href="{root}#about">연구소 소개</a>
+          <a href="{root}#services">주요 서비스</a>
+          <a href="{root}#items">컨설팅 19항목</a>
+          <a href="{root}#process">진행 과정</a>
+          <a href="{root}#reviews">후기</a>
         </div>
         <div class="footer__col">
           <h4>자료실</h4>
+          <a href="{root}members/">유료회원존 · 컨설팅툴</a>
           <a href="{BOOKS}" target="_blank" rel="noopener">저서 12권</a>
           <a href="{CHECKLISTS}" target="_blank" rel="noopener">무료 체크리스트 5종</a>
           <a href="{LECTURE_KIT}" target="_blank" rel="noopener">강의·수강생 자료실</a>
           <a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 채널</a>
-          <a href="education.html">강의 안내</a>
+          <a href="{root}education.html">강의 안내</a>
         </div>
         <div class="footer__col">
           <h4>채널</h4>
@@ -1471,12 +1498,12 @@ def footer_html():
     </div>
     <div class="footer__bottom">
       <p>운영 케이비즈랩(KbizLab) 강민수 기업성장연구소 · 대표 강민수 · {ADDRESS} · 개인정보 보호책임자 강민수</p>
-      <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
+      <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="{root}privacy.html">개인정보처리방침</a></p>
     </div>
   </div>
 </footer>
 {family_modal_html()}
-<script src="assets/js/main.js?v={ASSET_VER}" defer></script>"""
+<script src="{root}assets/js/main.js?v={ASSET_VER}" defer></script>"""
 
 
 # ---------------------------------------------------------------------------
@@ -2235,9 +2262,122 @@ def build_privacy():
     write("privacy.html", head(title, desc, "/privacy.html") + "\n<body>\n" + body + "\n</body>\n</html>\n")
 
 
+def build_members():
+    """유료회원존 — 유료회원 전용 컨설팅툴 목록 (/members/)."""
+    cards = []
+    for t in MEMBER_TOOLS:
+        tags = "".join(f"<li>{esc(x)}</li>" for x in t["tags"])
+        cards.append(f"""<article class="tool-card">
+  <div class="tool-card__top">
+    <span class="tool-card__no">TOOL {t['no']}</span>
+    <span class="tool-card__state">이용 가능</span>
+  </div>
+  <h3>{esc(t['name'])}</h3>
+  <p class="tool-card__sub">{esc(t['sub'])}</p>
+  <p class="tool-card__desc">{esc(t['desc'])}</p>
+  <ul class="tool-card__tags">{tags}</ul>
+  <div class="tool-card__foot">
+    <span class="tool-card__url">{esc(t['label'])}</span>
+    <a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">새 창 열기 {ICONS['up-right']}</a>
+  </div>
+</article>""")
+    cards.append(f"""<article class="tool-card tool-card--soon">
+  <div class="tool-card__top">
+    <span class="tool-card__no">NEXT</span>
+    <span class="tool-card__state tool-card__state--soon">준비 중</span>
+  </div>
+  <h3>다음 컨설팅툴을 준비하고 있습니다</h3>
+  <p class="tool-card__sub">{esc('KbizLab 강민수 기업성장연구소')}</p>
+  <p class="tool-card__desc">정관·배당, 자본구조, 가업승계처럼 자문 현장에서 반복해서 계산하는 업무를 툴로 만들고 있습니다. 완성되는 대로 이 자리에 링크가 추가됩니다.</p>
+  <div class="tool-card__foot">
+    <span class="tool-card__url">유료회원존 · 계속 추가</span>
+    <a class="tool-card__cta tool-card__cta--quiet" href="mailto:{MAIL}?subject=%EC%BB%A8%EC%84%A4%ED%8C%85%ED%88%B4%20%EC%9D%98%EA%B2%AC">필요한 툴 알려주기</a>
+  </div>
+</article>""")
+    body = f"""{header_html(root="../")}
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="위치"><a href="../">홈</a><span>/</span><span>유료회원존</span></nav>
+    <p class="members-badge">{ICONS["lock"]}<span>Members Only</span></p>
+    <h1>유료회원 전용<br>컨설팅툴</h1>
+    <p>법인경영·가업승계 자문에 쓰는 실무 도구를 한곳에 모았습니다. 각 툴은 회원 계정으로 로그인해 이용하며, 새 툴은 이 페이지에 계속 추가됩니다.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="members-notice">
+      <span class="members-notice__icon" aria-hidden="true">{ICONS["lock"]}</span>
+      <div>
+        <strong>유료회원 전용 컨설팅툴입니다</strong>
+        <p>아래 툴은 승인된 회원 계정으로만 이용할 수 있습니다. 사용 신청 → 관리자 승인 순서로 계정이 열리며, 안내된 회원만 로그인할 수 있습니다. 툴의 상세 화면과 기능은 로그인 후 확인하실 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:clamp(20px,2.6vw,28px)">
+      <div class="section-head__text"><p class="eyebrow">Consulting Tools</p><h2 class="h2">컨설팅툴 목록</h2>
+      <p class="lead">카드 오른쪽 아래 <strong>새 창 열기</strong>를 누르면 툴이 새 탭에서 열립니다.</p></div>
+    </div>
+    <div class="tool-grid">{''.join(cards)}</div>
+
+    <div class="section-head" style="margin-top:clamp(48px,5.4vw,72px)">
+      <div class="section-head__text"><p class="eyebrow">How to use</p><h2 class="h2">이용 순서</h2>
+      <p class="lead">계정은 사용 신청 후 관리자 승인으로 열립니다.</p></div>
+    </div>
+    <div class="msteps">
+      <div class="mstep"><p class="mstep__no">STEP 01</p><h3>사용 신청</h3><p>툴 로그인 화면의 <b>사용 신청</b>에서 아이디·이름·비밀번호와 소속 지역·소속(회사·사업단)·연락처를 남깁니다.</p></div>
+      <div class="mstep"><p class="mstep__no">STEP 02</p><h3>관리자 승인</h3><p>신청 내용을 확인한 뒤 관리자가 승인합니다. 승인 전에는 로그인이 되지 않습니다.</p></div>
+      <div class="mstep"><p class="mstep__no">STEP 03</p><h3>로그인 후 이용</h3><p>승인된 아이디와 비밀번호로 로그인하면 컨설팅툴을 사용할 수 있습니다.</p></div>
+    </div>
+
+    <div class="cta-band">
+      <div><h2>계정 승인이나 이용 범위가 궁금하십니까</h2><p>회원 구분과 이용하려는 툴을 알려주시면 승인 절차와 이용 기간을 안내합니다.</p></div>
+      <div class="btns">{tel_btn("btn btn--gold", "전화 상담")}<a class="btn btn--ghost" href="mailto:{MAIL}">이메일 문의</a></div>
+    </div>
+    <p class="note members-footnote">유료회원존의 툴은 자문 보조 도구입니다. 개별 사안의 세무·법률 판단은 세무사·변호사 등 해당 전문가의 확인이 필요합니다.</p>
+  </div>
+</section>
+</main>
+{footer_html(root="../")}"""
+    title = "유료회원존 · 컨설팅툴 | KbizLab 강민수 기업성장연구소"
+    desc = ("케이비즈랩(KbizLab) 강민수 기업성장연구소 유료회원 전용 컨설팅툴. "
+            "사내근로복지기금 컨설팅 시뮬레이터 등 실무 도구를 모았습니다. 승인된 회원 계정으로 로그인해 이용합니다.")
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": SITE + "/members/#webpage",
+        "url": SITE + "/members/",
+        "name": "유료회원존 · 컨설팅툴",
+        "description": desc,
+        "inLanguage": "ko-KR",
+        "isPartOf": {"@id": SITE + "/#website"},
+        "about": {"@id": SITE + "/#organization"},
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "유료회원존", "item": SITE + "/members/"},
+            ],
+        },
+        "mainEntity": [
+            {"@type": "WebApplication", "name": t["name"], "url": t["url"],
+             "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+             "description": t["desc"],
+             "provider": {"@id": SITE + "/#organization"}}
+            for t in MEMBER_TOOLS
+        ],
+    }
+    kw = "유료회원존, 컨설팅툴, 사내근로복지기금 컨설팅 시뮬레이터, 케이비즈랩, KbizLab, " + KEYWORDS
+    out = (head(title, desc, "/members/", jsonld, keywords=kw, root="../")
+           + "\n<body>\n" + body + "\n</body>\n</html>\n")
+    os.makedirs(os.path.join(BASE_DIR, "members"), exist_ok=True)
+    write(os.path.join("members", "index.html"), out)
+
+
 def build_sitemap():
     today = "2026-12-01"
-    urls = [("/", "1.0"), ("/education.html", "0.8"), ("/books.html", "0.8"), ("/privacy.html", "0.3")]
+    urls = [("/", "1.0"), ("/education.html", "0.8"), ("/books.html", "0.8"),
+            ("/members/", "0.6"), ("/privacy.html", "0.3")]
     items = "".join(
         f'  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{pr}</priority></url>\n'
         for p, pr in urls)
@@ -2268,6 +2408,7 @@ Sitemap: {SITE}/sitemap.xml
 - 컨설팅 19개 세부 항목: {SITE}/#items
 - 강의 안내(CEO 특강·법인컨설턴트 양성과정): {SITE}/education.html
 - 저서 12권·무료 체크리스트: {SITE}/books.html
+- 유료회원존(유료회원 전용 컨설팅툴): {SITE}/members/
 
 ## 다루는 분야 (19개)
 정관·배당정책, 신용등급관리, 개인사업자 법인전환, 산업재산권 활용, 사내근로복지기금,
@@ -2302,5 +2443,6 @@ if __name__ == "__main__":
     build_index()
     build_education()
     build_books()
+    build_members()
     build_privacy()
     build_sitemap()
