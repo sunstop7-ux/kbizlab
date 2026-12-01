@@ -44,7 +44,7 @@ ICONS = {
     "coin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>',
     "shield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
     "chart": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12.5 15V8M17 15v-6"/></svg>',
-    "handshake": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 3-3 4 1 2-2 2 2 4-1 3 3-4 5-3-2-2 2-2-2-3 2-4-5Z"/></svg>',
+    "handshake": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2.8 20c0-3.1 2.3-5.4 5.2-5.4 1.4 0 2.6.5 3.5 1.4"/><path d="M13.5 12.5h7m-3-3 3 3-3 3"/></svg>',
 }
 
 # ---------------------------------------------------------------------------
@@ -509,19 +509,19 @@ ITEMS = [
 SERVICES = [
     ("법인 설립 · 지배구조", "building",
      "법인을 세우거나 동업을 시작할 때 지분을 어떻게 나눌까요?",
-     ["법인 설립", "주주 구성", "경영권 설계", "정관·배당"], "jangwan", "지배구조 설계 상세 보기"),
+     ["법인 설립", "주주 구성", "경영권 설계"], "jangwan", "지배구조 설계 상세 보기"),
     ("법인 재무 · 자본구조", "coin",
      "미처분이익잉여금과 가지급금, 어디서부터 점검할까요?",
-     ["재무제표 진단", "가지급금", "이익잉여금", "신용등급"], "credit", "자본구조 점검 상세 보기"),
+     ["재무제표 진단", "가지급금", "신용등급"], "credit", "자본구조 점검 상세 보기"),
     ("정책자금 · 투자유치", "chart",
      "사업을 확장하려는데 우리 회사에 맞는 자금 조달은 무엇일까요?",
-     ["정책자금", "투자유치", "조달 계획", "R&D"], "rnd", "자금조달 상세 보기"),
+     ["정책자금", "투자유치", "조달 계획"], "rnd", "자금조달 상세 보기"),
     ("기업인증 · 연구소 · R&D", "shield",
      "우리 회사는 어떤 인증부터 준비해야 할까요?",
-     ["벤처·이노비즈", "메인비즈", "기업부설연구소", "ISO"], "lab", "인증 로드맵 상세 보기"),
+     ["벤처·이노비즈", "기업부설연구소", "ISO"], "lab", "인증 로드맵 상세 보기"),
     ("가업승계 · 상속 · 증여", "handshake",
      "자녀에게 회사를 넘기려면 언제부터 준비해야 할까요?",
-     ["승계 시나리오", "후계자 지분", "증여세 과세특례", "가업상속공제"], "journey", "승계 준비 상세 보기"),
+     ["승계 시나리오", "증여세 과세특례", "가업상속공제"], "journey", "승계 준비 상세 보기"),
     ("CEO · 법인컨설턴트 교육", "doc",
      "경영자와 실무자가 현장 사례를 배우고 싶습니다.",
      ["CEO 특강", "양성 과정", "기업 맞춤 강의"], "welfare", "교육 안내 보기"),
@@ -583,19 +583,18 @@ VIDEOS = [
 ]
 
 GALLERY = [
-    ("lecture-hall.jpg", "CEO·실무자 대상 법인경영 강의", "1200x675"),
     ("lecture-academy-7.jpg", "법인컨설턴트 아카데미 7기 강좌", "1078x900"),
+    ("lecture-hall.jpg", "CEO·실무자 대상 법인경영 강의", "1200x675"),
     ("lecture-whiteboard.jpg", "화이트보드로 푸는 지분·승계 시나리오", "1024x1024"),
     ("lecture-roundtable.jpg", "기업 맞춤 라운드테이블 자문", "1080x1081"),
-    ("lecture-special-2018.jpg", "법인 컨설팅 실전 특강 (2019. 11)", "1250x1250"),
+    ("lecture-special-2018.jpg", "법인 컨설팅 실전 특강", "1250x1250"),
+    ("lecture-whiteboard-1.jpg", "법인설립 아카데미 — 지분 설계 실습", "1280x720"),
     ("lecture-lec01.jpg", "법인경영 실무 과정 — 강의 현장", "1024x767"),
     ("lecture-seminar.jpg", "기업 단위 맞춤 세미나", "1280x959"),
-    ("lecture-whiteboard-1.jpg", "법인설립 아카데미 — 지분 설계 실습", "1280x720"),
     ("consult-desk.jpg", "현장 자문 — 1:1 상담", "960x540"),
     ("lecture-scenario.jpg", "법인세·승계 시나리오 설명", "960x720"),
     ("lecture-academy-2.jpg", "법인설립 아카데미 2기 수료", "1079x627"),
     ("lecture-lec04.jpg", "승계·세무 실전 강의", "1024x1024"),
-    ("lecture-lec02.jpg", "지원제도·인증 로드맵 강의", "960x704"),
 ]
 
 FAQ = [
@@ -790,7 +789,8 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="{'' if path == '/' else ''}assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 {ga4()}
 {ld_tag}
 {extra_head}
@@ -881,7 +881,7 @@ def hero_html():
     <div class="hero__grid">
       <div class="hero__copy">
         <p class="hero__kicker">KbizLab 강민수 기업성장연구소</p>
-        <h1>법인경영부터 가업승계까지,<br>기업의 <em>다음 결정</em>을 함께 설계합니다</h1>
+        <h1>법인경영부터 가업승계까지,<br>기업의 <em>다음 결정</em>을<br>함께 설계합니다</h1>
         <p class="hero__lead">재무와 세무의 균형을 살피며, 기업의 지분구조와 성장자금, 가업승계 중 무엇부터 준비할지 대표님과 함께 정합니다.</p>
         <div class="hero__actions">
           {tel_btn("btn btn--gold", "전화로 첫 상담하기")}
@@ -921,7 +921,7 @@ def about_html():
     <div class="about__grid">
       <div class="about__body reveal">
         <p class="eyebrow">About the Lab</p>
-        <h2 class="h2">법인 설립부터 가업승계까지,<br>기업의 다음 결정을 함께 설계합니다</h2>
+        <h2 class="h2">재무와 세무의 균형으로<br>기업의 다음 단계를 설계합니다</h2>
         <p class="lead">KbizLab 강민수 기업성장연구소는 중소·중견기업 대표의 경영 의사결정을 돕는 컨설팅 연구소입니다. 강민수 대표는 22년간 3,000여 개 기업을 방문하며 자금 조달부터 주주 구성, 후계자 승계까지 기업의 성장 단계마다 달라지는 고민을 현장에서 함께 다뤄 왔습니다.</p>
         <p style="margin-top:18px;color:var(--ink-2);font-size:15px">연구소가 중요하게 여기는 기준은 <strong>재무와 세무의 균형</strong>입니다. 가업승계를 준비할 때도 주식을 언제, 누구에게 넘길지와 함께 회사에 필요한 운영자금과 다음 경영자의 경영권까지 봅니다. 서로 연결된 과제를 한눈에 정리하고, 대표님과 함께 실행 순서를 정합니다.</p>
         <blockquote class="about__pull">“무엇부터 해야 하는지 아는 것만으로,<br>대표의 불안은 절반이 줄어듭니다.”</blockquote>
@@ -1147,7 +1147,7 @@ def books_html():
     <div class="books__grid">
       <figure class="books__figure reveal">
         <img src="assets/images/books-collection.jpg" alt="강민수 저자 저서 12권 도서 컬렉션" width="1024" height="1536" loading="lazy">
-        <figcaption class="books__badge"><b>12권</b>경제경영 8권 · 시문학 4권<br>종이책 부크크 · 전자책 유페이퍼</figcaption>
+        <figcaption class="books__cap"><b>저서 12권</b> — 경제경영 8권 · 시문학 4권<br>종이책은 부크크, 전자책은 유페이퍼</figcaption>
       </figure>
       <div class="reveal" data-delay="80">
         <p class="small" style="letter-spacing:.02em">강민수 대표 저서 — 《대한민국 CEO를 위한 법인경영의 정석》 외 11권</p>
@@ -1203,7 +1203,7 @@ def youtube_html():
     <div class="section-head">
       <div class="section-head__text reveal">
         <p class="eyebrow">YouTube</p>
-        <h2 class="h2">가지급금은 어떻게 정리할까?<br>자녀에게 회사 지분은 언제 넘겨야 할까?</h2>
+        <h2 class="h2">법인세·증여·사내근로복지기금,<br>영상으로 먼저 확인하세요</h2>
         <p class="lead">기업 현장에서 자주 받는 질문을 법인경영·재무·가업승계 사례로 풀어드립니다. 영상을 보고 궁금한 점은 상담으로 이어가세요.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap" class="reveal">
@@ -1211,7 +1211,14 @@ def youtube_html():
         <a class="btn btn--outline btn--sm" href="{YOUTUBE}" target="_blank" rel="noopener">채널 구독</a>
       </div>
     </div>
-    <div class="yt-grid">{"".join(cards)}</div>
+    <div class="yt-grid">{"".join(cards)}
+      <a class="yt-card yt-card__more" href="{YOUTUBE}" target="_blank" rel="noopener">
+        <span class="yt-card__tag">KbizLab YouTube</span>
+        <h3>영상으로 먼저 확인하고,<br>상담으로 이어가세요</h3>
+        <p>법인경영·가업승계·정책자금·노무 주제를 매주 올립니다. 채널에서 전체 영상을 보실 수 있습니다.</p>
+        <span class="link-arrow">채널 바로가기 {ICONS["up-right"]}</span>
+      </a>
+    </div>
   </div>
 </section>"""
 
@@ -1310,7 +1317,7 @@ def lightbox_html():
     return f"""<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="강의 사진 크게 보기" aria-hidden="true">
   <button type="button" class="lightbox__close" data-lb-close aria-label="닫기">×</button>
   <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="이전 사진">‹</button>
-  <img src="" alt="">
+  <img alt="">
   <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="다음 사진">›</button>
   <p class="lightbox__cap"></p>
 </div>"""
@@ -1337,7 +1344,7 @@ def build_index():
 {lightbox_html()}
 {footer_html()}"""
     title = "KbizLab 강민수 기업성장연구소 | 서초 법인경영·가업승계 컨설팅"
-    desc = "서울 서초구에서 중소기업 대표의 법인경영·지배구조·자본구조·가업승계를 함께 설계합니다. 22년 기업 현장 컨설팅, 3,000여 개 기업 방문, 저서 12권. 첫 상담 무료 · 010-8353-6477."
+    desc = "서울 서초에서 중소기업 대표의 법인경영·지배구조·가업승계를 함께 설계합니다. 22년 현장 컨설팅, 3,000여 개 기업 방문, 저서 12권. 첫 상담 무료."
     out = head(title, desc, "/", jsonld_common()) + "\n<body>\n" + body + "\n</body>\n</html>\n"
     write("index.html", out)
 
@@ -1465,7 +1472,7 @@ def build_books():
     <div class="books__grid">
       <figure class="books__figure">
         <img src="assets/images/books-collection.jpg" alt="강민수 저자 저서 12권 도서 컬렉션" width="1024" height="1536">
-        <figcaption class="books__badge"><b>12권</b>경제경영 8권 · 시문학 4권</figcaption>
+        <figcaption class="books__cap"><b>저서 12권</b> — 경제경영 8권 · 시문학 4권 · 종이책 부크크 · 전자책 유페이퍼</figcaption>
       </figure>
       <div class="prose" style="margin-top:0">
         <h2 style="margin-top:0">고민하는 주제부터 골라 보세요</h2>
