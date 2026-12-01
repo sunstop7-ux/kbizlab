@@ -1440,7 +1440,8 @@ def header_html(root=""):
     </a>
     <nav class="nav" aria-label="주요 메뉴">{links}</nav>
     <div class="header-actions">
-      <a class="btn btn--gold btn--sm" href="{TEL_HREF}">전화 상담</a>
+      <a class="btn btn--gold btn--sm header-cta-phone" href="{TEL_HREF}">전화 상담</a>
+      <a class="btn btn--gold btn--sm header-cta-members" href="{root}members/" aria-label="유료회원존 — 유료회원 전용 컨설팅툴">{ICONS["lock"]}<span>유료회원존</span></a>
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
     </div>
   </div>

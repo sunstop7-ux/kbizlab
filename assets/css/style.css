@@ -127,7 +127,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nav__family:hover{background:rgba(209,183,134,.16);border-color:var(--gold);color:#FCF8EE}
 .nav__family i{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#102447;font-style:normal;font-size:11px;line-height:1;font-weight:700}
 @media (max-width:1240px){.nav__family{display:none}}
-.header-actions{display:flex;align-items:center;gap:10px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.header-cta-members{display:none;gap:6px}
+.header-cta-members svg{width:14px;height:14px;flex-basis:14px}
 .header-phone{font-size:14px;font-weight:700;color:#F7F3E9;letter-spacing:.01em}
 .header-phone span{color:var(--gold-soft);font-size:11px;display:block;letter-spacing:.14em;font-weight:600}
 .nav-toggle{
@@ -720,6 +722,8 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
   .nav{display:none}
   .nav-toggle{display:inline-flex}
   .header-actions .btn{padding:9px 16px;font-size:13px;border-radius:9px}
+  .header-cta-phone{display:none}
+  .header-cta-members{display:inline-flex;padding:9px 14px;font-size:12.8px;letter-spacing:-.02em}
   .hero__grid{grid-template-columns:1fr;gap:34px}
   .hero__figure{justify-self:start;max-width:520px;order:2}
   .hero__copy{order:1}
