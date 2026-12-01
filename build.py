@@ -11,7 +11,7 @@ import html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://sunstop7-ux.github.io/kbizlab"
-ASSET_VER = "20261201j"
+ASSET_VER = "20261201k"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -29,6 +29,38 @@ FACEBOOK = "https://www.facebook.com/kangminsoo1"
 GITHUB = "https://github.com/sunstop7-ux"
 YES24 = "https://www.yes24.com/product/author/534829"
 ALADIN = "https://www.aladin.co.kr/author/wauthor_overview.aspx?AuthorSearch=%4010691410"
+
+# ---------------------------------------------------------------------------
+# 패밀리 사이트 — 푸터·상단 '패밀리 사이트' 창에 표시된다.
+# 추가할 때는 아래 dict 를 한 줄 더 넣고 python3 build.py 실행.
+#   no    : 카드 번호
+#   name  : 사이트 이름
+#   desc  : 한 줄 설명
+#   url   : 실제 주소(바로가기 링크)
+#   label : 카드에 표시할 도메인
+# ---------------------------------------------------------------------------
+FAMILY_SITES = [
+    dict(no="01",
+         name="KbizLab 홈페이지 · AI 버전",
+         desc="법인경영·가업승계 6개 서비스와 컨설팅 19개 항목을 한 장에 정리해 AI 빌더로 다시 만든 홈페이지",
+         url="https://kbizlab.site.aiapp.help/?v=1796059204369",
+         label="kbizlab.site.aiapp.help"),
+    dict(no="02",
+         name="CEO솔루션 · 강민수 기업성장연구소",
+         desc="경영전략·조직문화·가업승계·재무전략·CEO 브랜딩·기업 성장 교육 6개 컨설팅 서비스 소개",
+         url="https://c894fa7e-cb90-431e-ae0a-0114f4b772b9.vip.gensparksite.com/",
+         label="vip.gensparksite.com"),
+    dict(no="03",
+         name="강민수 프로필 · 법인컨설턴트·작가",
+         desc="법인컨설턴트이자 작가인 강민수 소개와 AGI 시대에 기업이 준비할 6가지 경영 과제",
+         url="https://kbizlab-minsu-kang.sunstop7.chatgpt.site/",
+         label="kbizlab-minsu-kang.sunstop7.chatgpt.site"),
+    dict(no="04",
+         name="저서 12권 · 무료 체크리스트",
+         desc="부크크·유페이퍼에서 판매하는 저서 12권과 무료 실무 체크리스트 5종을 모은 자료실",
+         url="https://sunstop7-ux.github.io/kbizlab-books/",
+         label="sunstop7-ux.github.io/kbizlab-books"),
+]
 
 ICONS = {
     "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.1-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2L20 14l-.5 2.4a2 2 0 0 1-2.2 1.6C10.9 17.4 6.6 13.1 5 6.1a2 2 0 0 1 1.6-2.2Z"/></svg>',
@@ -1140,6 +1172,42 @@ def tel_btn(cls="btn btn--gold", label="전화로 첫 상담하기"):
     return f'<a class="{cls}" href="{TEL_HREF}"><span aria-hidden="true">{ICONS["phone"]}</span>{label}</a>'
 
 
+def family_btn(cls="family-btn", label="패밀리 사이트", sub=None, plus=True):
+    inner = f"<span>{label}</span>"
+    if sub:
+        inner += f"<small>{sub}</small>"
+    if plus:
+        inner += '<i aria-hidden="true">+</i>'
+    return (f'<button type="button" class="{cls}" data-family-open aria-haspopup="dialog" '
+            f'aria-controls="family-modal">{inner}</button>')
+
+
+def family_modal_html():
+    cards = "".join(f"""<a class="family-card" href="{attr(s['url'])}" target="_blank" rel="noopener noreferrer" title="{attr(s['label'])}">
+  <span class="family-card__no">{s['no']}</span>
+  <h3>{esc(s['name'])}</h3>
+  <p>{esc(s['desc'])}</p>
+  <span class="family-card__url">{esc(s['label'])}</span>
+  <span class="family-card__cta">바로가기 {ICONS["up-right"]}</span>
+</a>""" for s in FAMILY_SITES)
+    return f"""<div class="family-modal" id="family-modal" role="dialog" aria-modal="true" aria-labelledby="family-modal-title" aria-hidden="true">
+  <div class="family-modal__panel">
+    <div class="family-modal__head">
+      <p class="family-modal__kicker">Family Sites</p>
+      <h2 class="family-modal__title" id="family-modal-title">패밀리 사이트</h2>
+      <p class="family-modal__lead">KbizLab의 홈페이지·프로필·저서·자료실을 한곳에 모았습니다. 원하는 사이트를 선택하시면 새 탭에서 열립니다.</p>
+      <button type="button" class="modal__close" data-family-close aria-label="닫기">{ICONS["close"]}</button>
+    </div>
+    <div class="family-modal__body">
+      <div class="family-grid">{cards}</div>
+    </div>
+    <div class="family-modal__foot">
+      <p>각 사이트는 새 탭에서 열립니다 · 문의 {TEL} · {MAIL}</p>
+    </div>
+  </div>
+</div>"""
+
+
 def ga4() -> str:
     return """<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZZJG9HS3Y"></script>
 <script>
@@ -1325,6 +1393,7 @@ def header_html(root=""):
 </header>
 <div class="mobile-menu" id="mobile-menu">
   {mob}
+  {family_btn("mobile-menu__family", "패밀리 사이트", "홈페이지 · 프로필 · 저서 · 자료실")}
   <a href="tel:01083536477" style="border:0;color:#E2D2AE">전화 {TEL}<span>평일 09:00–18:00</span></a>
   <a href="mailto:{MAIL}" style="border:0;color:#E2D2AE">이메일 {MAIL}<span>24시간 접수</span></a>
   {tel_btn("btn btn--gold", "전화로 첫 상담하기")}
@@ -1371,12 +1440,20 @@ def footer_html():
         </div>
       </div>
     </div>
+    <div class="footer__family">
+      <div class="footer__family-text">
+        <p class="footer__family-kicker">Family Sites</p>
+        <p>KbizLab의 다른 사이트 — 홈페이지 · 프로필 · 저서 · 자료실을 한 창에서 확인하세요.</p>
+      </div>
+      {family_btn("family-btn", "패밀리 사이트")}
+    </div>
     <div class="footer__bottom">
       <p>운영 KbizLab 강민수 기업성장연구소 · 대표 강민수 · {ADDRESS} · 개인정보 보호책임자 강민수</p>
       <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
     </div>
   </div>
 </footer>
+{family_modal_html()}
 <script src="assets/js/main.js?v={ASSET_VER}" defer></script>"""
 
 
@@ -1762,6 +1839,7 @@ def channels_html():
         <h2 class="h2" style="font-size:clamp(22px,2.6vw,30px)">다섯 개 채널에서도 만나실 수 있습니다</h2>
         <p class="lead" style="margin-top:12px">블로그·유튜브·SNS에 같은 기준으로 정리해 올립니다. 편한 채널에서 구독해 두시면 새 글과 영상을 놓치지 않으실 수 있습니다.</p>
       </div>
+      {family_btn("family-btn family-btn--ghost", "패밀리 사이트")}
     </div>
     <div class="channel-grid reveal">{cards}</div>
   </div>

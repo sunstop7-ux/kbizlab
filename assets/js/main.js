@@ -181,10 +181,63 @@
     if (next) next.addEventListener('click', function (e) { e.stopPropagation(); showShot(lbIndex + 1); });
   }
 
+  /* ---------- family sites modal ---------- */
+  var family = document.getElementById('family-modal');
+  var familyLastFocused = null;
+
+  function openFamily() {
+    if (!family) return;
+    familyLastFocused = document.activeElement;
+    family.classList.add('is-open');
+    family.setAttribute('aria-hidden', 'false');
+    lockScroll();
+    var fBody = family.querySelector('.family-modal__body');
+    if (fBody) fBody.scrollTop = 0;
+    var fClose = family.querySelector('.modal__close');
+    if (fClose) fClose.focus({ preventScroll: true });
+  }
+
+  function closeFamily() {
+    if (!family || !family.classList.contains('is-open')) return;
+    family.classList.remove('is-open');
+    family.setAttribute('aria-hidden', 'true');
+    unlockScroll();
+    if (familyLastFocused && familyLastFocused.focus) familyLastFocused.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = e.target && e.target.closest ? e.target.closest('[data-family-open]') : null;
+    if (!trigger) return;
+    e.preventDefault();
+    if (document.body.classList.contains('nav-open')) {
+      closeNav();
+      document.body.style.overflow = '';
+    }
+    openFamily();
+  });
+
+  if (family) {
+    family.querySelectorAll('[data-family-close]').forEach(function (el) {
+      el.addEventListener('click', closeFamily);
+    });
+    family.addEventListener('click', function (e) {
+      if (e.target === family) closeFamily();
+    });
+    family.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = family.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (lb && lb.classList.contains('is-open')) closeLightbox();
+      if (family && family.classList.contains('is-open')) closeFamily();
+      else if (lb && lb.classList.contains('is-open')) closeLightbox();
       else if (modal && modal.classList.contains('is-open')) closeItem();
       else if (document.body.classList.contains('nav-open')) { closeNav(); document.body.style.overflow = ''; }
     }

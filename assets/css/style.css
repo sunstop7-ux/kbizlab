@@ -580,6 +580,69 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 .footer__bottom{padding-top:22px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:12px;color:rgba(236,232,222,.45);line-height:1.7}
 .footer__bottom a{text-decoration:underline;text-underline-offset:3px}
 
+/* ---------- family sites ---------- */
+.footer__family{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 26px;
+  margin:0 0 24px;padding:20px 24px;border:1px solid rgba(226,210,174,.20);border-radius:16px;
+  background:linear-gradient(120deg,rgba(226,210,174,.10) 0%,rgba(255,255,255,.02) 60%,rgba(226,210,174,.06) 100%);
+}
+.footer__family-kicker{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+.footer__family-text p+p{margin-top:6px;font-size:13px;color:rgba(236,232,222,.66);line-height:1.65;max-width:46ch}
+.family-btn{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 22px;border-radius:999px;
+  border:1px solid rgba(226,210,174,.55);color:#FBF7EC;background:rgba(209,183,134,.09);
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+.family-btn:hover{background:rgba(209,183,134,.19);border-color:var(--gold);transform:translateY(-1px);box-shadow:0 14px 26px -18px rgba(209,183,134,.9)}
+.family-btn:active{transform:translateY(0)}
+.family-btn i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--gold);color:#102447;font-style:normal;font-size:14px;line-height:1;font-weight:700}
+.family-btn--ghost{border-color:var(--gold-line);color:var(--navy);background:rgba(255,255,255,.55)}
+.family-btn--ghost:hover{background:#fff;border-color:var(--gold-strong)}
+
+.mobile-menu__family{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:#F4E7C8;border-bottom:1px solid rgba(255,255,255,.08);
+  padding:15px 4px;font-size:16.5px;font-weight:600;
+}
+.mobile-menu__family small{margin-left:auto;font-size:11px;letter-spacing:.04em;color:var(--gold-soft);font-weight:600}
+.mobile-menu__family i{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;border-radius:50%;background:var(--gold);color:#102447;font-style:normal;font-size:14px;line-height:1;font-weight:700}
+
+.family-modal{
+  position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;
+  padding:clamp(12px,3vw,32px);background:rgba(11,27,56,.66);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;
+}
+.family-modal.is-open{opacity:1;visibility:visible}
+.family-modal__panel{
+  width:min(980px,100%);max-height:min(88vh,920px);display:flex;flex-direction:column;
+  background:var(--ivory);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);
+  transform:translateY(16px) scale(.985);transition:transform .3s var(--ease);
+}
+.family-modal.is-open .family-modal__panel{transform:none}
+.family-modal__head{position:relative;background:var(--navy-grad);color:#F7F3E9;padding:clamp(24px,3vw,34px) clamp(22px,3.4vw,42px)}
+.family-modal__head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold),rgba(209,183,134,0))}
+.family-modal__kicker{font-size:11px;letter-spacing:.2em;color:var(--gold-soft);text-transform:uppercase;font-weight:700}
+.family-modal__title{font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);margin-top:9px;color:#FCFAF4;letter-spacing:-.02em}
+.family-modal__lead{margin-top:10px;font-size:13.5px;color:rgba(236,232,222,.78);max-width:56ch;line-height:1.7;padding-right:34px}
+.family-modal__body{padding:clamp(18px,2.6vw,30px);overflow-y:auto;overscroll-behavior:contain}
+.family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+.family-card{
+  display:flex;flex-direction:column;gap:8px;padding:20px 22px 18px;background:var(--paper);
+  border:1px solid rgba(16,36,71,.10);border-radius:16px;box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),border-color .22s,box-shadow .22s;
+}
+.family-card:hover{transform:translateY(-3px);border-color:rgba(209,183,134,.7);box-shadow:0 20px 36px -24px rgba(16,36,71,.45)}
+.family-card__no{font-family:var(--serif);font-size:11.5px;letter-spacing:.14em;color:var(--gold-strong)}
+.family-card h3{font-size:clamp(15.5px,1.6vw,17.5px);color:var(--navy);letter-spacing:-.025em;line-height:1.45}
+.family-card p{font-size:13.2px;color:var(--ink-2);line-height:1.65}
+.family-card__url{font-size:11.5px;color:var(--muted);letter-spacing:0;word-break:break-all;line-height:1.5}
+.family-card__cta{margin-top:auto;display:flex;align-items:center;gap:6px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.5px;font-weight:700;color:var(--gold-strong)}
+.family-card__cta svg{width:13px;height:13px;flex:0 0 13px;transition:transform .2s}
+.family-card:hover .family-card__cta{color:var(--navy)}
+.family-card:hover .family-card__cta svg{transform:translate(2px,-2px)}
+.family-modal__foot{padding:14px clamp(22px,3.4vw,42px) 18px;border-top:1px solid var(--line);background:var(--ivory-2)}
+.family-modal__foot p{font-size:12px;color:var(--muted);letter-spacing:.01em}
+
 /* ---------- sub pages ---------- */
 .page-hero{
   background:var(--navy-grad);color:#F7F3E9;padding:calc(var(--nav-h) + clamp(46px,6vw,76px)) 0 clamp(40px,5vw,64px);position:relative;overflow:hidden;
@@ -695,6 +758,13 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
   .modal__panel{max-height:94vh;border-radius:18px 18px 0 0;width:100%}
   .modal__foot{flex-direction:column;align-items:stretch}
   .modal__foot .btns .btn{flex:1;justify-content:center}
+  .family-modal{padding:0;align-items:flex-end}
+  .family-modal__panel{max-height:93vh;width:100%;border-radius:20px 20px 0 0}
+  .family-grid{grid-template-columns:1fr}
+  .family-modal__lead{font-size:13px;padding-right:44px}
+  .family-card{padding:18px}
+  .footer__family{padding:18px;gap:14px}
+  .footer__family .family-btn{width:100%;justify-content:center}
   .section-head{margin-bottom:28px}
   .books__badge{right:8px;bottom:8px}
   .cta-band{padding:22px}

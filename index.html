@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201j">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201k">
 <script>
 document.documentElement.classList.add('js');
 setTimeout(function () { if (!window.__kbzReady) document.documentElement.classList.remove('js'); }, 2500);
@@ -446,6 +446,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
 </header>
 <div class="mobile-menu" id="mobile-menu">
   <a href="#about">연구소 소개<span>01</span></a><a href="#services">주요 서비스<span>02</span></a><a href="#items">컨설팅 19항목<span>03</span></a><a href="#process">진행 과정<span>04</span></a><a href="#ceo">대표 소개<span>05</span></a><a href="#books">저서·강의<span>06</span></a><a href="#youtube">유튜브<span>07</span></a><a href="#reviews">후기<span>08</span></a>
+  <button type="button" class="mobile-menu__family" data-family-open aria-haspopup="dialog" aria-controls="family-modal"><span>패밀리 사이트</span><small>홈페이지 · 프로필 · 저서 · 자료실</small><i aria-hidden="true">+</i></button>
   <a href="tel:01083536477" style="border:0;color:#E2D2AE">전화 010-8353-6477<span>평일 09:00–18:00</span></a>
   <a href="mailto:sunstop7@gmail.com" style="border:0;color:#E2D2AE">이메일 sunstop7@gmail.com<span>24시간 접수</span></a>
   <a class="btn btn--gold" href="tel:01083536477"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.1-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2L20 14l-.5 2.4a2 2 0 0 1-2.2 1.6C10.9 17.4 6.6 13.1 5 6.1a2 2 0 0 1 1.6-2.2Z"/></svg></span>전화로 첫 상담하기</a>
@@ -884,6 +885,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
         <h2 class="h2" style="font-size:clamp(22px,2.6vw,30px)">다섯 개 채널에서도 만나실 수 있습니다</h2>
         <p class="lead" style="margin-top:12px">블로그·유튜브·SNS에 같은 기준으로 정리해 올립니다. 편한 채널에서 구독해 두시면 새 글과 영상을 놓치지 않으실 수 있습니다.</p>
       </div>
+      <button type="button" class="family-btn family-btn--ghost" data-family-open aria-haspopup="dialog" aria-controls="family-modal"><span>패밀리 사이트</span><i aria-hidden="true">+</i></button>
     </div>
     <div class="channel-grid reveal"><a class="channel" href="https://blog.naver.com/sunstop7" target="_blank" rel="noopener">
   <span class="channel__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h4.7l5.1 7.7V4H19v16h-4.6l-5.2-7.9V20H5V4Z"/></svg></span>
@@ -2030,12 +2032,59 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
         </div>
       </div>
     </div>
+    <div class="footer__family">
+      <div class="footer__family-text">
+        <p class="footer__family-kicker">Family Sites</p>
+        <p>KbizLab의 다른 사이트 — 홈페이지 · 프로필 · 저서 · 자료실을 한 창에서 확인하세요.</p>
+      </div>
+      <button type="button" class="family-btn" data-family-open aria-haspopup="dialog" aria-controls="family-modal"><span>패밀리 사이트</span><i aria-hidden="true">+</i></button>
+    </div>
     <div class="footer__bottom">
       <p>운영 KbizLab 강민수 기업성장연구소 · 대표 강민수 · 서울특별시 서초구 반포대로 59 선흥빌딩 6층 · 개인정보 보호책임자 강민수</p>
       <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=20261201j" defer></script>
+<div class="family-modal" id="family-modal" role="dialog" aria-modal="true" aria-labelledby="family-modal-title" aria-hidden="true">
+  <div class="family-modal__panel">
+    <div class="family-modal__head">
+      <p class="family-modal__kicker">Family Sites</p>
+      <h2 class="family-modal__title" id="family-modal-title">패밀리 사이트</h2>
+      <p class="family-modal__lead">KbizLab의 홈페이지·프로필·저서·자료실을 한곳에 모았습니다. 원하는 사이트를 선택하시면 새 탭에서 열립니다.</p>
+      <button type="button" class="modal__close" data-family-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="family-modal__body">
+      <div class="family-grid"><a class="family-card" href="https://kbizlab.site.aiapp.help/?v=1796059204369" target="_blank" rel="noopener noreferrer" title="kbizlab.site.aiapp.help">
+  <span class="family-card__no">01</span>
+  <h3>KbizLab 홈페이지 · AI 버전</h3>
+  <p>법인경영·가업승계 6개 서비스와 컨설팅 19개 항목을 한 장에 정리해 AI 빌더로 다시 만든 홈페이지</p>
+  <span class="family-card__url">kbizlab.site.aiapp.help</span>
+  <span class="family-card__cta">바로가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+</a><a class="family-card" href="https://c894fa7e-cb90-431e-ae0a-0114f4b772b9.vip.gensparksite.com/" target="_blank" rel="noopener noreferrer" title="vip.gensparksite.com">
+  <span class="family-card__no">02</span>
+  <h3>CEO솔루션 · 강민수 기업성장연구소</h3>
+  <p>경영전략·조직문화·가업승계·재무전략·CEO 브랜딩·기업 성장 교육 6개 컨설팅 서비스 소개</p>
+  <span class="family-card__url">vip.gensparksite.com</span>
+  <span class="family-card__cta">바로가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+</a><a class="family-card" href="https://kbizlab-minsu-kang.sunstop7.chatgpt.site/" target="_blank" rel="noopener noreferrer" title="kbizlab-minsu-kang.sunstop7.chatgpt.site">
+  <span class="family-card__no">03</span>
+  <h3>강민수 프로필 · 법인컨설턴트·작가</h3>
+  <p>법인컨설턴트이자 작가인 강민수 소개와 AGI 시대에 기업이 준비할 6가지 경영 과제</p>
+  <span class="family-card__url">kbizlab-minsu-kang.sunstop7.chatgpt.site</span>
+  <span class="family-card__cta">바로가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+</a><a class="family-card" href="https://sunstop7-ux.github.io/kbizlab-books/" target="_blank" rel="noopener noreferrer" title="sunstop7-ux.github.io/kbizlab-books">
+  <span class="family-card__no">04</span>
+  <h3>저서 12권 · 무료 체크리스트</h3>
+  <p>부크크·유페이퍼에서 판매하는 저서 12권과 무료 실무 체크리스트 5종을 모은 자료실</p>
+  <span class="family-card__url">sunstop7-ux.github.io/kbizlab-books</span>
+  <span class="family-card__cta">바로가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+</a></div>
+    </div>
+    <div class="family-modal__foot">
+      <p>각 사이트는 새 탭에서 열립니다 · 문의 010-8353-6477 · sunstop7@gmail.com</p>
+    </div>
+  </div>
+</div>
+<script src="assets/js/main.js?v=20261201k" defer></script>
 </body>
 </html>
