@@ -108,6 +108,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.02em;
   box-shadow:0 6px 16px -8px rgba(0,0,0,.6);
 }
+.brand__logo{display:block;height:30px;width:auto;flex:0 0 auto}
+.brand__logo--footer{height:34px}
 .brand__text{display:flex;flex-direction:column;line-height:1.2}
 .brand__text strong{font-size:16px;letter-spacing:.01em;font-weight:700}
 .brand__text span{font-size:10.5px;letter-spacing:.13em;color:rgba(226,210,174,.9);text-transform:uppercase}
@@ -738,6 +740,8 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
   .brand__text strong{font-size:14.5px}
   .brand__text span{font-size:9.5px}
   .brand__mark{width:34px;height:34px;flex-basis:34px;font-size:17px}
+  .brand__logo{height:26px}
+  .brand__logo--footer{height:30px}
   .hero{padding-top:calc(var(--nav-h) + 30px)}
   .hero h1{font-size:clamp(27px,8.6vw,34px)}
   .hero__lead{font-size:15px;margin-top:18px}

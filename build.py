@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261201l"
+ASSET_VER = "20261201m"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -1371,7 +1371,10 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head="", keywo
 <meta name="twitter:image" content="{SITE}/assets/images/og-image.jpg">
 <meta name="theme-color" content="#102447">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102447'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23D1B786' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="48x48" href="{SITE}/assets/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{SITE}/assets/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{SITE}/assets/images/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{SITE}/assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1400,8 +1403,8 @@ def header_html(root=""):
 <header class="site-header">
   <div class="container">
     <a class="brand" href="{root or './'}" aria-label="KbizLab 강민수 기업성장연구소 홈">
-      <span class="brand__mark" aria-hidden="true">K</span>
-      <span class="brand__text"><strong>KbizLab</strong><span>강민수 기업성장연구소</span></span>
+      <img class="brand__logo" src="{root}assets/images/kbizlab-logo-dark.png" width="107" height="30" alt="KbizLab">
+      <span class="brand__text"><span>강민수 기업성장연구소</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">{links}</nav>
     <div class="header-actions">
@@ -1425,8 +1428,8 @@ def footer_html():
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand" href="./">
-          <span class="brand__mark" aria-hidden="true">K</span>
-          <span class="brand__text"><strong>KbizLab</strong><span>강민수 기업성장연구소</span></span>
+          <img class="brand__logo brand__logo--footer" src="assets/images/kbizlab-logo-dark.png" width="120" height="34" alt="KbizLab">
+          <span class="brand__text"><span>강민수 기업성장연구소</span></span>
         </a>
         <p>법인경영·지배구조·자본구조·가업승계 전략 자문.<br>재무와 세무의 균형을 기준으로 기업의 다음 결정을 함께 설계합니다.</p>
         <p style="margin-top:12px;color:rgba(236,232,222,.45)">{ADDRESS}<br>T. {TEL} · E. {MAIL}</p>
