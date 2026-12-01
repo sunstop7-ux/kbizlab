@@ -10,7 +10,7 @@ import os
 import html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://sunstop7-ux.github.io/kbizlab"
+SITE = "https://kbizlab.co.kr"
 ASSET_VER = "20261201l"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"

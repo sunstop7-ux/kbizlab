@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sunstop7-ux.github.io/kbizlab/sitemap.xml
+Sitemap: https://kbizlab.co.kr/sitemap.xml

@@ -3,7 +3,7 @@
 법인경영·지배구조·자본구조·가업승계 전략 컨설팅 연구소의 공식 웹사이트입니다.
 GitHub Pages로 배포되며, 빌드 스크립트로 정적 HTML을 생성합니다.
 
-- 사이트: https://sunstop7-ux.github.io/kbizlab/
+- 사이트: https://kbizlab.co.kr (GitHub Pages 호스팅, 구 주소 https://sunstop7-ux.github.io/kbizlab/ 는 새 도메인으로 연결)
 - 운영: KbizLab 강민수 기업성장연구소 (서울 서초구 반포대로 59 선흥빌딩 6층)
 - 문의: 010-8353-6477 · sunstop7@gmail.com
 
