@@ -11,6 +11,7 @@ import html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://sunstop7-ux.github.io/kbizlab"
+ASSET_VER = "20261201c"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -795,8 +796,11 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/style.css?v={ASSET_VER}">
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function () {{ if (!window.__kbzReady) document.documentElement.classList.remove('js'); }}, 2500);
+</script>
 {ga4()}
 {ld_tag}
 {extra_head}
@@ -877,7 +881,7 @@ def footer_html():
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js" defer></script>"""
+<script src="assets/js/main.js?v={ASSET_VER}" defer></script>"""
 
 
 # ---------------------------------------------------------------------------

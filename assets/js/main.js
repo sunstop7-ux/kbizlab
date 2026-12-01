@@ -1,6 +1,7 @@
 /* KbizLab 강민수 기업성장연구소 — interactions */
 (function () {
   'use strict';
+  window.__kbzReady = true;
 
   var header = document.querySelector('.site-header');
 
