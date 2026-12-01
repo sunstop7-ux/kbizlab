@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261201m"
+ASSET_VER = "20261201n"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -1403,7 +1403,7 @@ def header_html(root=""):
 <header class="site-header">
   <div class="container">
     <a class="brand" href="{root or './'}" aria-label="KbizLab 강민수 기업성장연구소 홈">
-      <img class="brand__logo" src="{root}assets/images/kbizlab-logo-dark.png" width="107" height="30" alt="KbizLab">
+      <img class="brand__logo" src="{root}assets/images/kbizlab-logo-dark.png" width="114" height="32" alt="KbizLab">
       <span class="brand__text"><span>강민수 기업성장연구소</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">{links}</nav>
@@ -1428,7 +1428,7 @@ def footer_html():
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand" href="./">
-          <img class="brand__logo brand__logo--footer" src="assets/images/kbizlab-logo-dark.png" width="120" height="34" alt="KbizLab">
+          <img class="brand__logo brand__logo--footer" src="assets/images/kbizlab-logo-dark.png" width="128" height="36" alt="KbizLab">
           <span class="brand__text"><span>강민수 기업성장연구소</span></span>
         </a>
         <p>법인경영·지배구조·자본구조·가업승계 전략 자문.<br>재무와 세무의 균형을 기준으로 기업의 다음 결정을 함께 설계합니다.</p>
