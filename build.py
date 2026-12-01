@@ -90,6 +90,13 @@ MEMBER_TOOLS = [
          url="https://web-production-a93a2c64.up.railway.app/retire/presentation",
          label="web-production-a93a2c64.up.railway.app",
          tags=["유료회원 전용", "로그인 필요", "관리자 승인제"]),
+    dict(no="02",
+         name="크레탑360 (CRETOP 360) 기업진단·절세 시뮬레이터",
+         sub="KbizLab 강민수 기업성장연구소",
+         desc="크레탑(CRETOP) PDF(스캔본 자동 OCR 포함)를 올리면 12개 모듈로 기업신용등급·재무비율 진단, 법인세·배당 종합과세 절세 시뮬레이션, 등급 개선 전후 비교, A4 29페이지 컨설팅 리포트까지 브라우저에서 바로 생성하는 실무 툴입니다. (회원가입 및 관리자 승인 후 이용)",
+         url="https://sunstop7-ux.github.io/cretop360/",
+         label="sunstop7-ux.github.io/cretop360",
+         tags=["유료회원 전용", "회원가입·승인제", "스캔 PDF OCR"]),
 ]
 
 ICONS = {
@@ -2367,7 +2374,7 @@ def build_members():
             for t in MEMBER_TOOLS
         ],
     }
-    kw = "유료회원존, 컨설팅툴, 사내근로복지기금 컨설팅 시뮬레이터, 케이비즈랩, KbizLab, " + KEYWORDS
+    kw = "유료회원존, 컨설팅툴, 사내근로복지기금 컨설팅 시뮬레이터, 크레탑360, CRETOP 360, 케이비즈랩, KbizLab, " + KEYWORDS
     out = (head(title, desc, "/members/", jsonld, keywords=kw, root="../")
            + "\n<body>\n" + body + "\n</body>\n</html>\n")
     os.makedirs(os.path.join(BASE_DIR, "members"), exist_ok=True)
