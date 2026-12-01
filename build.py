@@ -86,7 +86,7 @@ MEMBER_TOOLS = [
     dict(no="01",
          name="사내근로복지기금 컨설팅 시뮬레이터",
          sub="KbizLab 강민수 기업성장연구소",
-         desc="사내근로복지기금 컨설팅을 위한 시뮬레이터입니다. 아이디·비밀번호로 로그인해 이용하며, 사용 신청 후 관리자 승인으로 계정이 열립니다.",
+         desc="기금 구조·세제혜택·설립절차 안내부터 자사주·배당 vs 사근복 절세플랜, 임직원·벤처인증·병의원 절세 시뮬레이션, 임원 보수·퇴직금 프리젠테이션까지 한 번에 진행하는 실무 컨설팅 시뮬레이터입니다. (아이디·비밀번호 로그인 및 관리자 승인 후 이용)",
          url="https://web-production-a93a2c64.up.railway.app/retire/presentation",
          label="web-production-a93a2c64.up.railway.app",
          tags=["유료회원 전용", "로그인 필요", "관리자 승인제"]),
@@ -2278,7 +2278,7 @@ def build_members():
   <ul class="tool-card__tags">{tags}</ul>
   <div class="tool-card__foot">
     <span class="tool-card__url">{esc(t['label'])}</span>
-    <a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">새 창 열기 {ICONS['up-right']}</a>
+    <a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 {ICONS['up-right']}</a>
   </div>
 </article>""")
     cards.append(f"""<article class="tool-card tool-card--soon">
@@ -2310,13 +2310,13 @@ def build_members():
       <span class="members-notice__icon" aria-hidden="true">{ICONS["lock"]}</span>
       <div>
         <strong>유료회원 전용 컨설팅툴입니다</strong>
-        <p>아래 툴은 승인된 회원 계정으로만 이용할 수 있습니다. 사용 신청 → 관리자 승인 순서로 계정이 열리며, 안내된 회원만 로그인할 수 있습니다. 툴의 상세 화면과 기능은 로그인 후 확인하실 수 있습니다.</p>
+        <p>아래 툴은 승인된 회원 계정으로만 이용할 수 있습니다. 사용 신청 → 관리자 승인 순서로 계정이 열리며, 안내된 회원만 로그인할 수 있습니다.</p>
       </div>
     </div>
 
     <div class="section-head" style="margin-bottom:clamp(20px,2.6vw,28px)">
       <div class="section-head__text"><p class="eyebrow">Consulting Tools</p><h2 class="h2">컨설팅툴 목록</h2>
-      <p class="lead">카드 오른쪽 아래 <strong>새 창 열기</strong>를 누르면 툴이 새 탭에서 열립니다.</p></div>
+      <p class="lead">카드 오른쪽 아래 <strong>로그인 · 접속하기</strong>를 누르면 툴이 새 탭에서 열립니다.</p></div>
     </div>
     <div class="tool-grid">{''.join(cards)}</div>
 
