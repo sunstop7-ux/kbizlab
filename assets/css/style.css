@@ -260,8 +260,19 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 .service-card h3{font-size:clamp(17px,1.7vw,19.5px);color:var(--navy);letter-spacing:-.03em;font-weight:700}
 .service-card__q{font-size:14.5px;color:var(--ink-2);line-height:1.68}
 .service-card__q::before{content:"Q. ";color:var(--gold-strong);font-weight:700}
-.service-card__list{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.service-card__list span{font-size:12px;color:var(--ink-2);background:var(--ivory-2);border-radius:999px;padding:5px 10px;letter-spacing:-.01em}
+.service-card__list{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.chip{
+  position:relative;display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  font-size:12.5px;font-weight:600;color:var(--navy);letter-spacing:-.01em;
+  background:var(--ivory-2);border:1px solid rgba(16,36,71,.10);border-radius:999px;
+  padding:6px 10px 6px 12px;
+  transition:background .2s,border-color .2s,color .2s,transform .16s var(--ease),box-shadow .2s;
+}
+.chip__ico{width:11px;height:11px;flex:0 0 11px;color:var(--gold-strong);opacity:.55;transition:transform .2s,opacity .2s}
+.chip:hover{background:#fff;border-color:rgba(209,183,134,.68);color:var(--navy-2);transform:translateY(-1px);box-shadow:0 8px 16px -12px rgba(16,36,71,.45)}
+.chip:hover .chip__ico{opacity:1;transform:translate(1px,-1px)}
+.chip:active{transform:translateY(0);background:var(--gold-pale);border-color:var(--gold-strong);box-shadow:none}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .service-card__foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft)}
 .service-card__foot a{font-size:13.5px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:7px}
 .service-card__foot a:hover{color:var(--gold-strong)}
@@ -332,6 +343,7 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 .care{margin-top:14px;display:grid;gap:9px}
 .care li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .care li::before{content:"–";color:var(--gold-strong);font-weight:700}
+.care__law{font-size:12.5px !important;color:var(--muted) !important;line-height:1.62 !important;margin-top:2px}
 .mlink{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .mlink a{
   display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;
