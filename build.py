@@ -11,6 +11,13 @@ import html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://kbizlab.co.kr"
+# 네이버·구글 검색에서 찾을 이름 — 상호의 한글 표기(케이비즈랩)까지 함께 노출한다.
+BRAND_ALIASES = ["강민수 기업성장", "강민수 기업성장연구소", "kbizlab", "KbizLab", "케이비즈랩"]
+KEYWORDS = ", ".join([
+    "강민수", "강민수 기업성장", "강민수 기업성장연구소", "kbizlab", "KbizLab", "케이비즈랩",
+    "KbizLab 케이비즈랩", "법인컨설팅", "가업승계", "지배구조", "자본구조", "상속증여",
+    "서초 법인경영 컨설팅", "기업경영컨설턴트",
+])
 ASSET_VER = "20261201l"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
@@ -1223,7 +1230,7 @@ def jsonld_common() -> dict:
         "@type": "Person",
         "@id": SITE + "/#person",
         "name": "강민수",
-        "alternateName": ["Kang Minsu", "강민수(KbizLab)"],
+        "alternateName": ["Kang Minsu", "강민수(KbizLab)"] + BRAND_ALIASES,
         "url": SITE + "/",
         "image": SITE + "/assets/images/portrait-mic.jpg",
         "jobTitle": "법인컨설팅·상속증여·가업승계 전략 컨설턴트 · 기업경영컨설턴트 · 책쓰기강사 · 창업코치 · AI창업컨설턴트 · 법인컨설팅유튜버",
@@ -1254,7 +1261,7 @@ def jsonld_common() -> dict:
         "@type": "Organization",
         "@id": SITE + "/#organization",
         "name": "KbizLab 강민수 기업성장연구소",
-        "alternateName": "KbizLab",
+        "alternateName": BRAND_ALIASES,
         "url": SITE + "/",
         "logo": SITE + "/assets/images/og-image.jpg",
         "description": "중소·중견기업 대표와 오너가를 위한 법인경영·지배구조·자본구조·가업승계 전략 자문과 강의.",
@@ -1309,6 +1316,7 @@ def jsonld_common() -> dict:
         "@id": SITE + "/#website",
         "url": SITE + "/",
         "name": "KbizLab 강민수 기업성장연구소",
+        "alternateName": BRAND_ALIASES,
         "inLanguage": "ko-KR",
         "publisher": {"@id": SITE + "/#organization"},
     }
@@ -1324,8 +1332,9 @@ def jsonld_common() -> dict:
     return {"@context": "https://schema.org", "@graph": [org, person, service, website, faq]}
 
 
-def head(title, desc, path, jsonld=None, og_type="website", extra_head=""):
+def head(title, desc, path, jsonld=None, og_type="website", extra_head="", keywords=None):
     canon = SITE + path
+    kw = KEYWORDS if keywords is None else keywords
     ld = json.dumps(jsonld, ensure_ascii=False, indent=1) if jsonld else ""
     ld_tag = f'<script type="application/ld+json">\n{ld}\n</script>' if ld else ""
     return f"""<!DOCTYPE html>
@@ -1335,6 +1344,7 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="keywords" content="{kw}">
 <meta name="author" content="강민수">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="W7eAX1Q_2RYofgyVhsjBnH4g2jTWxKt6az-5s9ZM2wM">
@@ -1452,7 +1462,7 @@ def footer_html():
       {family_btn("family-btn", "패밀리 사이트")}
     </div>
     <div class="footer__bottom">
-      <p>운영 KbizLab 강민수 기업성장연구소 · 대표 강민수 · {ADDRESS} · 개인정보 보호책임자 강민수</p>
+      <p>운영 케이비즈랩(KbizLab) 강민수 기업성장연구소 · 대표 강민수 · {ADDRESS} · 개인정보 보호책임자 강민수</p>
       <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
     </div>
   </div>
@@ -1469,7 +1479,7 @@ def hero_html():
   <div class="container">
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="hero__kicker">KbizLab 강민수 기업성장연구소</p>
+        <p class="hero__kicker">KbizLab 케이비즈랩 · 강민수 기업성장연구소</p>
         <h1>법인경영부터 가업승계까지,<br>기업의 <em>다음 결정</em>을<br>함께 설계합니다</h1>
         <p class="hero__lead">재무와 세무의 균형을 살피며, 기업의 지분구조와 성장자금, 가업승계 중 무엇부터 준비할지 대표님과 함께 정합니다.</p>
         <div class="hero__actions">
@@ -1510,7 +1520,7 @@ def about_html():
       <div class="about__body reveal">
         <p class="eyebrow">About the Lab</p>
         <h2 class="h2">재무와 세무의 균형으로<br>기업의 다음 단계를 설계합니다</h2>
-        <p class="lead">KbizLab 강민수 기업성장연구소는 중소·중견기업 대표의 경영 의사결정을 돕는 컨설팅 연구소입니다. 강민수 대표는 22년간 3,000여 개 기업을 방문하며 자금 조달부터 주주 구성, 후계자 승계까지 기업의 성장 단계마다 달라지는 고민을 현장에서 함께 다뤄 왔습니다.</p>
+        <p class="lead">KbizLab(케이비즈랩) 강민수 기업성장연구소는 중소·중견기업 대표의 경영 의사결정을 돕는 컨설팅 연구소입니다. 강민수 대표는 22년간 3,000여 개 기업을 방문하며 자금 조달부터 주주 구성, 후계자 승계까지 기업의 성장 단계마다 달라지는 고민을 현장에서 함께 다뤄 왔습니다.</p>
         <p style="margin-top:18px;color:var(--ink-2);font-size:15px">연구소가 중요하게 여기는 기준은 <strong>재무와 세무의 균형</strong>입니다. 가업승계를 준비할 때도 주식을 언제, 누구에게 넘길지와 함께 회사에 필요한 운영자금과 다음 경영자의 경영권까지 봅니다. 서로 연결된 과제를 한눈에 정리하고, 대표님과 함께 실행 순서를 정합니다.</p>
         <blockquote class="about__pull">“무엇부터 해야 하는지 아는 것만으로,<br>대표의 불안은 절반이 줄어듭니다.”</blockquote>
       </div>
@@ -1971,8 +1981,8 @@ def build_index():
 {modal_html()}
 {lightbox_html()}
 {footer_html()}"""
-    title = "KbizLab 강민수 기업성장연구소 | 서초 법인경영·가업승계 컨설팅"
-    desc = "서울 서초에서 중소기업 대표의 법인경영·지배구조·가업승계를 함께 설계합니다. 22년 현장 컨설팅, 3,000여 개 기업 방문, 저서 12권. 첫 상담 무료."
+    title = "KbizLab(케이비즈랩) 강민수 기업성장연구소 | 서초 법인경영·가업승계 컨설팅"
+    desc = "케이비즈랩(KbizLab) 강민수 기업성장연구소가 서울 서초에서 중소기업 대표의 법인경영·지배구조·가업승계를 함께 설계합니다. 22년 현장 컨설팅, 3,000여 개 기업 방문, 저서 12권. 첫 상담 무료."
     out = head(title, desc, "/", jsonld_common()) + "\n<body>\n" + body + "\n</body>\n</html>\n"
     write("index.html", out)
 
@@ -2056,9 +2066,10 @@ def build_education():
 </main>
 {lightbox_html()}
 {footer_html()}"""
-    title = "CEO·법인컨설턴트 교육 | KbizLab 강민수 기업성장연구소"
-    desc = "CEO 법인경영 특강, 법인컨설턴트 양성 과정, 기업 맞춤 강의. 수강 목적에 맞는 과정을 안내합니다. 강의 만족도 4.9/5.0, 누적 출강 50곳 이상."
-    write("education.html", head(title, desc, "/education.html", jsonld_common()) + "\n<body>\n" + body + "\n</body>\n</html>\n")
+    title = "CEO·법인컨설턴트 교육 | KbizLab(케이비즈랩) 강민수 기업성장연구소"
+    desc = "케이비즈랩(KbizLab) 강민수 기업성장연구소의 CEO 법인경영 특강, 법인컨설턴트 양성 과정, 기업 맞춤 강의. 수강 목적에 맞는 과정을 안내합니다. 강의 만족도 4.9/5.0, 누적 출강 50곳 이상."
+    write("education.html", head(title, desc, "/education.html", jsonld_common(),
+                                 keywords="강민수, 강민수 기업성장연구소, 케이비즈랩, KbizLab, " + KEYWORDS) + "\n<body>\n" + body + "\n</body>\n</html>\n")
 
 
 def build_books():
@@ -2141,9 +2152,10 @@ def build_books():
 </section>
 </main>
 {footer_html()}"""
-    title = "저서 12권 · 무료 실무 체크리스트 | KbizLab 강민수 기업성장연구소"
-    desc = "강민수 대표 저서 12권(법인경영의 정석, 가업승계의 비밀, 정책자금·인증·R&D 완전정복 등)과 무료 실무 체크리스트 5종. 예스24·유페이퍼·부크크 구매 링크."
-    write("books.html", head(title, desc, "/books.html", jsonld_common()) + "\n<body>\n" + body + "\n</body>\n</html>\n")
+    title = "저서 12권 · 무료 실무 체크리스트 | KbizLab(케이비즈랩) 강민수 기업성장연구소"
+    desc = "케이비즈랩(KbizLab) 강민수 대표 저서 12권(법인경영의 정석, 가업승계의 비밀, 정책자금·인증·R&D 완전정복 등)과 무료 실무 체크리스트 5종. 예스24·유페이퍼·부크크 구매 링크."
+    write("books.html", head(title, desc, "/books.html", jsonld_common(),
+                                 keywords="강민수, 강민수 저서, 케이비즈랩, KbizLab, " + KEYWORDS) + "\n<body>\n" + body + "\n</body>\n</html>\n")
 
 
 def build_privacy():
@@ -2232,7 +2244,8 @@ Sitemap: {SITE}/sitemap.xml
 > 22년 기업 현장 컨설팅, 3,000여 개 기업 방문, CEO 특강·법인컨설턴트 양성교육, 저서 12권.
 
 ## 핵심 사실
-- 명칭: KbizLab 강민수 기업성장연구소 (KbizLab)
+- 명칭: KbizLab 강민수 기업성장연구소 (한글 표기: 케이비즈랩 / 영문: KbizLab / 대표: 강민수)
+- 검색 이름: 강민수 · 강민수 기업성장 · 강민수 기업성장연구소 · kbizlab · KbizLab · 케이비즈랩
 - 대표: 강민수 (Kang Minsu) — 법인컨설팅·상속증여·가업승계 전략 컨설턴트, 기업경영컨설턴트, 책쓰기강사, 창업코치, AI창업컨설턴트, 법인컨설팅유튜버
 - 주요 경력: 씨이오파트너스(주) 대표이사 · (주)비즈인터페이스 대표이사 · 중기이코노미 기업지원단 본부장 · 한경경영지원단 본부장
 - 실적: 기업 현장 컨설팅 22년, 방문 기업 3,000여 개사, 누적 출강 50곳 이상(강의 만족도 4.9/5.0, 수강생 설문), 저서 12권
