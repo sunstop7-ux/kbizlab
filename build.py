@@ -11,7 +11,7 @@ import html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://sunstop7-ux.github.io/kbizlab"
-ASSET_VER = "20261201d"
+ASSET_VER = "20261201e"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -906,7 +906,7 @@ def hero_html():
           <img src="assets/images/portrait-mic.jpg" alt="KbizLab 강민수 기업성장연구소 강민수 대표" width="1448" height="1086" fetchpriority="high">
           <span class="hero__frame-tag">SEOUL · 서초</span>
         </div>
-        <div class="hero__badge"><b>강민수</b>KbizLab 대표 · 법인컨설팅 22년</div>
+        <div class="hero__badge"><b>강민수</b> KbizLab 대표 · 법인컨설팅 22년</div>
       </figure>
     </div>
     <div class="hero__stats">
