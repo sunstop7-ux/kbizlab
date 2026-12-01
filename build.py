@@ -24,6 +24,7 @@ YOUTUBE_VIDEOS = "https://www.youtube.com/@KbizLab%EA%B8%B0%EC%97%85%EC%84%B1%EC
 NAVER = "https://blog.naver.com/sunstop7"
 TISTORY = "https://kbizlab.tistory.com"
 INSTAGRAM = "https://www.instagram.com/kbizlab/"
+FACEBOOK = "https://www.facebook.com/kangminsoo1"
 GITHUB = "https://github.com/sunstop7-ux"
 YES24 = "https://www.yes24.com/product/author/534829"
 ALADIN = "https://www.aladin.co.kr/author/wauthor_overview.aspx?AuthorSearch=%4010691410"
@@ -38,6 +39,11 @@ ICONS = {
     "play": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>',
     "chevron": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     "close": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    "youtube": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5-4.5-2.5Z" fill="currentColor" stroke="none"/></svg>',
+    "instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    "facebook": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H8v3.1h2.3V21h3.3Z"/></svg>',
+    "naver": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h4.7l5.1 7.7V4H19v16h-4.6l-5.2-7.9V20H5V4Z"/></svg>',
+    "tistory": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h16v3.4H14V20h-4V8.4H4V5Z"/></svg>',
     "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>',
     "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
     "building": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6.5L12 3l8 3.5V21"/><path d="M9 21v-5h6v5M8 9h1.5M14.5 9H16M8 12.5h1.5M14.5 12.5H16"/></svg>',
@@ -677,7 +683,7 @@ def jsonld_common() -> dict:
             "고용지원금", "노무 리스크 점검", "4대보험료", "전기요금 절감",
             "창업 컨설팅", "책쓰기 코칭", "법인컨설팅 유튜브",
         ],
-        "sameAs": [YOUTUBE, NAVER, TISTORY, INSTAGRAM, GITHUB, LECTURE_KIT, YES24, ALADIN],
+        "sameAs": [YOUTUBE, NAVER, TISTORY, INSTAGRAM, FACEBOOK, GITHUB, LECTURE_KIT, YES24, ALADIN],
     }
     org = {
         "@type": "Organization",
@@ -698,7 +704,7 @@ def jsonld_common() -> dict:
         },
         "email": "mailto:" + MAIL,
         "telephone": "+82-10-8353-6477",
-        "sameAs": [YOUTUBE, NAVER, TISTORY, INSTAGRAM, GITHUB, LECTURE_KIT],
+        "sameAs": [YOUTUBE, NAVER, TISTORY, INSTAGRAM, FACEBOOK, GITHUB, LECTURE_KIT],
     }
     service = {
         "@type": "ProfessionalService",
@@ -858,7 +864,9 @@ def footer_html():
           <h4>채널</h4>
           <a href="{NAVER}" target="_blank" rel="noopener">네이버 블로그</a>
           <a href="{TISTORY}" target="_blank" rel="noopener">티스토리</a>
+          <a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브</a>
           <a href="{INSTAGRAM}" target="_blank" rel="noopener">인스타그램</a>
+          <a href="{FACEBOOK}" target="_blank" rel="noopener">페이스북</a>
           <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -1120,6 +1128,7 @@ def ceo_html():
           <a class="btn btn--outline btn--sm" href="books.html">저서 12권 보기</a>
           <a class="btn btn--outline btn--sm" href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 채널 {ICONS["up-right"]}</a>
           <a class="btn btn--outline btn--sm" href="{YES24}" target="_blank" rel="noopener">예스24 저자 페이지 {ICONS["up-right"]}</a>
+          <a class="btn btn--outline btn--sm" href="{FACEBOOK}" target="_blank" rel="noopener">페이스북 {ICONS["up-right"]}</a>
         </div>
       </div>
     </div>
@@ -1219,6 +1228,33 @@ def youtube_html():
         <span class="link-arrow">채널 바로가기 {ICONS["up-right"]}</span>
       </a>
     </div>
+  </div>
+</section>"""
+
+
+def channels_html():
+    chans = [
+        ("naver", "네이버 블로그", "@sunstop7", NAVER, "법인경영·가업승계 실무 글"),
+        ("tistory", "티스토리", "kbizlab.tistory.com", TISTORY, "법령·사례 정리 아카이브"),
+        ("youtube", "유튜브", "@KbizLab기업성장연구소", YOUTUBE, "법인세·승계·복지기금 영상"),
+        ("instagram", "인스타그램", "@kbizlab", INSTAGRAM, "짧은 실무 카드뉴스"),
+        ("facebook", "페이스북", "kangminsoo1", FACEBOOK, "강의·현장 소식"),
+    ]
+    cards = "".join(f"""<a class="channel" href="{url}" target="_blank" rel="noopener">
+  <span class="channel__mark">{ICONS[key]}</span>
+  <span class="channel__body"><b>{name}</b><small>{handle}</small><em>{desc}</em></span>
+  <span class="channel__arrow">{ICONS["up-right"]}</span>
+</a>""" for key, name, handle, url, desc in chans)
+    return f"""<section class="section section--tight section--paper" id="channels">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:22px">
+      <div class="section-head__text reveal">
+        <p class="eyebrow">Official Channels</p>
+        <h2 class="h2" style="font-size:clamp(22px,2.6vw,30px)">다섯 개 채널에서도 만나실 수 있습니다</h2>
+        <p class="lead" style="margin-top:12px">블로그·유튜브·SNS에 같은 기준으로 정리해 올립니다. 편한 채널에서 구독해 두시면 새 글과 영상을 놓치지 않으실 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="channel-grid reveal">{cards}</div>
   </div>
 </section>"""
 
@@ -1337,6 +1373,7 @@ def build_index():
 {ceo_html()}
 {books_html()}
 {youtube_html()}
+{channels_html()}
 {reviews_html()}
 {contact_html()}
 </main>
@@ -1632,6 +1669,7 @@ R&D 컨설팅, 고용지원금, 4대보험료 절감, 전기요금 절감
 - 네이버 블로그: {NAVER}
 - 티스토리: {TISTORY}
 - 인스타그램: {INSTAGRAM}
+- 페이스북: {FACEBOOK}
 
 ## 유의
 - 세무사·변호사·공인노무사·회계사 자격자가 아니며, 세무·법률 자문을 대행하지 않습니다. 개별 사안은 해당 전문가 확인이 필요합니다.
