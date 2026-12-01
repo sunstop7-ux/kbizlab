@@ -1337,6 +1337,8 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head=""):
 <meta name="description" content="{desc}">
 <meta name="author" content="강민수">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="W7eAX1Q_2RYofgyVhsjBnH4g2jTWxKt6az-5s9ZM2wM">
+<meta name="naver-site-verification" content="96b0b7a7231e209c46fcd8510d0811e0136977a4">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="KbizLab 강민수 기업성장연구소">
