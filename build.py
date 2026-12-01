@@ -11,7 +11,7 @@ import html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://sunstop7-ux.github.io/kbizlab"
-ASSET_VER = "20261201h"
+ASSET_VER = "20261201i"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -788,9 +788,9 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head=""):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE}/assets/images/og-image.jpg">
-<meta name="theme-color" content="#0F1E36">
+<meta name="theme-color" content="#102447">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E36'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23B89550' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102447'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23D1B786' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -829,8 +829,8 @@ def header_html(root=""):
 </header>
 <div class="mobile-menu" id="mobile-menu">
   {mob}
-  <a href="tel:01083536477" style="border:0;color:#D8BE8A">전화 {TEL}<span>평일 09:00–18:00</span></a>
-  <a href="mailto:{MAIL}" style="border:0;color:#D8BE8A">이메일 {MAIL}<span>24시간 접수</span></a>
+  <a href="tel:01083536477" style="border:0;color:#E2D2AE">전화 {TEL}<span>평일 09:00–18:00</span></a>
+  <a href="mailto:{MAIL}" style="border:0;color:#E2D2AE">이메일 {MAIL}<span>24시간 접수</span></a>
   {tel_btn("btn btn--gold", "전화로 첫 상담하기")}
 </div>"""
 

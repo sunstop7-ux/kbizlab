@@ -16,7 +16,7 @@ GitHub Pages로 배포되며, 빌드 스크립트로 정적 HTML을 생성합니
 | `books.html` | 저서 12권 · 무료 체크리스트 5종 |
 | `privacy.html` | 개인정보처리방침 |
 | `sitemap.xml` / `robots.txt` / `llms.txt` | 검색·GEO |
-| `assets/css/style.css` | 디자인 시스템 (딥네이비 #0F1E36 · 웜 아이보리 #F8F7F4 · 샴페인 골드 #B89550) |
+| `assets/css/style.css` | 디자인 시스템 (로열 네이비 #102447 · 블루 딥 #163262 · 웜 아이보리 #F8F7F4 · 소프트 골드 #D1B786) |
 | `assets/js/main.js` | 모달 · 후기 펼치기 · 갤러리 라이트박스 · 스크롤 리빌 |
 | `assets/images/` | 프로필·강의 현장·저서 컬렉션·유튜브 썸네일 (외부 CDN 미의존, 로컬 자산) |
 | `build.py` | 페이지 생성 스크립트 (내용 수정 후 `python3 build.py`) |
