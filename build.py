@@ -42,7 +42,7 @@ ALADIN = "https://www.aladin.co.kr/author/wauthor_overview.aspx?AuthorSearch=%40
 FAMILY_SITES = [
     dict(no="01",
          name="KbizLab 홈페이지 · AI 버전",
-         desc="법인경영·가업승계 6개 서비스와 컨설팅 19개 항목을 한 장에 정리해 AI 빌더로 다시 만든 홈페이지",
+         desc="법인경영·가업승계 6개 서비스와 컨설팅 19개 항목을 한 장에 정리한 AI 빌더 홈페이지",
          url="https://kbizlab.site.aiapp.help/?v=1796059204369",
          label="kbizlab.site.aiapp.help"),
     dict(no="02",
