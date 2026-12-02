@@ -103,10 +103,17 @@ MEMBER_TOOLS = [
     dict(no="03",
          name="KbizLab SUITE — 기업진단·가업승계 종합솔루션",
          sub="KbizLab 강민수 기업성장연구소",
-         desc="크레탑 PDF·가결산 스캔(OCR)·직접입력으로 1차 종합 브리핑, 비상장주식 평가·상속세·가업상속공제·증여특례·납부유예·사후관리 추징 시뮬레이션, 세무 계산기 9종·근거 원장 143건, 인증 7종 자가진단, A4 리포트 4종을 한 화면에서 제공합니다. (회원가입·관리자 승인 후 이용)",
+         desc="크레탑 PDF·가결산 스캔(OCR)·직접입력으로 1차 종합 브리핑, 비상장주식 평가·상속세·가업상속공제·증여특례·납부유예·사후관리 추징 시뮬레이션, 세무 계산기 45종·근거 원장 143건, 인증 12종 자가진단, 지원사업·원페이지 빌더, PPTX·Word·A4 리포트 생성을 한 화면에서 제공합니다. (회원가입·관리자 승인 후 이용)",
          url="https://sunstop7-ux.github.io/kbizlab-suite/",
          label="sunstop7-ux.github.io/kbizlab-suite",
-         tags=["유료회원 전용", "세무엔진 1원 검증", "A4 리포트"]),
+         tags=["유료회원 전용", "계산기 45종", "인증 12종", "PPTX·Word"]),
+    dict(no="04",
+         name="KbizLab 지원레이더 — 정부지원사업 실시간 추천·알람",
+         sub="KbizLab 강민수 기업성장연구소",
+         desc="기업마당·K-Startup·소상공인24 실공고 1,740여 건을 실시간 수집해, 기업 프로필·크레탑 PDF 기반 100점 적합도 매칭과 마감 7·3·1일 전 캘린더(.ics)·메일 알림을 제공하는 실시간 공고 레이더입니다. (회원가입·관리자 승인 후 이용)",
+         url="https://sunstop7-ux.github.io/kbizlab-radar/",
+         label="sunstop7-ux.github.io/kbizlab-radar",
+         tags=["유료회원 전용", "실시간 1,700+건", "100점 매칭·알림"]),
 ]
 
 ICONS = {
