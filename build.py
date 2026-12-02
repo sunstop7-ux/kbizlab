@@ -2417,7 +2417,7 @@ def build_members():
 
 
 def build_sitemap():
-    today = "2026-12-01"
+    today = "2026-12-02"
     urls = [("/", "1.0"), ("/education.html", "0.8"), ("/books.html", "0.8"),
             ("/members/", "0.6"), ("/privacy.html", "0.3")]
     items = "".join(
