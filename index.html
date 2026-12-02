@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261202d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203a">
 <script>
 document.documentElement.classList.add('js');
 setTimeout(function () { if (!window.__kbzReady) document.documentElement.classList.remove('js'); }, 2500);
@@ -460,7 +460,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
  ]
 }
 </script>
-
+<link rel="preload" as="image" href="assets/images/editorial/hero-boardroom.jpg" fetchpriority="high">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -487,31 +487,30 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
 </div>
 <main id="main">
 <section class="hero" id="top">
-  <div class="container">
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <p class="hero__kicker">KbizLab 케이비즈랩 · 강민수 기업성장연구소</p>
-        <h1>법인경영부터 가업승계까지,<br>기업의 <em>다음 결정</em>을<br>함께 설계합니다</h1>
-        <p class="hero__lead">재무와 세무의 균형을 살피며, 기업의 지분구조와 성장자금, 가업승계 중 무엇부터 준비할지 대표님과 함께 정합니다.</p>
-        <div class="hero__actions">
-          <a class="btn btn--gold" href="tel:01083536477"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.1-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2L20 14l-.5 2.4a2 2 0 0 1-2.2 1.6C10.9 17.4 6.6 13.1 5 6.1a2 2 0 0 1 1.6-2.2Z"/></svg></span>전화로 첫 상담하기</a>
-          <a class="btn btn--ghost" href="#services">주요 서비스 보기</a>
-        </div>
-        <p class="hero__note">평일 09:00–18:00 · 첫 상담 무료 · 서울 서초</p>
+  <figure class="hero__media" aria-hidden="true">
+    <img src="assets/images/editorial/hero-boardroom.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+  </figure>
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <p class="hero__kicker"><span>KbizLab</span>강민수 기업성장연구소 · 서울 서초</p>
+      <h1>법인경영부터 가업승계까지,<br>기업의 <em>다음 결정</em>을<br>함께 설계합니다</h1>
+      <p class="hero__lead">재무와 세무의 균형을 살피며, 기업의 지분구조와 성장자금, 가업승계 중 무엇부터 준비할지 대표님과 함께 정합니다.</p>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="tel:01083536477"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.1-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2L20 14l-.5 2.4a2 2 0 0 1-2.2 1.6C10.9 17.4 6.6 13.1 5 6.1a2 2 0 0 1 1.6-2.2Z"/></svg></span>전화로 첫 상담하기</a>
+        <a class="btn btn--ghost" href="#services">주요 서비스 보기</a>
       </div>
-      <figure class="hero__figure">
-        <div class="hero__frame">
-          <img src="assets/images/portrait-mic.jpg" alt="KbizLab 강민수 기업성장연구소 강민수 대표" width="1448" height="1086" fetchpriority="high">
-          <span class="hero__frame-tag">SEOUL · 서초</span>
-        </div>
-      </figure>
+      <p class="hero__note">평일 09:00–18:00 · 첫 상담 무료 · 서울 서초</p>
     </div>
-    <div class="hero__stats">
-      <div class="stat"><p class="stat__label">기업 현장 컨설팅</p><p class="stat__value">22<small>년</small></p></div>
-      <div class="stat"><p class="stat__label">방문 기업</p><p class="stat__value">3,000<small>여 개사</small></p></div>
-      <div class="stat"><p class="stat__label">누적 출강 기관·기업</p><p class="stat__value">50<small>곳 이상</small></p></div>
-      <div class="stat"><p class="stat__label">저서</p><p class="stat__value">12<small>권</small></p></div>
-    </div>
+    <figure class="hero__figure">
+      <img src="assets/images/portrait-mic.jpg" alt="KbizLab 강민수 기업성장연구소 강민수 대표" width="1448" height="1086" fetchpriority="high">
+      <figcaption><b>강민수</b><span>KbizLab 강민수 기업성장연구소 대표</span></figcaption>
+    </figure>
+  </div>
+  <div class="hero__stats container">
+    <div class="stat"><p class="stat__label">기업 현장 컨설팅</p><p class="stat__value">22<small>년</small></p></div>
+    <div class="stat"><p class="stat__label">방문 기업</p><p class="stat__value">3,000<small>여 개사</small></p></div>
+    <div class="stat"><p class="stat__label">누적 출강 기관·기업</p><p class="stat__value">50<small>곳 이상</small></p></div>
+    <div class="stat"><p class="stat__label">저서</p><p class="stat__value">12<small>권</small></p></div>
   </div>
 </section>
 <section class="section" id="about">
@@ -547,37 +546,37 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
       <a class="btn btn--outline reveal" href="#items">19개 항목 전체 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="service-grid"><article class="service-card reveal" data-delay="40">
-  <div class="service-card__top"><span class="service-card__no">SERVICE 01</span><span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6.5L12 3l8 3.5V21"/><path d="M9 21v-5h6v5M8 9h1.5M14.5 9H16M8 12.5h1.5M14.5 12.5H16"/></svg></span></div>
+  <div class="service-card__top"><span class="service-card__no">SERVICE 01</span></div>
   <h3>법인 설립 · 지배구조</h3>
   <p class="service-card__q">법인을 세우거나 동업을 시작할 때 지분을 어떻게 나눌까요?</p>
   <div class="service-card__list"><button type="button" class="chip" data-item="svc-incorporate" aria-haspopup="dialog" aria-label="법인 설립 상세 안내 열기">법인 설립<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-shareholders" aria-haspopup="dialog" aria-label="주주 구성 상세 안내 열기">주주 구성<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-control" aria-haspopup="dialog" aria-label="경영권 설계 상세 안내 열기">경영권 설계<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
   <div class="service-card__foot"><button type="button" class="link-arrow" data-item="jangwan">지배구조 설계 상세 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </article><article class="service-card reveal" data-delay="80">
-  <div class="service-card__top"><span class="service-card__no">SERVICE 02</span><span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span></div>
+  <div class="service-card__top"><span class="service-card__no">SERVICE 02</span></div>
   <h3>법인 재무 · 자본구조</h3>
   <p class="service-card__q">미처분이익잉여금과 가지급금, 어디서부터 점검할까요?</p>
   <div class="service-card__list"><button type="button" class="chip" data-item="svc-finance-diagnosis" aria-haspopup="dialog" aria-label="재무제표 진단 상세 안내 열기">재무제표 진단<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-loan-to-shareholder" aria-haspopup="dialog" aria-label="가지급금 상세 안내 열기">가지급금<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-credit-rating" aria-haspopup="dialog" aria-label="신용등급 상세 안내 열기">신용등급<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
   <div class="service-card__foot"><button type="button" class="link-arrow" data-item="credit">자본구조 점검 상세 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </article><article class="service-card reveal" data-delay="120">
-  <div class="service-card__top"><span class="service-card__no">SERVICE 03</span><span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12.5 15V8M17 15v-6"/></svg></span></div>
+  <div class="service-card__top"><span class="service-card__no">SERVICE 03</span></div>
   <h3>정책자금 · 투자유치</h3>
   <p class="service-card__q">사업을 확장하려는데 우리 회사에 맞는 자금 조달은 무엇일까요?</p>
   <div class="service-card__list"><button type="button" class="chip" data-item="svc-policy-fund" aria-haspopup="dialog" aria-label="정책자금 상세 안내 열기">정책자금<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-investment" aria-haspopup="dialog" aria-label="투자유치 상세 안내 열기">투자유치<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-funding-plan" aria-haspopup="dialog" aria-label="조달 계획 상세 안내 열기">조달 계획<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
   <div class="service-card__foot"><button type="button" class="link-arrow" data-item="rnd">자금조달 상세 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </article><article class="service-card reveal" data-delay="160">
-  <div class="service-card__top"><span class="service-card__no">SERVICE 04</span><span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+  <div class="service-card__top"><span class="service-card__no">SERVICE 04</span></div>
   <h3>기업인증 · 연구소 · R&D</h3>
   <p class="service-card__q">우리 회사는 어떤 인증부터 준비해야 할까요?</p>
   <div class="service-card__list"><button type="button" class="chip" data-item="svc-venture-innobiz" aria-haspopup="dialog" aria-label="벤처·이노비즈 상세 안내 열기">벤처·이노비즈<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-research-lab" aria-haspopup="dialog" aria-label="기업부설연구소 상세 안내 열기">기업부설연구소<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-iso" aria-haspopup="dialog" aria-label="ISO 상세 안내 열기">ISO<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
   <div class="service-card__foot"><button type="button" class="link-arrow" data-item="lab">인증 로드맵 상세 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </article><article class="service-card reveal" data-delay="200">
-  <div class="service-card__top"><span class="service-card__no">SERVICE 05</span><span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2.8 20c0-3.1 2.3-5.4 5.2-5.4 1.4 0 2.6.5 3.5 1.4"/><path d="M13.5 12.5h7m-3-3 3 3-3 3"/></svg></span></div>
+  <div class="service-card__top"><span class="service-card__no">SERVICE 05</span></div>
   <h3>가업승계 · 상속 · 증여</h3>
   <p class="service-card__q">자녀에게 회사를 넘기려면 언제부터 준비해야 할까요?</p>
   <div class="service-card__list"><button type="button" class="chip" data-item="svc-succession-scenario" aria-haspopup="dialog" aria-label="승계 시나리오 상세 안내 열기">승계 시나리오<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-gift-exception" aria-haspopup="dialog" aria-label="증여세 과세특례 상세 안내 열기">증여세 과세특례<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-family-deduction" aria-haspopup="dialog" aria-label="가업상속공제 상세 안내 열기">가업상속공제<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
   <div class="service-card__foot"><a class="link-arrow" href="#contact">승계 준비 상세 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </article><article class="service-card reveal" data-delay="240">
-  <div class="service-card__top"><span class="service-card__no">SERVICE 06</span><span class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span></div>
+  <div class="service-card__top"><span class="service-card__no">SERVICE 06</span></div>
   <h3>CEO · 법인컨설턴트 교육</h3>
   <p class="service-card__q">경영자와 실무자가 현장 사례를 배우고 싶습니다.</p>
   <div class="service-card__list"><button type="button" class="chip" data-item="svc-ceo-lecture" aria-haspopup="dialog" aria-label="CEO 특강 상세 안내 열기">CEO 특강<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-consultant-course" aria-haspopup="dialog" aria-label="양성 과정 상세 안내 열기">양성 과정<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button type="button" class="chip" data-item="svc-custom-training" aria-haspopup="dialog" aria-label="기업 맞춤 강의 상세 안내 열기">기업 맞춤 강의<span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
@@ -2122,6 +2121,6 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
     </div>
   </div>
 </div>
-<script src="assets/js/main.js?v=20261202d" defer></script>
+<script src="assets/js/main.js?v=20261203a" defer></script>
 </body>
 </html>

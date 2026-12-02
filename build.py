@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261202d"
+ASSET_VER = "20261203a"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -1538,31 +1538,30 @@ def footer_html(root=""):
 # ---------------------------------------------------------------------------
 def hero_html():
     return f"""<section class="hero" id="top">
-  <div class="container">
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <p class="hero__kicker">KbizLab 케이비즈랩 · 강민수 기업성장연구소</p>
-        <h1>법인경영부터 가업승계까지,<br>기업의 <em>다음 결정</em>을<br>함께 설계합니다</h1>
-        <p class="hero__lead">재무와 세무의 균형을 살피며, 기업의 지분구조와 성장자금, 가업승계 중 무엇부터 준비할지 대표님과 함께 정합니다.</p>
-        <div class="hero__actions">
-          {tel_btn("btn btn--gold", "전화로 첫 상담하기")}
-          <a class="btn btn--ghost" href="#services">주요 서비스 보기</a>
-        </div>
-        <p class="hero__note">평일 09:00–18:00 · 첫 상담 무료 · 서울 서초</p>
+  <figure class="hero__media" aria-hidden="true">
+    <img src="assets/images/editorial/hero-boardroom.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+  </figure>
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <p class="hero__kicker"><span>KbizLab</span>강민수 기업성장연구소 · 서울 서초</p>
+      <h1>법인경영부터 가업승계까지,<br>기업의 <em>다음 결정</em>을<br>함께 설계합니다</h1>
+      <p class="hero__lead">재무와 세무의 균형을 살피며, 기업의 지분구조와 성장자금, 가업승계 중 무엇부터 준비할지 대표님과 함께 정합니다.</p>
+      <div class="hero__actions">
+        {tel_btn("btn btn--gold", "전화로 첫 상담하기")}
+        <a class="btn btn--ghost" href="#services">주요 서비스 보기</a>
       </div>
-      <figure class="hero__figure">
-        <div class="hero__frame">
-          <img src="assets/images/portrait-mic.jpg" alt="KbizLab 강민수 기업성장연구소 강민수 대표" width="1448" height="1086" fetchpriority="high">
-          <span class="hero__frame-tag">SEOUL · 서초</span>
-        </div>
-      </figure>
+      <p class="hero__note">평일 09:00–18:00 · 첫 상담 무료 · 서울 서초</p>
     </div>
-    <div class="hero__stats">
-      <div class="stat"><p class="stat__label">기업 현장 컨설팅</p><p class="stat__value">22<small>년</small></p></div>
-      <div class="stat"><p class="stat__label">방문 기업</p><p class="stat__value">3,000<small>여 개사</small></p></div>
-      <div class="stat"><p class="stat__label">누적 출강 기관·기업</p><p class="stat__value">50<small>곳 이상</small></p></div>
-      <div class="stat"><p class="stat__label">저서</p><p class="stat__value">12<small>권</small></p></div>
-    </div>
+    <figure class="hero__figure">
+      <img src="assets/images/portrait-mic.jpg" alt="KbizLab 강민수 기업성장연구소 강민수 대표" width="1448" height="1086" fetchpriority="high">
+      <figcaption><b>강민수</b><span>KbizLab 강민수 기업성장연구소 대표</span></figcaption>
+    </figure>
+  </div>
+  <div class="hero__stats container">
+    <div class="stat"><p class="stat__label">기업 현장 컨설팅</p><p class="stat__value">22<small>년</small></p></div>
+    <div class="stat"><p class="stat__label">방문 기업</p><p class="stat__value">3,000<small>여 개사</small></p></div>
+    <div class="stat"><p class="stat__label">누적 출강 기관·기업</p><p class="stat__value">50<small>곳 이상</small></p></div>
+    <div class="stat"><p class="stat__label">저서</p><p class="stat__value">12<small>권</small></p></div>
   </div>
 </section>"""
 
@@ -1615,7 +1614,7 @@ def services_html():
         else:
             foot = f'<button type="button" class="link-arrow" data-item="{item_key}">{cta} {ICONS["arrow"]}</button>'
         cards.append(f"""<article class="service-card reveal" data-delay="{i*40}">
-  <div class="service-card__top"><span class="service-card__no">SERVICE {i:02d}</span><span class="service-card__icon">{ICONS[icon]}</span></div>
+  <div class="service-card__top"><span class="service-card__no">SERVICE {i:02d}</span></div>
   <h3>{title}</h3>
   <p class="service-card__q">{q}</p>
   <div class="service-card__list">{tags_html}</div>
@@ -2046,7 +2045,8 @@ def build_index():
 {footer_html()}"""
     title = "KbizLab(케이비즈랩) 강민수 기업성장연구소 | 서초 법인경영·가업승계 컨설팅"
     desc = "케이비즈랩(KbizLab) 강민수 기업성장연구소가 서울 서초에서 중소기업 대표의 법인경영·지배구조·가업승계를 함께 설계합니다. 22년 현장 컨설팅, 3,000여 개 기업 방문, 저서 12권. 첫 상담 무료."
-    out = head(title, desc, "/", jsonld_common()) + "\n<body>\n" + body + "\n</body>\n</html>\n"
+    preload = '<link rel="preload" as="image" href="assets/images/editorial/hero-boardroom.jpg" fetchpriority="high">'
+    out = head(title, desc, "/", jsonld_common(), extra_head=preload) + "\n<body>\n" + body + "\n</body>\n</html>\n"
     write("index.html", out)
 
 
@@ -2419,7 +2419,7 @@ def build_members():
 
 
 def build_sitemap():
-    today = "2026-12-02"
+    today = "2026-12-03"
     urls = [("/", "1.0"), ("/education.html", "0.8"), ("/books.html", "0.8"),
             ("/members/", "0.6"), ("/privacy.html", "0.3")]
     items = "".join(
