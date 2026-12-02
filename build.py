@@ -2060,7 +2060,7 @@ def build_education():
     trs = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
     gallery = ["lecture-academy-7.jpg", "lecture-special-2018.jpg", "lecture-roundtable.jpg", "lecture-hall.jpg", "lecture-seminar.jpg", "lecture-whiteboard-1.jpg"]
     shots = "".join(gallery_item(fn, cap, sz) for fn, cap, sz in GALLERY if fn in gallery)
-    body = f"""{header_html()}
+    body = f"""{header_html(root="./")}
 <main id="main">
 <section class="page-hero">
   <div class="container">
@@ -2128,7 +2128,7 @@ def build_education():
 </section>
 </main>
 {lightbox_html()}
-{footer_html()}"""
+{footer_html(root="./")}"""
     title = "CEO·법인컨설턴트 교육 | KbizLab(케이비즈랩) 강민수 기업성장연구소"
     desc = "케이비즈랩(KbizLab) 강민수 기업성장연구소의 CEO 법인경영 특강, 법인컨설턴트 양성 과정, 기업 맞춤 강의. 수강 목적에 맞는 과정을 안내합니다. 강의 만족도 4.9/5.0, 누적 출강 50곳 이상."
     write("education.html", head(title, desc, "/education.html", jsonld_common(),
@@ -2156,7 +2156,7 @@ def build_books():
   <p>{d}</p>
   <div class="book-item__links"><a href="{CHECKLISTS}" target="_blank" rel="noopener">체크리스트 열기 →</a></div>
 </div>""" for i, (num, n, d) in enumerate(CHECKLIST_LIST))
-    body = f"""{header_html()}
+    body = f"""{header_html(root="./")}
 <main id="main">
 <section class="page-hero">
   <div class="container">
@@ -2214,7 +2214,7 @@ def build_books():
   </div>
 </section>
 </main>
-{footer_html()}"""
+{footer_html(root="./")}"""
     title = "저서 12권 · 무료 실무 체크리스트 | KbizLab(케이비즈랩) 강민수 기업성장연구소"
     desc = "케이비즈랩(KbizLab) 강민수 대표 저서 12권(법인경영의 정석, 가업승계의 비밀, 정책자금·인증·R&D 완전정복 등)과 무료 실무 체크리스트 5종. 예스24·유페이퍼·부크크 구매 링크."
     write("books.html", head(title, desc, "/books.html", jsonld_common(),
@@ -2222,7 +2222,7 @@ def build_books():
 
 
 def build_privacy():
-    body = f"""{header_html()}
+    body = f"""{header_html(root="./")}
 <main id="main">
 <section class="page-hero">
   <div class="container">
@@ -2283,7 +2283,7 @@ def build_privacy():
   </div>
 </section>
 </main>
-{footer_html()}"""
+{footer_html(root="./")}"""
     title = "개인정보처리방침 | KbizLab 강민수 기업성장연구소"
     desc = "KbizLab 강민수 기업성장연구소의 개인정보처리방침. 수집 항목, 이용 목적, 보유 기간, 정보주체의 권리, 개인정보 보호책임자 안내."
     write("privacy.html", head(title, desc, "/privacy.html") + "\n<body>\n" + body + "\n</body>\n</html>\n")
