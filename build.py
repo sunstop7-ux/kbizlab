@@ -93,7 +93,7 @@ MEMBER_TOOLS = [
          tags=["유료회원 전용", "로그인 필요", "관리자 승인제"],
          video="PI92pe3qxqs"),
     dict(no="02",
-         name="크레탑360 (CRETOP 360) 기업진단·절세 시뮬레이터",
+         name="크레탑360 — 신용등급·재무비율·절세 시뮬레이터",
          sub="KbizLab 강민수 기업성장연구소",
          desc="크레탑(CRETOP) PDF(스캔본 자동 OCR 포함)를 올리면 12개 모듈로 기업신용등급·재무비율 진단, 법인세·배당 종합과세 절세 시뮬레이션, 등급 개선 전후 비교, A4 29페이지 컨설팅 리포트까지 브라우저에서 바로 생성하는 실무 툴입니다. (회원가입 및 관리자 승인 후 이용)",
          url="https://sunstop7-ux.github.io/cretop360/",
@@ -101,7 +101,7 @@ MEMBER_TOOLS = [
          tags=["유료회원 전용", "회원가입·승인제", "스캔 PDF OCR"],
          video="D_pB-aW9-sc"),
     dict(no="03",
-         name="KbizLab SUITE — 기업진단·가업승계 종합솔루션",
+         name="KbizLab SUITE — 가업승계·세무계산기 45종·인증 12종 올인원",
          sub="KbizLab 강민수 기업성장연구소",
          desc="크레탑 PDF·가결산 스캔(OCR)·직접입력으로 1차 종합 브리핑, 비상장주식 평가·상속세·가업상속공제·증여특례·납부유예·사후관리 추징 시뮬레이션, 세무 계산기 45종·근거 원장 143건, 인증 12종 자가진단, 지원사업·원페이지 빌더, PPTX·Word·A4 리포트 생성을 한 화면에서 제공합니다. (회원가입·관리자 승인 후 이용)",
          url="https://sunstop7-ux.github.io/kbizlab-suite/",
@@ -2379,8 +2379,8 @@ def build_members():
 {footer_html(root="../")}"""
     title = "유료회원존 · 컨설팅툴 | KbizLab 강민수 기업성장연구소"
     desc = ("케이비즈랩(KbizLab) 강민수 기업성장연구소 유료회원 전용 컨설팅툴. "
-            "사내근로복지기금 컨설팅 시뮬레이터, 크레탑360 기업진단·절세 시뮬레이터, "
-            "기업진단·가업승계 종합솔루션 KbizLab SUITE를 모았습니다. 승인된 회원 계정으로 로그인해 이용합니다.")
+            "사내근로복지기금 컨설팅 시뮬레이터, 크레탑360 신용등급·재무비율·절세 시뮬레이터, "
+            "가업승계·세무계산기 45종·인증 12종 올인원 KbizLab SUITE를 모았습니다. 승인된 회원 계정으로 로그인해 이용합니다.")
     jsonld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
