@@ -235,19 +235,23 @@
 
   /* ---------- tool preview (shorts) modal ---------- */
   var vmodal = document.getElementById('video-modal');
-  var vFrame = vmodal ? vmodal.querySelector('.vmodal__frame iframe') : null;
   var vTitle = vmodal ? vmodal.querySelector('.vmodal__title') : null;
   var vLastFocused = null;
 
   function openVideo(btn) {
-    if (!vmodal || !vFrame) return;
+    if (!vmodal) return;
     var id = btn.getAttribute('data-video');
     if (!id) return;
     var name = btn.getAttribute('data-video-title') || '컨설팅툴';
+    var frame = vmodal.querySelector('.vmodal__frame');
+    if (!frame) return;
     vLastFocused = document.activeElement;
     if (vTitle) vTitle.textContent = name;
-    vFrame.setAttribute('title', name + ' 1분 미리보기 영상');
-    vFrame.setAttribute('src', 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1');
+    if (id.indexOf('.mp4') !== -1 || id.indexOf('/') !== -1) {
+      frame.innerHTML = '<video src="' + encodeURI(id) + '" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000;border:0;border-radius:18px"></video>';
+    } else {
+      frame.innerHTML = '<iframe id="video-frame" title="' + name + ' 1분 미리보기 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1"></iframe>';
+    }
     vmodal.classList.add('is-open');
     vmodal.setAttribute('aria-hidden', 'false');
     lockScroll();
@@ -261,7 +265,8 @@
     if (!vmodal || !vmodal.classList.contains('is-open')) return;
     vmodal.classList.remove('is-open');
     vmodal.setAttribute('aria-hidden', 'true');
-    if (vFrame) vFrame.removeAttribute('src'); /* 재생 즉시 중지 */
+    var frame = vmodal.querySelector('.vmodal__frame');
+    if (frame) frame.innerHTML = ''; /* 재생 즉시 중지 */
     unlockScroll();
     if (vLastFocused && vLastFocused.focus) vLastFocused.focus({ preventScroll: true });
   }
