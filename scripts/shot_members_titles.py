@@ -1,4 +1,4 @@
-import asyncio, os, sys
+import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 
 # usage: python3 scripts/shot_members_titles.py <base_url> <out_prefix>
@@ -11,9 +11,10 @@ _srv = None
 if ARG == "local":
     import http.server, socketserver, threading, functools
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=".")
-    _srv = socketserver.TCPServer(("127.0.0.1", 8899), handler)
+    socketserver.TCPServer.allow_reuse_address = True
+    _srv = socketserver.TCPServer(("127.0.0.1", 8901), handler)
     threading.Thread(target=_srv.serve_forever, daemon=True).start()
-    BASE = "http://127.0.0.1:8899"
+    BASE = "http://127.0.0.1:8901"
 else:
     BASE = ARG
 
@@ -29,9 +30,8 @@ async def main():
             errs = []
             pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            r = await pg.goto(BASE + "/members/?t=" + name, wait_until="networkidle")
-            await pg.wait_for_timeout(800)
-            # scroll through to trigger reveal animations
+            await pg.goto(BASE + "/members/?t=" + name, wait_until="networkidle")
+            await pg.wait_for_timeout(700)
             h = await pg.evaluate("() => document.body.scrollHeight")
             y = 0
             while y < h:
@@ -40,45 +40,57 @@ async def main():
                 await pg.wait_for_timeout(120)
             await pg.evaluate("() => window.scrollTo(0,0)")
             await pg.wait_for_timeout(400)
-            # card list screenshot
-            grid = await pg.query_selector(".members-grid, .tool-grid, .tools-grid")
-            if grid:
-                await grid.screenshot(path=os.path.join(OUT, f"{PREFIX}-{name}-cards.png"))
-            await pg.screenshot(path=os.path.join(OUT, f"{PREFIX}-{name}.png"), full_page=True)
-            res[name] = await pg.evaluate("""() => {
+
+            info = await pg.evaluate("""() => {
               const cards = [...document.querySelectorAll('.tool-card')];
               return {
                 title: document.title,
                 overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-                console: null,
                 cards: cards.map(c => {
                   const h = c.querySelector('h3');
                   const cs = h ? getComputedStyle(h) : null;
                   const cr = c.getBoundingClientRect();
                   const hr = h ? h.getBoundingClientRect() : null;
-                  const lh = cs ? parseFloat(cs.lineHeight) || 0 : 0;
-                  const fs = cs ? parseFloat(cs.fontSize) : 0;
-                  // count rendered lines
-                  const lines = hr ? Math.round(hr.height / (lh || fs * 1.45)) : 0;
-                  // overlaps with next element?
+                  const lh = cs ? (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.45) : 0;
                   const next = h ? h.nextElementSibling : null;
                   const nr = next ? next.getBoundingClientRect() : null;
                   return {
                     text: h ? h.innerText : null,
+                    no: c.querySelector('.tool-card__no') ? c.querySelector('.tool-card__no').innerText : null,
                     cardW: Math.round(cr.width),
                     h3H: hr ? Math.round(hr.height) : null,
-                    lines: lines,
+                    lines: hr ? Math.round(hr.height / lh) : null,
                     hOverflow: h ? h.scrollWidth - h.clientWidth : null,
                     overlapNext: (hr && nr) ? Math.round(nr.top - hr.bottom) : null,
                     clipped: h ? h.scrollHeight > h.clientHeight + 1 : null,
+                    scrollY: window.scrollY,
                   };
                 })
               };
             }""")
-            res[name]["console"] = errs
+
+            # per-card viewport screenshots (kept below sticky header)
+            for i in range(len(info["cards"])):
+                el = (await pg.query_selector_all(".tool-card"))[i]
+                box = await el.bounding_box()
+                await pg.evaluate("(v) => window.scrollTo({top:v,behavior:'instant'})",
+                                  max(0, box["y"] + (await pg.evaluate("() => window.scrollY")) - 210))
+                await pg.wait_for_timeout(350)
+                box2 = await el.bounding_box()
+                sy = await pg.evaluate("() => window.scrollY")
+                await pg.screenshot(path=os.path.join(OUT, f"{PREFIX}-{name}-card{i+1}.png"),
+                                    clip={"x": max(0, box2["x"] - 6), "y": max(0, box2["y"] - 6),
+                                          "width": min(vp["width"], box2["width"] + 12),
+                                          "height": min(vp["height"], box2["height"] + 12)})
+                info["cards"][i]["shotScrollY"] = sy
+
+            await pg.evaluate("() => window.scrollTo(0,0)")
+            await pg.wait_for_timeout(400)
+            await pg.screenshot(path=os.path.join(OUT, f"{PREFIX}-{name}.png"), full_page=True)
+            info["console"] = errs
+            res[name] = info
             await ctx.close()
         await b.close()
-    import json
     print(json.dumps(res, ensure_ascii=False, indent=1))
 
 

@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261202b"
+ASSET_VER = "20261202c"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -2322,7 +2322,7 @@ def build_members():
     <span class="tool-card__no">TOOL {t['no']}</span>
     <span class="tool-card__state">이용 가능</span>
   </div>
-  <h3>{esc(t['name'])}</h3>
+  <h3>{esc(t['name']).replace('45종·인증 12종', '<span class="nw">45종·인증 12종</span>')}</h3>
   <p class="tool-card__sub">{esc(t['sub'])}</p>
   <p class="tool-card__desc">{esc(t['desc'])}</p>
   <ul class="tool-card__tags">{tags}</ul>

@@ -897,6 +897,7 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 }
 .tool-card__state--soon{color:var(--muted);background:rgba(16,36,71,.05);border-color:var(--line)}
 .tool-card h3{font-family:var(--serif);font-size:clamp(17px,1.85vw,21px);color:var(--navy);line-height:1.45;letter-spacing:-.03em}
+.tool-card h3 .nw{white-space:nowrap}
 .tool-card__sub{font-size:11.5px;letter-spacing:.05em;color:var(--gold-strong);font-weight:700}
 .tool-card__desc{font-size:13.8px;color:var(--ink-2);line-height:1.8}
 .tool-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
