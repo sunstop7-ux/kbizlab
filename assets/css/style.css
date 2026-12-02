@@ -880,6 +880,7 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 .members-notice p{margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.8}
 
 .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (min-width:1100px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tool-card{
   display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.6vw,30px);
   background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);
@@ -952,4 +953,10 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 @media (min-width:961px){
   .nav a{padding:8px 8px;font-size:13.2px}
   .nav a.nav__members{padding:5px 9px;margin-left:2px;gap:4px}
+}
+
+@media (min-width:1100px){
+  .tool-card__url{max-width:100%;word-break:normal;overflow-wrap:break-word}
+  .tool-card__actions{width:100%;margin-left:0}
+  .tool-card__play,.tool-card__cta{flex:1 1 auto;justify-content:center}
 }

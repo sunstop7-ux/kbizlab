@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261202a"
+ASSET_VER = "20261202b"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -100,6 +100,13 @@ MEMBER_TOOLS = [
          label="sunstop7-ux.github.io/cretop360",
          tags=["유료회원 전용", "회원가입·승인제", "스캔 PDF OCR"],
          video="D_pB-aW9-sc"),
+    dict(no="03",
+         name="KbizLab SUITE — 기업진단·가업승계 종합솔루션",
+         sub="KbizLab 강민수 기업성장연구소",
+         desc="크레탑 PDF·가결산 스캔(OCR)·직접입력으로 1차 종합 브리핑, 비상장주식 평가·상속세·가업상속공제·증여특례·납부유예·사후관리 추징 시뮬레이션, 세무 계산기 9종·근거 원장 143건, 인증 7종 자가진단, A4 리포트 4종을 한 화면에서 제공합니다. (회원가입·관리자 승인 후 이용)",
+         url="https://sunstop7-ux.github.io/kbizlab-suite/",
+         label="sunstop7-ux.github.io/kbizlab-suite",
+         tags=["유료회원 전용", "세무엔진 1원 검증", "A4 리포트"]),
 ]
 
 ICONS = {
@@ -2317,19 +2324,6 @@ def build_members():
     <div class="tool-card__actions">{play}<a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 {ICONS['up-right']}</a></div>
   </div>
 </article>""")
-    cards.append(f"""<article class="tool-card tool-card--soon">
-  <div class="tool-card__top">
-    <span class="tool-card__no">NEXT</span>
-    <span class="tool-card__state tool-card__state--soon">준비 중</span>
-  </div>
-  <h3>다음 컨설팅툴을 준비하고 있습니다</h3>
-  <p class="tool-card__sub">{esc('KbizLab 강민수 기업성장연구소')}</p>
-  <p class="tool-card__desc">정관·배당, 자본구조, 가업승계처럼 자문 현장에서 반복해서 계산하는 업무를 툴로 만들고 있습니다. 완성되는 대로 이 자리에 링크가 추가됩니다.</p>
-  <div class="tool-card__foot">
-    <span class="tool-card__url">유료회원존 · 계속 추가</span>
-    <a class="tool-card__cta tool-card__cta--quiet" href="mailto:{MAIL}?subject=%EC%BB%A8%EC%84%A4%ED%8C%85%ED%88%B4%20%EC%9D%98%EA%B2%AC">필요한 툴 알려주기</a>
-  </div>
-</article>""")
     body = f"""{header_html(root="../")}
 <main id="main">
 <section class="page-hero">
@@ -2378,7 +2372,8 @@ def build_members():
 {footer_html(root="../")}"""
     title = "유료회원존 · 컨설팅툴 | KbizLab 강민수 기업성장연구소"
     desc = ("케이비즈랩(KbizLab) 강민수 기업성장연구소 유료회원 전용 컨설팅툴. "
-            "사내근로복지기금 컨설팅 시뮬레이터 등 실무 도구를 모았습니다. 승인된 회원 계정으로 로그인해 이용합니다.")
+            "사내근로복지기금 컨설팅 시뮬레이터, 크레탑360 기업진단·절세 시뮬레이터, "
+            "기업진단·가업승계 종합솔루션 KbizLab SUITE를 모았습니다. 승인된 회원 계정으로 로그인해 이용합니다.")
     jsonld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -2404,7 +2399,8 @@ def build_members():
             for t in MEMBER_TOOLS
         ],
     }
-    kw = "유료회원존, 컨설팅툴, 사내근로복지기금 컨설팅 시뮬레이터, 크레탑360, CRETOP 360, 케이비즈랩, KbizLab, " + KEYWORDS
+    kw = ("유료회원존, 컨설팅툴, 사내근로복지기금 컨설팅 시뮬레이터, 크레탑360, CRETOP 360, "
+          "KbizLab SUITE, 기업진단, 가업승계, 케이비즈랩, KbizLab, " + KEYWORDS)
     extra = ('<link rel="preconnect" href="https://www.youtube.com">\n'
              '<link rel="preconnect" href="https://i.ytimg.com">')
     out = (head(title, desc, "/members/", jsonld, keywords=kw, root="../", extra_head=extra)
