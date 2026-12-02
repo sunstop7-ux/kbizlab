@@ -21,6 +21,7 @@ KEYWORDS = ", ".join([
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
 ASSET_VER = "20261203a"
+VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -107,7 +108,7 @@ MEMBER_TOOLS = [
          url="https://sunstop7-ux.github.io/kbizlab-suite/",
          label="sunstop7-ux.github.io/kbizlab-suite",
          tags=["유료회원 전용", "계산기 45종", "인증 12종", "PPTX·Word"],
-         video="../assets/video/suite-shorts.mp4"),
+         video=f"../assets/video/suite-shorts.mp4?v={VIDEO_VER}"),
     dict(no="04",
          name="KbizLab 지원레이더 — 정부지원사업 실시간 추천·알람",
          sub="KbizLab 강민수 기업성장연구소",
