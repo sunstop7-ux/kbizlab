@@ -233,10 +233,65 @@
     });
   }
 
+  /* ---------- tool preview (shorts) modal ---------- */
+  var vmodal = document.getElementById('video-modal');
+  var vFrame = vmodal ? vmodal.querySelector('.vmodal__frame iframe') : null;
+  var vTitle = vmodal ? vmodal.querySelector('.vmodal__title') : null;
+  var vLastFocused = null;
+
+  function openVideo(btn) {
+    if (!vmodal || !vFrame) return;
+    var id = btn.getAttribute('data-video');
+    if (!id) return;
+    var name = btn.getAttribute('data-video-title') || '컨설팅툴';
+    vLastFocused = document.activeElement;
+    if (vTitle) vTitle.textContent = name;
+    vFrame.setAttribute('title', name + ' 1분 미리보기 영상');
+    vFrame.setAttribute('src', 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1');
+    vmodal.classList.add('is-open');
+    vmodal.setAttribute('aria-hidden', 'false');
+    lockScroll();
+    var vClose = vmodal.querySelector('.vmodal__close');
+    if (vClose) vClose.focus({ preventScroll: true });
+    var vBody = vmodal.querySelector('.vmodal__body');
+    if (vBody) vBody.scrollTop = 0;
+  }
+
+  function closeVideo() {
+    if (!vmodal || !vmodal.classList.contains('is-open')) return;
+    vmodal.classList.remove('is-open');
+    vmodal.setAttribute('aria-hidden', 'true');
+    if (vFrame) vFrame.removeAttribute('src'); /* 재생 즉시 중지 */
+    unlockScroll();
+    if (vLastFocused && vLastFocused.focus) vLastFocused.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = e.target && e.target.closest ? e.target.closest('[data-video]') : null;
+    if (trigger) { e.preventDefault(); openVideo(trigger); return; }
+    var closer = e.target && e.target.closest ? e.target.closest('[data-video-close]') : null;
+    if (closer) closeVideo();
+  });
+
+  if (vmodal) {
+    vmodal.addEventListener('click', function (e) {
+      if (e.target === vmodal) closeVideo();
+    });
+    vmodal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = vmodal.querySelectorAll('button, a[href], iframe, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (family && family.classList.contains('is-open')) closeFamily();
+      if (vmodal && vmodal.classList.contains('is-open')) closeVideo();
+      else if (family && family.classList.contains('is-open')) closeFamily();
       else if (lb && lb.classList.contains('is-open')) closeLightbox();
       else if (modal && modal.classList.contains('is-open')) closeItem();
       else if (document.body.classList.contains('nav-open')) { closeNav(); document.body.style.overflow = ''; }

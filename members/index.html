@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261201q">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261202a">
 <script>
 document.documentElement.classList.add('js');
 setTimeout(function () { if (!window.__kbzReady) document.documentElement.classList.remove('js'); }, 2500);
@@ -106,7 +106,8 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
  ]
 }
 </script>
-
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -152,7 +153,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
 
     <div class="section-head" style="margin-bottom:clamp(20px,2.6vw,28px)">
       <div class="section-head__text"><p class="eyebrow">Consulting Tools</p><h2 class="h2">컨설팅툴 목록</h2>
-      <p class="lead">카드 오른쪽 아래 <strong>로그인 · 접속하기</strong>를 누르면 툴이 새 탭에서 열립니다.</p></div>
+      <p class="lead">로그인 전에 <strong>▶ 1분 미리보기</strong>로 실제 화면을 먼저 확인할 수 있습니다. <strong>로그인 · 접속하기</strong>를 누르면 툴이 새 탭에서 열립니다.</p></div>
     </div>
     <div class="tool-grid"><article class="tool-card">
   <div class="tool-card__top">
@@ -165,7 +166,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
   <ul class="tool-card__tags"><li>유료회원 전용</li><li>로그인 필요</li><li>관리자 승인제</li></ul>
   <div class="tool-card__foot">
     <span class="tool-card__url">web-production-a93a2c64.up.railway.app</span>
-    <a class="tool-card__cta" href="https://web-production-a93a2c64.up.railway.app/retire/presentation" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <div class="tool-card__actions"><button type="button" class="tool-card__play" data-video="PI92pe3qxqs" data-video-title="사내근로복지기금 컨설팅 시뮬레이터" aria-label="사내근로복지기금 컨설팅 시뮬레이터 1분 미리보기 영상 열기"><span class="tool-card__play-ico" aria-hidden="true">▶</span>1분 미리보기</button><a class="tool-card__cta" href="https://web-production-a93a2c64.up.railway.app/retire/presentation" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
   </div>
 </article><article class="tool-card">
   <div class="tool-card__top">
@@ -178,7 +179,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
   <ul class="tool-card__tags"><li>유료회원 전용</li><li>회원가입·승인제</li><li>스캔 PDF OCR</li></ul>
   <div class="tool-card__foot">
     <span class="tool-card__url">sunstop7-ux.github.io/cretop360</span>
-    <a class="tool-card__cta" href="https://sunstop7-ux.github.io/cretop360/" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <div class="tool-card__actions"><button type="button" class="tool-card__play" data-video="D_pB-aW9-sc" data-video-title="크레탑360 (CRETOP 360) 기업진단·절세 시뮬레이터" aria-label="크레탑360 (CRETOP 360) 기업진단·절세 시뮬레이터 1분 미리보기 영상 열기"><span class="tool-card__play-ico" aria-hidden="true">▶</span>1분 미리보기</button><a class="tool-card__cta" href="https://sunstop7-ux.github.io/cretop360/" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
   </div>
 </article><article class="tool-card tool-card--soon">
   <div class="tool-card__top">
@@ -212,6 +213,21 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
   </div>
 </section>
 </main>
+<div class="vmodal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" aria-hidden="true">
+  <div class="vmodal__panel">
+    <div class="vmodal__head">
+      <p class="vmodal__kicker">Preview</p>
+      <h2 class="vmodal__title" id="video-modal-title">1분 미리보기</h2>
+      <button type="button" class="vmodal__close" data-video-close aria-label="미리보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="vmodal__body">
+      <div class="vmodal__frame">
+        <iframe id="video-frame" title="컨설팅툴 1분 미리보기 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+    <p class="vmodal__foot">실제 툴 화면을 1분으로 요약한 영상입니다. 배경이나 <b>ESC</b>를 누르면 닫힙니다.</p>
+  </div>
+</div>
 <footer class="site-footer">
   <div class="container">
     <div class="footer__top">
@@ -306,6 +322,6 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
     </div>
   </div>
 </div>
-<script src="../assets/js/main.js?v=20261201q" defer></script>
+<script src="../assets/js/main.js?v=20261202a" defer></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261201q"
+ASSET_VER = "20261202a"
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
 MAIL = "sunstop7@gmail.com"
@@ -81,6 +81,7 @@ FAMILY_SITES = [
 #   url   : 실제 주소(새 창으로 열림)
 #   label : 카드에 표시할 도메인
 #   tags  : 이용 조건 배지
+#   video : '▶ 1분 미리보기' 모달에 띄울 유튜브 쇼츠 ID (없으면 버튼도 표시하지 않음)
 # ---------------------------------------------------------------------------
 MEMBER_TOOLS = [
     dict(no="01",
@@ -89,14 +90,16 @@ MEMBER_TOOLS = [
          desc="기금 구조·세제혜택·설립절차 안내부터 자사주·배당 vs 사근복 절세플랜, 임직원·벤처인증·병의원 절세 시뮬레이션, 임원 보수·퇴직금 프리젠테이션까지 한 번에 진행하는 실무 컨설팅 시뮬레이터입니다. (아이디·비밀번호 로그인 및 관리자 승인 후 이용)",
          url="https://web-production-a93a2c64.up.railway.app/retire/presentation",
          label="web-production-a93a2c64.up.railway.app",
-         tags=["유료회원 전용", "로그인 필요", "관리자 승인제"]),
+         tags=["유료회원 전용", "로그인 필요", "관리자 승인제"],
+         video="PI92pe3qxqs"),
     dict(no="02",
          name="크레탑360 (CRETOP 360) 기업진단·절세 시뮬레이터",
          sub="KbizLab 강민수 기업성장연구소",
          desc="크레탑(CRETOP) PDF(스캔본 자동 OCR 포함)를 올리면 12개 모듈로 기업신용등급·재무비율 진단, 법인세·배당 종합과세 절세 시뮬레이션, 등급 개선 전후 비교, A4 29페이지 컨설팅 리포트까지 브라우저에서 바로 생성하는 실무 툴입니다. (회원가입 및 관리자 승인 후 이용)",
          url="https://sunstop7-ux.github.io/cretop360/",
          label="sunstop7-ux.github.io/cretop360",
-         tags=["유료회원 전용", "회원가입·승인제", "스캔 PDF OCR"]),
+         tags=["유료회원 전용", "회원가입·승인제", "스캔 PDF OCR"],
+         video="D_pB-aW9-sc"),
 ]
 
 ICONS = {
@@ -2270,11 +2273,36 @@ def build_privacy():
     write("privacy.html", head(title, desc, "/privacy.html") + "\n<body>\n" + body + "\n</body>\n</html>\n")
 
 
+def video_modal_html():
+    """유료회원존 툴 카드용 '▶ 1분 미리보기' 모달 — 세로(9:16) 유튜브 쇼츠 임베드."""
+    return f"""<div class="vmodal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" aria-hidden="true">
+  <div class="vmodal__panel">
+    <div class="vmodal__head">
+      <p class="vmodal__kicker">Preview</p>
+      <h2 class="vmodal__title" id="video-modal-title">1분 미리보기</h2>
+      <button type="button" class="vmodal__close" data-video-close aria-label="미리보기 닫기">{ICONS["close"]}</button>
+    </div>
+    <div class="vmodal__body">
+      <div class="vmodal__frame">
+        <iframe id="video-frame" title="컨설팅툴 1분 미리보기 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+    <p class="vmodal__foot">실제 툴 화면을 1분으로 요약한 영상입니다. 배경이나 <b>ESC</b>를 누르면 닫힙니다.</p>
+  </div>
+</div>"""
+
+
 def build_members():
     """유료회원존 — 유료회원 전용 컨설팅툴 목록 (/members/)."""
     cards = []
     for t in MEMBER_TOOLS:
         tags = "".join(f"<li>{esc(x)}</li>" for x in t["tags"])
+        play = ""
+        if t.get("video"):
+            play = (f'<button type="button" class="tool-card__play" data-video="{attr(t["video"])}"'
+                    f' data-video-title="{attr(t["name"])}"'
+                    f' aria-label="{attr(t["name"])} 1분 미리보기 영상 열기">'
+                    f'<span class="tool-card__play-ico" aria-hidden="true">▶</span>1분 미리보기</button>')
         cards.append(f"""<article class="tool-card">
   <div class="tool-card__top">
     <span class="tool-card__no">TOOL {t['no']}</span>
@@ -2286,7 +2314,7 @@ def build_members():
   <ul class="tool-card__tags">{tags}</ul>
   <div class="tool-card__foot">
     <span class="tool-card__url">{esc(t['label'])}</span>
-    <a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 {ICONS['up-right']}</a>
+    <div class="tool-card__actions">{play}<a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 {ICONS['up-right']}</a></div>
   </div>
 </article>""")
     cards.append(f"""<article class="tool-card tool-card--soon">
@@ -2324,7 +2352,7 @@ def build_members():
 
     <div class="section-head" style="margin-bottom:clamp(20px,2.6vw,28px)">
       <div class="section-head__text"><p class="eyebrow">Consulting Tools</p><h2 class="h2">컨설팅툴 목록</h2>
-      <p class="lead">카드 오른쪽 아래 <strong>로그인 · 접속하기</strong>를 누르면 툴이 새 탭에서 열립니다.</p></div>
+      <p class="lead">로그인 전에 <strong>▶ 1분 미리보기</strong>로 실제 화면을 먼저 확인할 수 있습니다. <strong>로그인 · 접속하기</strong>를 누르면 툴이 새 탭에서 열립니다.</p></div>
     </div>
     <div class="tool-grid">{''.join(cards)}</div>
 
@@ -2346,6 +2374,7 @@ def build_members():
   </div>
 </section>
 </main>
+{video_modal_html()}
 {footer_html(root="../")}"""
     title = "유료회원존 · 컨설팅툴 | KbizLab 강민수 기업성장연구소"
     desc = ("케이비즈랩(KbizLab) 강민수 기업성장연구소 유료회원 전용 컨설팅툴. "
@@ -2376,7 +2405,9 @@ def build_members():
         ],
     }
     kw = "유료회원존, 컨설팅툴, 사내근로복지기금 컨설팅 시뮬레이터, 크레탑360, CRETOP 360, 케이비즈랩, KbizLab, " + KEYWORDS
-    out = (head(title, desc, "/members/", jsonld, keywords=kw, root="../")
+    extra = ('<link rel="preconnect" href="https://www.youtube.com">\n'
+             '<link rel="preconnect" href="https://i.ytimg.com">')
+    out = (head(title, desc, "/members/", jsonld, keywords=kw, root="../", extra_head=extra)
            + "\n<body>\n" + body + "\n</body>\n</html>\n")
     os.makedirs(os.path.join(BASE_DIR, "members"), exist_ok=True)
     write(os.path.join("members", "index.html"), out)
