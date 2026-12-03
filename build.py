@@ -20,7 +20,8 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261203b"
+ASSET_VER = "20261203c"
+THEME = "#0D1F3C"          # PWA theme/background — 에디토리얼 로열 네이비
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
@@ -1428,12 +1429,18 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head="", keywo
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE}/assets/images/og-image.jpg">
-<meta name="theme-color" content="#102447">
+<meta name="theme-color" content="{THEME}">
 <meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="{SITE}/assets/images/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="{SITE}/assets/images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{SITE}/assets/images/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="{SITE}/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="KbizLab">
+<meta name="application-name" content="KbizLab">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1536,12 +1543,78 @@ def footer_html(root=""):
     </div>
     <div class="footer__bottom">
       <p>운영 케이비즈랩(KbizLab) 강민수 기업성장연구소 · 대표 강민수 · {ADDRESS} · 개인정보 보호책임자 강민수</p>
-      <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="{root}privacy.html">개인정보처리방침</a></p>
+      <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="{root}privacy.html">개인정보처리방침</a> · <button class="footer__install" type="button" data-install-open hidden>앱 설치</button></p>
     </div>
   </div>
 </footer>
 {family_modal_html()}
-<script src="{root}assets/js/main.js?v={ASSET_VER}" defer></script>"""
+{pwa_card_html(root)}
+<script src="{root}assets/js/main.js?v={ASSET_VER}" defer></script>
+<script src="{root}assets/js/pwa.js?v={ASSET_VER}" defer></script>"""
+
+
+def pwa_card_html(root=""):
+    """설치형 앱 안내 카드 — 자동 표시·닫기·재요청을 pwa.js가 제어한다."""
+    icon = f"{root}assets/icons/icon-192.png"
+    share = ("<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" "
+             "stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
+             "<path d=\"M12 15V3.5\"/><path d=\"M8.2 7.3 12 3.5l3.8 3.8\"/>"
+             "<path d=\"M6.5 11h-1.6A1.4 1.4 0 0 0 3.5 12.4v6.2A1.4 1.4 0 0 0 4.9 20h14.2a1.4 1.4 0 0 0 1.4-1.4v-6.2A1.4 1.4 0 0 0 19.1 11h-1.6\"/></svg>")
+    return f"""<aside class="pwa-card" id="pwa-card" role="dialog" aria-modal="false" aria-label="KbizLab 앱 설치 안내" hidden>
+  <button class="pwa-card__close" type="button" data-pwa-close aria-label="앱 설치 안내 닫기">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+
+  <div class="pwa-card__pane" data-pwa-pane="prompt" hidden>
+    <div class="pwa-card__head">
+      <img class="pwa-card__icon" src="{icon}" width="46" height="46" alt="">
+      <div>
+        <p class="pwa-card__eyebrow">KbizLab App</p>
+        <h2 class="pwa-card__title">앱처럼 열어 두실까요</h2>
+      </div>
+    </div>
+    <p class="pwa-card__desc">주소창 없이 화면 가득 열리고, 홈 화면 아이콘으로 바로 실행됩니다.</p>
+    <div class="pwa-card__actions">
+      <button class="btn btn--gold pwa-card__primary" type="button" data-pwa-install>앱으로 설치하기</button>
+      <button class="pwa-card__later" type="button" data-pwa-close>나중에</button>
+    </div>
+  </div>
+
+  <div class="pwa-card__pane" data-pwa-pane="ios" hidden>
+    <div class="pwa-card__head">
+      <img class="pwa-card__icon" src="{icon}" width="46" height="46" alt="">
+      <div>
+        <p class="pwa-card__eyebrow">KbizLab App · iPhone</p>
+        <h2 class="pwa-card__title">홈 화면에 추가하시겠습니까</h2>
+      </div>
+    </div>
+    <ol class="pwa-card__steps">
+      <li><span class="pwa-card__step-no">1</span><span>Safari 아래쪽 <b>공유</b> 버튼 {share}을 누릅니다.</span></li>
+      <li><span class="pwa-card__step-no">2</span><span>목록에서 <b>홈 화면에 추가</b>를 선택합니다.</span></li>
+    </ol>
+    <div class="pwa-card__actions pwa-card__actions--end">
+      <button class="pwa-card__later" type="button" data-pwa-close>나중에</button>
+    </div>
+  </div>
+
+  <div class="pwa-card__pane" data-pwa-pane="manual" hidden>
+    <div class="pwa-card__head">
+      <img class="pwa-card__icon" src="{icon}" width="46" height="46" alt="">
+      <div>
+        <p class="pwa-card__eyebrow">KbizLab App</p>
+        <h2 class="pwa-card__title">브라우저 메뉴에서 설치합니다</h2>
+      </div>
+    </div>
+    <p class="pwa-card__desc">이 브라우저는 설치 안내를 자동으로 띄우지 않습니다. 아래 순서로 추가해 주세요.</p>
+    <ul class="pwa-card__steps pwa-card__steps--manual">
+      <li><span class="pwa-card__step-no">휴대폰</span><span>Chrome 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)</span></li>
+      <li><span class="pwa-card__step-no">PC</span><span>주소창 오른쪽 <b>설치 아이콘</b> 또는 <b>⋮</b> → <b>앱 설치</b></span></li>
+    </ul>
+    <div class="pwa-card__actions pwa-card__actions--end">
+      <button class="pwa-card__later" type="button" data-pwa-close>나중에</button>
+    </div>
+  </div>
+</aside>"""
 
 
 # ---------------------------------------------------------------------------
@@ -2487,6 +2560,110 @@ R&D 컨설팅, 고용지원금, 4대보험료 절감, 전기요금 절감
     write("llms.txt", llms)
 
 
+def build_manifest():
+    manifest = {
+        "id": "/",
+        "name": "KbizLab · 강민수 기업성장연구소",
+        "short_name": "KbizLab",
+        "description": ("법인경영·지배구조·자본구조·가업승계 전략 자문. "
+                        "KbizLab 강민수 기업성장연구소의 공식 홈페이지와 유료회원존 컨설팅툴을 앱처럼 엽니다."),
+        "lang": "ko",
+        "dir": "ltr",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "display_override": ["standalone", "minimal-ui", "browser"],
+        "background_color": THEME,
+        "theme_color": THEME,
+        "categories": ["business", "education", "finance"],
+        "icons": [
+            {"src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+        "shortcuts": [
+            {"name": "유료회원존", "short_name": "회원존", "url": "/members/"},
+            {"name": "컨설팅 19항목", "short_name": "19항목", "url": "/#items"},
+            {"name": "저서·강의", "short_name": "저서", "url": "/books.html"},
+        ],
+    }
+    write("manifest.webmanifest", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+
+
+def build_sw():
+    """Service worker — HTML·정적 자산 네트워크 우선(항상 최신), 영상·Range 요청은 캐시 제외."""
+    shell = [
+        "/", "/index.html", "/books.html", "/education.html", "/privacy.html", "/members/",
+        "/manifest.webmanifest",
+        f"/assets/css/style.css?v={ASSET_VER}",
+        f"/assets/js/main.js?v={ASSET_VER}",
+        f"/assets/js/pwa.js?v={ASSET_VER}",
+        "/assets/icons/icon-192.png", "/assets/icons/icon-512.png",
+        "/assets/images/kbizlab-logo-dark.png",
+    ]
+    js = """/* KbizLab service worker — build.py가 생성합니다. 직접 수정하지 마세요. */
+const VERSION = '%%VER%%';
+const CACHE = 'kbz-' + VERSION;
+const SHELL = %%SHELL%%;
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return Promise.all(SHELL.map(function (url) {
+        return cache.add(new Request(url, { cache: 'reload' })).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        return k === CACHE ? null : caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+function bypass(url, request) {
+  if (request.headers.has('range')) return true;              // 영상 탐색(Range) 요청
+  if (url.pathname.indexOf('/assets/video/') === 0) return true;
+  var ext = url.pathname.toLowerCase();
+  return ['.mp4', '.webm', '.mov', '.m4v'].some(function (e) { return ext.slice(-e.length) === e; });
+}
+
+self.addEventListener('fetch', function (event) {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;           // 외부 폰트·CDN은 브라우저에 맡깁니다
+  if (bypass(url, request)) return;
+  event.respondWith(networkFirst(request, url));
+});
+
+async function networkFirst(request, url) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request);
+    if (response && response.ok && response.type === 'basic') {
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch (error) {
+    const hit = await cache.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+    if (request.mode === 'navigate' || request.destination === 'document') {
+      const shell = (await cache.match('/index.html')) || (await cache.match('/'));
+      if (shell) return shell;
+    }
+    throw error;
+  }
+}
+""".replace("%%VER%%", ASSET_VER).replace("%%SHELL%%", json.dumps(shell, ensure_ascii=False, indent=2))
+    write("sw.js", js)
+
+
 def write(name, content):
     path = os.path.join(BASE_DIR, name)
     with open(path, "w", encoding="utf-8") as f:
@@ -2501,3 +2678,5 @@ if __name__ == "__main__":
     build_members()
     build_privacy()
     build_sitemap()
+    build_manifest()
+    build_sw()

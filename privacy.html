@@ -25,18 +25,24 @@
 <meta name="twitter:title" content="개인정보처리방침 | KbizLab 강민수 기업성장연구소">
 <meta name="twitter:description" content="KbizLab 강민수 기업성장연구소의 개인정보처리방침. 수집 항목, 이용 목적, 보유 기간, 정보주체의 권리, 개인정보 보호책임자 안내.">
 <meta name="twitter:image" content="https://kbizlab.co.kr/assets/images/og-image.jpg">
-<meta name="theme-color" content="#102447">
+<meta name="theme-color" content="#0D1F3C">
 <meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="https://kbizlab.co.kr/assets/images/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://kbizlab.co.kr/assets/images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://kbizlab.co.kr/assets/images/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://kbizlab.co.kr/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="KbizLab">
+<meta name="application-name" content="KbizLab">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261203b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203c">
 <script>
 document.documentElement.classList.add('js');
 setTimeout(function () { if (!window.__kbzReady) document.documentElement.classList.remove('js'); }, 2500);
@@ -184,7 +190,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
     </div>
     <div class="footer__bottom">
       <p>운영 케이비즈랩(KbizLab) 강민수 기업성장연구소 · 대표 강민수 · 서울특별시 서초구 반포대로 59 선흥빌딩 6층 · 개인정보 보호책임자 강민수</p>
-      <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="./privacy.html">개인정보처리방침</a></p>
+      <p>© <span data-year>2026</span> KbizLab. All rights reserved. · <a href="./privacy.html">개인정보처리방침</a> · <button class="footer__install" type="button" data-install-open hidden>앱 설치</button></p>
     </div>
   </div>
 </footer>
@@ -240,6 +246,62 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
     </div>
   </div>
 </div>
-<script src="./assets/js/main.js?v=20261203b" defer></script>
+<aside class="pwa-card" id="pwa-card" role="dialog" aria-modal="false" aria-label="KbizLab 앱 설치 안내" hidden>
+  <button class="pwa-card__close" type="button" data-pwa-close aria-label="앱 설치 안내 닫기">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+
+  <div class="pwa-card__pane" data-pwa-pane="prompt" hidden>
+    <div class="pwa-card__head">
+      <img class="pwa-card__icon" src="./assets/icons/icon-192.png" width="46" height="46" alt="">
+      <div>
+        <p class="pwa-card__eyebrow">KbizLab App</p>
+        <h2 class="pwa-card__title">앱처럼 열어 두실까요</h2>
+      </div>
+    </div>
+    <p class="pwa-card__desc">주소창 없이 화면 가득 열리고, 홈 화면 아이콘으로 바로 실행됩니다.</p>
+    <div class="pwa-card__actions">
+      <button class="btn btn--gold pwa-card__primary" type="button" data-pwa-install>앱으로 설치하기</button>
+      <button class="pwa-card__later" type="button" data-pwa-close>나중에</button>
+    </div>
+  </div>
+
+  <div class="pwa-card__pane" data-pwa-pane="ios" hidden>
+    <div class="pwa-card__head">
+      <img class="pwa-card__icon" src="./assets/icons/icon-192.png" width="46" height="46" alt="">
+      <div>
+        <p class="pwa-card__eyebrow">KbizLab App · iPhone</p>
+        <h2 class="pwa-card__title">홈 화면에 추가하시겠습니까</h2>
+      </div>
+    </div>
+    <ol class="pwa-card__steps">
+      <li><span class="pwa-card__step-no">1</span><span>Safari 아래쪽 <b>공유</b> 버튼 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="M8.2 7.3 12 3.5l3.8 3.8"/><path d="M6.5 11h-1.6A1.4 1.4 0 0 0 3.5 12.4v6.2A1.4 1.4 0 0 0 4.9 20h14.2a1.4 1.4 0 0 0 1.4-1.4v-6.2A1.4 1.4 0 0 0 19.1 11h-1.6"/></svg>을 누릅니다.</span></li>
+      <li><span class="pwa-card__step-no">2</span><span>목록에서 <b>홈 화면에 추가</b>를 선택합니다.</span></li>
+    </ol>
+    <div class="pwa-card__actions pwa-card__actions--end">
+      <button class="pwa-card__later" type="button" data-pwa-close>나중에</button>
+    </div>
+  </div>
+
+  <div class="pwa-card__pane" data-pwa-pane="manual" hidden>
+    <div class="pwa-card__head">
+      <img class="pwa-card__icon" src="./assets/icons/icon-192.png" width="46" height="46" alt="">
+      <div>
+        <p class="pwa-card__eyebrow">KbizLab App</p>
+        <h2 class="pwa-card__title">브라우저 메뉴에서 설치합니다</h2>
+      </div>
+    </div>
+    <p class="pwa-card__desc">이 브라우저는 설치 안내를 자동으로 띄우지 않습니다. 아래 순서로 추가해 주세요.</p>
+    <ul class="pwa-card__steps pwa-card__steps--manual">
+      <li><span class="pwa-card__step-no">휴대폰</span><span>Chrome 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)</span></li>
+      <li><span class="pwa-card__step-no">PC</span><span>주소창 오른쪽 <b>설치 아이콘</b> 또는 <b>⋮</b> → <b>앱 설치</b></span></li>
+    </ul>
+    <div class="pwa-card__actions pwa-card__actions--end">
+      <button class="pwa-card__later" type="button" data-pwa-close>나중에</button>
+    </div>
+  </div>
+</aside>
+<script src="./assets/js/main.js?v=20261203c" defer></script>
+<script src="./assets/js/pwa.js?v=20261203c" defer></script>
 </body>
 </html>
