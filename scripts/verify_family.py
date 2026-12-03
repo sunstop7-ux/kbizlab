@@ -9,6 +9,8 @@ EXPECT = [
     "https://c894fa7e-cb90-431e-ae0a-0114f4b772b9.vip.gensparksite.com/",
     "https://kbizlab-minsu-kang.sunstop7.chatgpt.site/",
     "https://sunstop7-ux.github.io/kbizlab-books/",
+    "https://8si-market.vercel.app/",
+    "https://site-f8twu.site.aiapp.help/",
 ]
 
 STATE_JS = """() => {
@@ -207,7 +209,7 @@ async def run():
     checks = {
         "modal_exists": m["exists"],
         "opens_on_footer_click": m["open"],
-        "card_count_4": m["cards"] == 4,
+        "card_count_6": m["cards"] == 6,
         "hrefs_match": m["hrefs"] == EXPECT,
         "target_blank": all(t == "_blank" for t in m["targets"]),
         "rel_ok": all("noopener" in r and "noreferrer" in r for r in m["rels"]),
@@ -223,7 +225,7 @@ async def run():
         "mobile_menu_closed_after_open": True,
         "no_panel_overflow_mobile": res["mobile"]["menuModal"]["panelOverflow"] == 0,
         "close_button_works": not res["mobile"]["closeState"]["open"],
-        "subpages_all_open": all(v["button"] and v["opens"] and v["cards"] == 4 for v in res["subpages"].values()),
+        "subpages_all_open": all(v["button"] and v["opens"] and v["cards"] == 6 for v in res["subpages"].values()),
         "no_doc_overflow": all(v == 0 for v in res["overflow_by_width"].values()) and res["pc"]["docOverflow"] == 0 and res["mobile"]["docOverflow"] == 0,
     }
     res["checks"] = checks
