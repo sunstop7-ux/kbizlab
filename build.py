@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261203c"
+ASSET_VER = "20261203d"
 THEME = "#0D1F3C"          # PWA theme/background — 에디토리얼 로열 네이비
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
@@ -1594,6 +1594,20 @@ def pwa_card_html(root=""):
     </ol>
     <div class="pwa-card__actions pwa-card__actions--end">
       <button class="pwa-card__later" type="button" data-pwa-close>나중에</button>
+    </div>
+  </div>
+
+  <div class="pwa-card__pane" data-pwa-pane="installed" hidden>
+    <div class="pwa-card__head">
+      <img class="pwa-card__icon" src="{icon}" width="46" height="46" alt="">
+      <div>
+        <p class="pwa-card__eyebrow">KbizLab App</p>
+        <h2 class="pwa-card__title">이미 설치되어 있습니다</h2>
+      </div>
+    </div>
+    <p class="pwa-card__desc">홈 화면이나 앱 목록의 <b>KbizLab</b> 아이콘으로 열 수 있습니다. 앱에서 열면 주소창 없이 화면 가득 표시됩니다.</p>
+    <div class="pwa-card__actions pwa-card__actions--end">
+      <button class="pwa-card__later" type="button" data-pwa-close>닫기</button>
     </div>
   </div>
 

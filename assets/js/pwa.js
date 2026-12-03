@@ -111,6 +111,7 @@
     btn.addEventListener('click', function () {
       autoShown = false;
       if (launchPrompt()) return;
+      if (read(INSTALLED_KEY) === '1') { showPane('installed'); return; }
       showPane(isIOS() ? 'ios' : 'manual');
     });
   });
@@ -127,6 +128,8 @@
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
+    // 설치가 가능하다는 뜻이므로, 이전 설치 기록(재설치·설치 취소)을 지워 자동 안내를 다시 연다
+    if (store) { try { store.removeItem(INSTALLED_KEY); } catch (err) {} }
     setTimeout(function () { showAuto('prompt'); }, AUTO_DELAY);
   });
 
