@@ -30,7 +30,7 @@ ADDRESS = "서울특별시 서초구 반포대로 59 선흥빌딩 6층"
 MAPS = "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%84%9C%EC%B4%88%EA%B5%AC+%EB%B0%98%ED%8F%AC%EB%8C%80%EB%A1%9C+59"
 BOOKS = "https://sunstop7-ux.github.io/kbizlab-books/"
 CHECKLISTS = "https://sunstop7-ux.github.io/kbizlab-books/checklists.html"
-LECTURE_KIT = "https://sunstop7-ux.github.io/kbizlab-lecture-kit/"
+LECTURE_KIT = "https://kbizlab-lecture-kit.pages.dev/"
 YOUTUBE = "https://www.youtube.com/@KbizLab기업성장연구소"
 YOUTUBE_VIDEOS = "https://www.youtube.com/@KbizLab%EA%B8%B0%EC%97%85%EC%84%B1%EC%9E%A5%EC%97%B0%EA%B5%AC%EC%86%8C/videos"
 NAVER = "https://blog.naver.com/sunstop7"
@@ -108,24 +108,24 @@ MEMBER_TOOLS = [
          name="크레탑360 — 신용등급·재무비율·절세 시뮬레이터",
          sub="KbizLab 강민수 기업성장연구소",
          desc="크레탑(CRETOP) PDF(스캔본 자동 OCR 포함)를 올리면 12개 모듈로 기업신용등급·재무비율 진단, 법인세·배당 종합과세 절세 시뮬레이션, 등급 개선 전후 비교, A4 29페이지 컨설팅 리포트까지 브라우저에서 바로 생성하는 실무 툴입니다. (회원가입 및 관리자 승인 후 이용)",
-         url="https://sunstop7-ux.github.io/cretop360/",
-         label="sunstop7-ux.github.io/cretop360",
+         url="https://cretop360.pages.dev/",
+         label="cretop360.pages.dev",
          tags=["유료회원 전용", "회원가입·승인제", "스캔 PDF OCR"],
          video="D_pB-aW9-sc"),
     dict(no="03",
          name="KbizLab SUITE — 가업승계·세무계산기 45종·인증 12종 올인원",
          sub="KbizLab 강민수 기업성장연구소",
          desc="크레탑 PDF·가결산 스캔(OCR)·직접입력으로 1차 종합 브리핑, 비상장주식 평가·상속세·가업상속공제·증여특례·납부유예·사후관리 추징 시뮬레이션, 세무 계산기 45종·근거 원장 143건, 인증 12종 자가진단, 지원사업·원페이지 빌더, PPTX·Word·A4 리포트 생성을 한 화면에서 제공합니다. (회원가입·관리자 승인 후 이용)",
-         url="https://sunstop7-ux.github.io/kbizlab-suite/",
-         label="sunstop7-ux.github.io/kbizlab-suite",
+         url="https://kbizlab-suite.pages.dev/",
+         label="kbizlab-suite.pages.dev",
          tags=["유료회원 전용", "계산기 45종", "인증 12종", "PPTX·Word"],
          video=f"../assets/video/suite-shorts.mp4?v={VIDEO_VER}"),
     dict(no="04",
          name="KbizLab 지원레이더 — 정부지원사업 실시간 추천·알람",
          sub="KbizLab 강민수 기업성장연구소",
          desc="기업마당·K-Startup·소상공인24 실공고 1,740여 건을 실시간 수집해, 기업 프로필·크레탑 PDF 기반 100점 적합도 매칭과 마감 7·3·1일 전 캘린더(.ics)·메일 알림을 제공하는 실시간 공고 레이더입니다. (회원가입·관리자 승인 후 이용)",
-         url="https://sunstop7-ux.github.io/kbizlab-radar/",
-         label="sunstop7-ux.github.io/kbizlab-radar",
+         url="https://kbizlab-radar.pages.dev/",
+         label="kbizlab-radar.pages.dev",
          tags=["유료회원 전용", "실시간 1,700+건", "100점 매칭·알림"],
          video="../assets/video/radar-shorts.mp4"),
 ]
@@ -1219,7 +1219,7 @@ FAQ = [
     ("세무사·변호사와 어떻게 다른가요?",
      "연구소는 경영·재무·지배구조 관점에서 방안을 설계하고 실행 순서를 정합니다. 세무 신고·법률 판단이 필요한 사안은 세무사·변호사 등 전문가와 협업하며, 자격이 필요한 업무를 대신하지 않습니다."),
     ("저서와 무료 자료는 어디서 볼 수 있나요?",
-     "그동안 저서 12권을 출간했습니다. 저서 안내와 무료 실무 체크리스트 5종은 sunstop7-ux.github.io/kbizlab-books 에서, 강의·수강생 자료는 sunstop7-ux.github.io/kbizlab-lecture-kit 에서 확인하실 수 있습니다."),
+     "그동안 저서 12권을 출간했습니다. 저서 안내와 무료 실무 체크리스트 5종은 sunstop7-ux.github.io/kbizlab-books 에서, 강의·수강생 자료는 kbizlab-lecture-kit.pages.dev 에서 확인하실 수 있습니다."),
     ("강의는 어떤 형태로 진행되나요?",
      "CEO 법인경영 특강, 법인컨설턴트 양성 과정, 기업·기관 단위 맞춤 강의가 있습니다. 수강 대상과 인원, 다루고 싶은 주제를 알려주시면 구성과 일정을 안내합니다. 강의 만족도는 수강생 설문 기준 4.9/5.0입니다."),
     ("서울 외 지역도 상담이 가능한가요?",

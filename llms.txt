@@ -29,7 +29,7 @@ R&D 컨설팅, 고용지원금, 4대보험료 절감, 전기요금 절감
 
 ## 외부 채널
 - 저서·무료 체크리스트: https://sunstop7-ux.github.io/kbizlab-books/
-- 강의·수강생 자료실: https://sunstop7-ux.github.io/kbizlab-lecture-kit/
+- 강의·수강생 자료실: https://kbizlab-lecture-kit.pages.dev/
 - 유튜브: https://www.youtube.com/@KbizLab기업성장연구소
 - 네이버 블로그: https://blog.naver.com/sunstop7
 - 티스토리: https://kbizlab.tistory.com
