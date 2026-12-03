@@ -20,8 +20,8 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261203d"
-THEME = "#0D1F3C"          # PWA theme/background — 에디토리얼 로열 네이비
+ASSET_VER = "20261203e"
+THEME = "#FAF8F3"          # PWA theme/background — 라이트 페이퍼 테마
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
 TEL_HREF = "tel:01083536477"
@@ -1438,7 +1438,7 @@ def head(title, desc, path, jsonld=None, og_type="website", extra_head="", keywo
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="KbizLab">
 <meta name="application-name" content="KbizLab">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1472,7 +1472,7 @@ def header_html(root=""):
 <header class="site-header">
   <div class="container">
     <a class="brand" href="{root or './'}" aria-label="KbizLab 강민수 기업성장연구소 홈">
-      <img class="brand__logo" src="{root}assets/images/kbizlab-logo-dark.png" width="114" height="32" alt="KbizLab">
+      <img class="brand__logo" src="{root}assets/images/kbizlab-logo-light.png" width="114" height="32" alt="KbizLab">
       <span class="brand__text"><span>강민수 기업성장연구소</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">{links}</nav>
@@ -1486,8 +1486,8 @@ def header_html(root=""):
 <div class="mobile-menu" id="mobile-menu">
   {mob}
   {family_btn("mobile-menu__family", "패밀리 사이트", "홈페이지 · 프로필 · 저서 · 자료실 · 8시마켓")}
-  <a href="tel:01083536477" style="border:0;color:#E2D2AE">전화 {TEL}<span>평일 09:00–18:00</span></a>
-  <a href="mailto:{MAIL}" style="border:0;color:#E2D2AE">이메일 {MAIL}<span>24시간 접수</span></a>
+  <a href="tel:01083536477" style="border:0;color:#0D1F3C">전화 {TEL}<span>평일 09:00–18:00</span></a>
+  <a href="mailto:{MAIL}" style="border:0;color:#0D1F3C">이메일 {MAIL}<span>24시간 접수</span></a>
   {tel_btn("btn btn--gold", "전화로 첫 상담하기")}
 </div>"""
 
@@ -1498,11 +1498,11 @@ def footer_html(root=""):
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand" href="{root or './'}">
-          <img class="brand__logo brand__logo--footer" src="{root}assets/images/kbizlab-logo-dark.png" width="128" height="36" alt="KbizLab">
+          <img class="brand__logo brand__logo--footer" src="{root}assets/images/kbizlab-logo-light.png" width="128" height="36" alt="KbizLab">
           <span class="brand__text"><span>강민수 기업성장연구소</span></span>
         </a>
         <p>법인경영·지배구조·자본구조·가업승계 전략 자문.<br>재무와 세무의 균형을 기준으로 기업의 다음 결정을 함께 설계합니다.</p>
-        <p style="margin-top:12px;color:rgba(236,232,222,.45)">{ADDRESS}<br>T. {TEL} · E. {MAIL}</p>
+        <p style="margin-top:12px;color:var(--muted)">{ADDRESS}<br>T. {TEL} · E. {MAIL}</p>
       </div>
       <div class="footer__cols">
         <div class="footer__col">
@@ -1636,9 +1636,6 @@ def pwa_card_html(root=""):
 # ---------------------------------------------------------------------------
 def hero_html():
     return f"""<section class="hero" id="top">
-  <figure class="hero__media" aria-hidden="true">
-    <img src="assets/images/editorial/hero-boardroom.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
-  </figure>
   <div class="hero__inner container">
     <div class="hero__copy">
       <p class="hero__kicker"><span>KbizLab</span>강민수 기업성장연구소 · 서울 서초</p>
@@ -1832,7 +1829,7 @@ def modal_html():
 
 def process_html():
     steps = "".join(f"""<div class="step reveal" data-delay="{i*60}">
-  <h3>{t}</h3><p>{d}</p><p class="step__out">확인할 수 있는 것 · <b style="color:#F3EEE2;font-weight:600">{o}</b></p>
+  <h3>{t}</h3><p>{d}</p><p class="step__out">확인할 수 있는 것 · <b style="color:var(--navy);font-weight:600">{o}</b></p>
 </div>""" for i, (t, d, o) in enumerate(PROCESS))
     return f"""<section class="section section--navy" id="process">
   <div class="container">
@@ -2092,7 +2089,7 @@ def contact_html():
       </div>
       <aside class="contact__side reveal" data-delay="100">
         <h3>이렇게 한 문장이면 충분합니다</h3>
-        <p class="small" style="color:rgba(236,232,222,.7)">지금 가장 먼저 풀고 싶은 문제를 적어 주세요. 아래는 대표님들이 실제로 많이 보내주신 문의입니다.</p>
+        <p class="small" style="color:var(--muted)">지금 가장 먼저 풀고 싶은 문제를 적어 주세요. 아래는 대표님들이 실제로 많이 보내주신 문의입니다.</p>
         <div class="contact__ex">
           <p>자녀에게 지분을 넘기려는데 무엇부터 준비할까요?</p>
           <p>가지급금이 쌓였는데 어디서부터 정리해야 할까요?</p>
@@ -2143,7 +2140,7 @@ def build_index():
 {footer_html()}"""
     title = "KbizLab(케이비즈랩) 강민수 기업성장연구소 | 서초 법인경영·가업승계 컨설팅"
     desc = "케이비즈랩(KbizLab) 강민수 기업성장연구소가 서울 서초에서 중소기업 대표의 법인경영·지배구조·가업승계를 함께 설계합니다. 22년 현장 컨설팅, 3,000여 개 기업 방문, 저서 12권. 첫 상담 무료."
-    preload = '<link rel="preload" as="image" href="assets/images/editorial/hero-boardroom.jpg" fetchpriority="high">'
+    preload = '<link rel="preload" as="image" href="assets/images/portrait-mic.jpg" fetchpriority="high">'
     out = head(title, desc, "/", jsonld_common(), extra_head=preload) + "\n<body>\n" + body + "\n</body>\n</html>\n"
     write("index.html", out)
 
@@ -2613,7 +2610,7 @@ def build_sw():
         f"/assets/js/main.js?v={ASSET_VER}",
         f"/assets/js/pwa.js?v={ASSET_VER}",
         "/assets/icons/icon-192.png", "/assets/icons/icon-512.png",
-        "/assets/images/kbizlab-logo-dark.png",
+        "/assets/images/kbizlab-logo-light.png",
     ]
     js = """/* KbizLab service worker — build.py가 생성합니다. 직접 수정하지 마세요. */
 const VERSION = '%%VER%%';

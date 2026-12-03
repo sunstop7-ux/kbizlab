@@ -13,8 +13,8 @@
     "minimal-ui",
     "browser"
   ],
-  "background_color": "#0D1F3C",
-  "theme_color": "#0D1F3C",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
   "categories": [
     "business",
     "education",
