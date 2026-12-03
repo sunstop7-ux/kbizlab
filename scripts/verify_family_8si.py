@@ -101,20 +101,20 @@ async def run():
 
         await open_from_footer(pg)
         s = await collect(pg)
-        await pg.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-pc-top.png")
+        await pg.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-pc-top.png")
         await scroll_cards_into_view(pg)
         await pg.wait_for_timeout(400)
-        await pg.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-pc-0506.png")
+        await pg.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-pc-0506.png")
         await pg.hover(".family-card:nth-child(5)")
         await pg.wait_for_timeout(300)
-        await pg.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-pc-hover05.png")
+        await pg.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-pc-hover05.png")
         await pg.hover(".family-card:nth-child(6)")
         await pg.wait_for_timeout(300)
-        await pg.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-pc-hover06.png")
+        await pg.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-pc-hover06.png")
         card5 = await pg.query_selector(".family-card:nth-child(5)")
-        await card5.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-pc-card05.png")
+        await card5.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-pc-card05.png")
         card6 = await pg.query_selector(".family-card:nth-child(6)")
-        await card6.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-pc-card06.png")
+        await card6.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-pc-card06.png")
 
         # 06 카드 링크가 실제로 새 탭을 여는지(주소만 확인, 페이지 내용은 curl 로 별도 확인)
         popup_url = None
@@ -182,14 +182,14 @@ async def run():
         await mp.tap(".mobile-menu__family")
         await mp.wait_for_timeout(650)
         ms = await collect(mp)
-        await mp.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-mobile-top.png")
+        await mp.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-mobile-top.png")
         await scroll_cards_into_view(mp)
         await mp.wait_for_timeout(350)
-        await mp.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-mobile-0506.png")
+        await mp.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-mobile-0506.png")
         await scroll_cards_into_view(mp)
         await mp.evaluate("() => { const b=document.querySelector('.family-modal__body'); b.scrollTop = b.scrollTop + 260; }")
         await mp.wait_for_timeout(350)
-        await mp.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-mobile-06.png")
+        await mp.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-mobile-06.png")
         await mp.tap(".family-modal .modal__close")
         await mp.wait_for_timeout(400)
         res["mobile390"] = {"state": ms,
@@ -207,7 +207,7 @@ async def run():
         s360 = await collect(sp)
         await scroll_cards_into_view(sp)
         await sp.wait_for_timeout(350)
-        await sp.screenshot(path=f"{OUT}/{TAG}-family-modal-8si-mobile360-0506.png")
+        await sp.screenshot(path=f"{OUT}/family-modal-8si-{TAG}-mobile360-0506.png")
         res["mobile360"] = {"state": s360,
                             "docOverflowX": await sp.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth"),
                             "consoleErrors": serrs}
