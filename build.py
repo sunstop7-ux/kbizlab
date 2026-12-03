@@ -70,6 +70,16 @@ FAMILY_SITES = [
          desc="부크크·유페이퍼에서 판매하는 저서 12권과 무료 실무 체크리스트 5종을 모은 자료실",
          url="https://sunstop7-ux.github.io/kbizlab-books/",
          label="sunstop7-ux.github.io/kbizlab-books"),
+    dict(no="05",
+         name="8시마켓 · 시제품",
+         desc="대전 둔산·탄방·정림과 경기 광주 신현·태전 두 권역의 마감특가 예약·결제·픽업을 직접 눌러 보는 동네 장보기 웹앱(PWA) 시제품",
+         url="https://8si-market.vercel.app/",
+         label="8si-market.vercel.app"),
+    dict(no="06",
+         name="8시마켓 · 동네 마감특가 서비스 소개·입점 문의",
+         desc="소비자 이용 흐름과 점주 입점 절차 3단계, 입점 문의 창구를 정리한 8시마켓 서비스 안내 사이트",
+         url="https://site-f8twu.site.aiapp.help/",
+         label="site-f8twu.site.aiapp.help"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -1253,7 +1263,7 @@ def family_modal_html():
     <div class="family-modal__head">
       <p class="family-modal__kicker">Family Sites</p>
       <h2 class="family-modal__title" id="family-modal-title">패밀리 사이트</h2>
-      <p class="family-modal__lead">KbizLab의 홈페이지·프로필·저서·자료실을 한곳에 모았습니다. 원하는 사이트를 선택하시면 새 탭에서 열립니다.</p>
+      <p class="family-modal__lead">KbizLab의 홈페이지·프로필·저서·자료실과 8시마켓 시제품·서비스 소개를 한곳에 모았습니다. 원하는 사이트를 선택하시면 새 탭에서 열립니다.</p>
       <button type="button" class="modal__close" data-family-close aria-label="닫기">{ICONS["close"]}</button>
     </div>
     <div class="family-modal__body">
@@ -1468,7 +1478,7 @@ def header_html(root=""):
 </header>
 <div class="mobile-menu" id="mobile-menu">
   {mob}
-  {family_btn("mobile-menu__family", "패밀리 사이트", "홈페이지 · 프로필 · 저서 · 자료실")}
+  {family_btn("mobile-menu__family", "패밀리 사이트", "홈페이지 · 프로필 · 저서 · 자료실 · 8시마켓")}
   <a href="tel:01083536477" style="border:0;color:#E2D2AE">전화 {TEL}<span>평일 09:00–18:00</span></a>
   <a href="mailto:{MAIL}" style="border:0;color:#E2D2AE">이메일 {MAIL}<span>24시간 접수</span></a>
   {tel_btn("btn btn--gold", "전화로 첫 상담하기")}
@@ -1520,7 +1530,7 @@ def footer_html(root=""):
     <div class="footer__family">
       <div class="footer__family-text">
         <p class="footer__family-kicker">Family Sites</p>
-        <p>홈페이지 · 프로필 · 저서 · 자료실을 한 창에서 확인하세요.</p>
+        <p>홈페이지 · 프로필 · 저서 · 자료실 · 8시마켓을 한 창에서 확인하세요.</p>
       </div>
       {family_btn("family-btn", "패밀리 사이트")}
     </div>
