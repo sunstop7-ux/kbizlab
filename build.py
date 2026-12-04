@@ -128,6 +128,14 @@ MEMBER_TOOLS = [
          label="kbizlab-radar.pages.dev",
          tags=["유료회원 전용", "실시간 1,700+건", "100점 매칭·알림"],
          video="../assets/video/radar-shorts.mp4"),
+    dict(no="05",
+         name="KbizLab 기업레이더 — 공공 OpenAPI B2B 법인 타겟 리서치",
+         sub="KbizLab 강민수 기업성장연구소",
+         desc="DART 전자공시(등록법인 12만여 개 기업개황·사업보고서 재무)와 공공데이터포털(금융위 기업기본정보·나라장터 입찰공고)이 공식 API 필드로 제공하는 법인 정보만으로 법인명·대표자·업종·매출·지역·대표전화·홈페이지를 조건 필터하고 엑셀(CSV)로 내보내는 B2B 타겟 리서치 툴입니다. 체험 모드는 무료 키 없이 바로 시작합니다. (회원가입·관리자 승인 후 이용)",
+         url="https://kbizlab-bizradar.pages.dev/",
+         label="kbizlab-bizradar.pages.dev",
+         tags=["유료회원 전용", "DART 12만 법인", "CSV 내보내기"],
+         video=""),
 ]
 
 # ---------------------------------------------------------------------------
@@ -2533,7 +2541,8 @@ def build_members():
     title = "유료회원존 · 컨설팅툴 | KbizLab 강민수 기업성장연구소"
     desc = ("케이비즈랩(KbizLab) 강민수 기업성장연구소 유료회원 전용 컨설팅툴. "
             "사내근로복지기금 컨설팅 시뮬레이터, 크레탑360 신용등급·재무비율·절세 시뮬레이터, "
-            "가업승계·세무계산기 45종·인증 12종 올인원 KbizLab SUITE를 모았습니다. 승인된 회원 계정으로 로그인해 이용합니다.")
+            "가업승계·세무계산기 45종·인증 12종 올인원 KbizLab SUITE, 정부지원사업 실시간 추천·알람 지원레이더, "
+            "공공 OpenAPI 기반 B2B 법인 타겟 리서치 기업레이더를 모았습니다. 승인된 회원 계정으로 로그인해 이용합니다.")
     jsonld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
