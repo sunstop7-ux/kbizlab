@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261203e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261204a">
 <script>
 document.documentElement.classList.add('js');
 setTimeout(function () { if (!window.__kbzReady) document.documentElement.classList.remove('js'); }, 2500);
@@ -2030,6 +2030,33 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
   <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="다음 사진">›</button>
   <p class="lightbox__cap"></p>
 </div>
+<aside class="lecture-pop" id="lecture-pop" role="dialog" aria-modal="false" aria-label="2026년 12월 17일 서울특강 안내" aria-hidden="true" tabindex="-1" data-end="2026-12-18T00:00:00+09:00" hidden>
+  <button class="lecture-pop__close" type="button" data-lecture-close aria-label="특강 안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lecture-pop__thumb" type="button" data-lecture-poster aria-label="12월 17일 서울특강 홍보 포스터 크게 보기">
+    <img src="assets/images/lecture-1217-thumb.jpg" width="900" height="675" alt="2026년 12월 17일 서울특강 전체 목차 홍보 포스터 — 법인컨설팅 원조가 돌아왔다" decoding="async">
+    <span class="lecture-pop__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+  </button>
+  <div class="lecture-pop__body">
+    <p class="lecture-pop__kicker">2026. 12. 17(목) 10:00~17:00 · 서울</p>
+    <p class="lecture-pop__title">『가업승계의 비밀』 저자 직강</p>
+    <p class="lecture-pop__headline">법인컨설팅 <em>원조</em>가 돌아왔다</p>
+    <p class="lecture-pop__sub">521쪽 · 14부 · 78장, 책 한 권을 하루 6교시에</p>
+    <div class="lecture-pop__actions">
+      <button class="btn btn--gold btn--sm" type="button" data-lecture-poster>포스터 자세히 보기</button>
+      <a class="btn btn--outline btn--sm" href="tel:01083536477" data-lecture-tel>수강 문의 010-8353-6477</a>
+    </div>
+    <div class="lecture-pop__foot">
+      <label class="lecture-pop__today"><input type="checkbox" data-lecture-today><span>오늘 하루 보지 않기</span></label>
+    </div>
+  </div>
+</aside>
+<div class="lecture-viewer" id="lecture-viewer" role="dialog" aria-modal="true" aria-label="12월 17일 서울특강 홍보 포스터" aria-hidden="true">
+  <button class="lecture-viewer__zoom" type="button" data-lecture-viewer-zoom aria-pressed="false">확대해서 보기</button>
+  <button class="lecture-viewer__close" type="button" data-lecture-viewer-close aria-label="포스터 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="lecture-viewer__scroll" data-lecture-viewer-scroll>
+    <img src="assets/images/lecture-1217-poster.jpg" width="1200" height="1696" alt="2026년 12월 17일 서울특강 전체 목차 홍보 포스터 — 법인컨설팅 원조가 돌아왔다" loading="lazy" decoding="async">
+  </div>
+</div>
 <footer class="site-footer">
   <div class="container">
     <div class="footer__top">
@@ -2205,7 +2232,7 @@ setTimeout(function () { if (!window.__kbzReady) document.documentElement.classL
     </div>
   </div>
 </aside>
-<script src="assets/js/main.js?v=20261203e" defer></script>
-<script src="assets/js/pwa.js?v=20261203e" defer></script>
+<script src="assets/js/main.js?v=20261204a" defer></script>
+<script src="assets/js/pwa.js?v=20261204a" defer></script>
 </body>
 </html>

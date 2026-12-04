@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261203e"
+ASSET_VER = "20261204a"
 THEME = "#FAF8F3"          # PWA theme/background — 라이트 페이퍼 테마
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
@@ -129,6 +129,26 @@ MEMBER_TOOLS = [
          tags=["유료회원 전용", "실시간 1,700+건", "100점 매칭·알림"],
          video="../assets/video/radar-shorts.mp4"),
 ]
+
+# ---------------------------------------------------------------------------
+# 첫 화면 홍보 팝업 — 12/17 서울특강. index.html 에만 들어간다.
+# 문구·이미지를 바꾸려면 아래 값을 고치고 python3 build.py 실행.
+#   on      : False 로 두면 팝업을 아예 만들지 않는다.
+#   end     : 이 시각(강의 다음 날 0시)이 지나면 스크립트가 스스로 띄우지 않는다.
+#   thumb   : 팝업 카드 위쪽에 쓰는 4:3 썸네일(포스터 상단을 잘라 만든 파일)
+#   image   : '포스터 자세히 보기'로 열리는 원본 포스터
+# ---------------------------------------------------------------------------
+LECTURE_POPUP = dict(
+    on=True,
+    end="2026-12-18T00:00:00+09:00",
+    title="『가업승계의 비밀』 저자 직강",
+    headline="법인컨설팅 <em>원조</em>가 돌아왔다",
+    sub="521쪽 · 14부 · 78장, 책 한 권을 하루 6교시에",
+    badge="2026. 12. 17(목) 10:00~17:00 · 서울",
+    thumb="assets/images/lecture-1217-thumb.jpg",
+    image="assets/images/lecture-1217-poster.jpg",
+    alt="2026년 12월 17일 서울특강 전체 목차 홍보 포스터 — 법인컨설팅 원조가 돌아왔다",
+)
 
 ICONS = {
     "lock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7M12 14.6v2.4"/></svg>',
@@ -2117,6 +2137,41 @@ def lightbox_html():
 </div>"""
 
 
+def lecture_popup_html():
+    """12/17 서울특강 홍보 팝업 — index.html 첫 화면에만 넣는다.
+    뜨고 닫기는 assets/js/main.js, 모양은 style.css 의 .lecture-pop 이 맡는다."""
+    L = LECTURE_POPUP
+    if not L["on"]:
+        return ""
+    return f"""<aside class="lecture-pop" id="lecture-pop" role="dialog" aria-modal="false" aria-label="2026년 12월 17일 서울특강 안내" aria-hidden="true" tabindex="-1" data-end="{L['end']}" hidden>
+  <button class="lecture-pop__close" type="button" data-lecture-close aria-label="특강 안내 닫기">{ICONS["close"]}</button>
+  <button class="lecture-pop__thumb" type="button" data-lecture-poster aria-label="12월 17일 서울특강 홍보 포스터 크게 보기">
+    <img src="{L['thumb']}" width="900" height="675" alt="{L['alt']}" decoding="async">
+    <span class="lecture-pop__zoom" aria-hidden="true">{ICONS["up-right"]}</span>
+  </button>
+  <div class="lecture-pop__body">
+    <p class="lecture-pop__kicker">{L['badge']}</p>
+    <p class="lecture-pop__title">{L['title']}</p>
+    <p class="lecture-pop__headline">{L['headline']}</p>
+    <p class="lecture-pop__sub">{L['sub']}</p>
+    <div class="lecture-pop__actions">
+      <button class="btn btn--gold btn--sm" type="button" data-lecture-poster>포스터 자세히 보기</button>
+      <a class="btn btn--outline btn--sm" href="{TEL_HREF}" data-lecture-tel>수강 문의 {TEL}</a>
+    </div>
+    <div class="lecture-pop__foot">
+      <label class="lecture-pop__today"><input type="checkbox" data-lecture-today><span>오늘 하루 보지 않기</span></label>
+    </div>
+  </div>
+</aside>
+<div class="lecture-viewer" id="lecture-viewer" role="dialog" aria-modal="true" aria-label="12월 17일 서울특강 홍보 포스터" aria-hidden="true">
+  <button class="lecture-viewer__zoom" type="button" data-lecture-viewer-zoom aria-pressed="false">확대해서 보기</button>
+  <button class="lecture-viewer__close" type="button" data-lecture-viewer-close aria-label="포스터 닫기">{ICONS["close"]}</button>
+  <div class="lecture-viewer__scroll" data-lecture-viewer-scroll>
+    <img src="{L['image']}" width="1200" height="1696" alt="{L['alt']}" loading="lazy" decoding="async">
+  </div>
+</div>"""
+
+
 # ---------------------------------------------------------------------------
 # pages
 # ---------------------------------------------------------------------------
@@ -2137,6 +2192,7 @@ def build_index():
 </main>
 {modal_html()}
 {lightbox_html()}
+{lecture_popup_html()}
 {footer_html()}"""
     title = "KbizLab(케이비즈랩) 강민수 기업성장연구소 | 서초 법인경영·가업승계 컨설팅"
     desc = "케이비즈랩(KbizLab) 강민수 기업성장연구소가 서울 서초에서 중소기업 대표의 법인경영·지배구조·가업승계를 함께 설계합니다. 22년 현장 컨설팅, 3,000여 개 기업 방문, 저서 12권. 첫 상담 무료."
@@ -2514,7 +2570,7 @@ def build_members():
 
 
 def build_sitemap():
-    today = "2026-12-03"
+    today = "2026-12-04"
     urls = [("/", "1.0"), ("/education.html", "0.8"), ("/books.html", "0.8"),
             ("/members/", "0.6"), ("/privacy.html", "0.3")]
     items = "".join(

@@ -1,5 +1,5 @@
 /* KbizLab service worker — build.py가 생성합니다. 직접 수정하지 마세요. */
-const VERSION = '20261203e';
+const VERSION = '20261204a';
 const CACHE = 'kbz-' + VERSION;
 const SHELL = [
   "/",
@@ -9,9 +9,9 @@ const SHELL = [
   "/privacy.html",
   "/members/",
   "/manifest.webmanifest",
-  "/assets/css/style.css?v=20261203e",
-  "/assets/js/main.js?v=20261203e",
-  "/assets/js/pwa.js?v=20261203e",
+  "/assets/css/style.css?v=20261204a",
+  "/assets/js/main.js?v=20261204a",
+  "/assets/js/pwa.js?v=20261204a",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
   "/assets/images/kbizlab-logo-light.png"

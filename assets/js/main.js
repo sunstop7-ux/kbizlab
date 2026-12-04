@@ -292,6 +292,155 @@
     });
   }
 
+  /* ---------- 12/17 특강 팝업 (첫 화면) ---------- */
+  var pop = document.getElementById('lecture-pop');
+  if (pop) {
+    /* 종료일은 build.py 의 LECTURE_POPUP['end'] 가 HTML(data-end)로 넘긴다 — 지나면 뜨지 않는다 */
+    var LECTURE_END = Date.parse(pop.getAttribute('data-end') || '2026-12-18T00:00:00+09:00');
+    var LECTURE_DELAY = 1200; /* 로드 1.2초 뒤 페이드인 */
+    var LECTURE_KEY = 'kbz.lecture.hiddenOn';
+    var viewer = document.getElementById('lecture-viewer');
+    var todayBox = pop.querySelector('[data-lecture-today]');
+    var popHideTimer = null;
+    var popLastFocused = null;
+
+    var lectureStore = (function () {
+      try {
+        var s = window.localStorage;
+        s.setItem('kbz.t', '1'); s.removeItem('kbz.t');
+        return s;
+      } catch (e) { return null; }
+    })();
+
+    /* 한국 시간 기준 날짜(YYYY-MM-DD) — 저장소가 막혀 있어도 여기서 죽지 않는다 */
+    function kstDay() {
+      var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      var m = d.getUTCMonth() + 1;
+      var day = d.getUTCDate();
+      return d.getUTCFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+    }
+
+    function hiddenToday() {
+      if (!lectureStore) return false;
+      try { return lectureStore.getItem(LECTURE_KEY) === kstDay(); } catch (e) { return false; }
+    }
+
+    function track(name, params) {
+      if (typeof window.gtag !== 'function') return;
+      try { window.gtag('event', name, params || {}); } catch (e) { }
+    }
+
+    function anotherLayerOpen() {
+      return !!document.querySelector('.modal.is-open,.family-modal.is-open,.lightbox.is-open,.vmodal.is-open');
+    }
+
+    function showPop() {
+      if (pop.classList.contains('is-open') || anotherLayerOpen()) return;
+      if (document.body.classList.contains('nav-open')) return;
+      popLastFocused = document.activeElement;
+      pop.hidden = false;
+      void pop.offsetWidth;
+      pop.classList.add('is-open');
+      pop.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lecture-pop-open'); /* 설치형 앱 안내와 자리가 겹치지 않게 잠시 숨김 */
+      try { pop.focus({ preventScroll: true }); } catch (e) { pop.focus(); }
+      track('lecture_popup_view', {});
+    }
+
+    function closePop() {
+      if (!pop.classList.contains('is-open')) return;
+      var saved = todayBox && todayBox.checked;
+      if (saved && lectureStore) {
+        try { lectureStore.setItem(LECTURE_KEY, kstDay()); } catch (e) { }
+      }
+      pop.classList.remove('is-open');
+      pop.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lecture-pop-open');
+      clearTimeout(popHideTimer);
+      popHideTimer = setTimeout(function () { pop.hidden = true; }, 360);
+      track('lecture_popup_click', { target: saved ? 'hide_today' : 'close' });
+      if (popLastFocused && popLastFocused.focus && popLastFocused !== document.body) {
+        popLastFocused.focus({ preventScroll: true });
+      }
+    }
+
+    pop.querySelectorAll('[data-lecture-close]').forEach(function (el) {
+      el.addEventListener('click', closePop);
+    });
+
+    /* 포스터 크게 보기 — 모바일에서는 세로로 스크롤된다 */
+    var viewerLastFocused = null;
+    var zoomBtn = viewer ? viewer.querySelector('[data-lecture-viewer-zoom]') : null;
+    var vImg = viewer ? viewer.querySelector('.lecture-viewer__scroll img') : null;
+
+    /* 화면에 맞춰 보기 ↔ 확대해서 스크롤해 보기 */
+    function setZoom(on) {
+      if (!viewer) return;
+      viewer.classList.toggle('is-zoom', on);
+      if (zoomBtn) {
+        zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        zoomBtn.textContent = on ? '화면에 맞추기' : '확대해서 보기';
+      }
+    }
+
+    function toggleZoom() {
+      setZoom(!viewer.classList.contains('is-zoom'));
+    }
+
+    function openViewer() {
+      if (!viewer) return;
+      viewerLastFocused = document.activeElement;
+      setZoom(false);
+      viewer.classList.add('is-open');
+      viewer.setAttribute('aria-hidden', 'false');
+      lockScroll();
+      var sc = viewer.querySelector('[data-lecture-viewer-scroll]');
+      if (sc) sc.scrollTop = 0;
+      var c = viewer.querySelector('.lecture-viewer__close');
+      if (c) c.focus({ preventScroll: true });
+      track('lecture_popup_click', { target: 'poster' });
+    }
+
+    function closeViewer() {
+      if (!viewer || !viewer.classList.contains('is-open')) return;
+      viewer.classList.remove('is-open');
+      viewer.setAttribute('aria-hidden', 'true');
+      unlockScroll();
+      if (viewerLastFocused && viewerLastFocused.focus) viewerLastFocused.focus({ preventScroll: true });
+    }
+
+    pop.querySelectorAll('[data-lecture-poster]').forEach(function (el) {
+      el.addEventListener('click', openViewer);
+    });
+    if (viewer) {
+      viewer.querySelectorAll('[data-lecture-viewer-close]').forEach(function (el) {
+        el.addEventListener('click', closeViewer);
+      });
+      if (zoomBtn) zoomBtn.addEventListener('click', toggleZoom);
+      if (vImg) vImg.addEventListener('click', toggleZoom);
+      viewer.addEventListener('click', function (e) {
+        if (e.target === viewer || (e.target.hasAttribute && e.target.hasAttribute('data-lecture-viewer-scroll'))) closeViewer();
+      });
+    }
+
+    pop.querySelectorAll('[data-lecture-tel]').forEach(function (el) {
+      el.addEventListener('click', function () { track('lecture_popup_click', { target: 'tel' }); });
+    });
+
+    /* ESC — 위에 열린 창부터 하나씩 닫는다 */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (viewer && viewer.classList.contains('is-open')) { closeViewer(); e.preventDefault(); return; }
+      if (!pop.classList.contains('is-open')) return;
+      if (anotherLayerOpen()) return;
+      closePop();
+    });
+
+    if (Date.now() < LECTURE_END && !hiddenToday()) {
+      setTimeout(showPop, LECTURE_DELAY);
+    }
+  }
+
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
