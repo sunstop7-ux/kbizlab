@@ -985,7 +985,10 @@
         : '1주당 평가액 <b>' + Number(v.price.perShare).toLocaleString('ko-KR') + '원</b>, 기업가치 <b>' + won(v.companyValue) +
           '</b>입니다(부동산등 비율 ' + (v.realEstate.ratio === null ? '—' : v.realEstate.ratio.toFixed(1) + '%') + ' → ' + esc(v.type.label) + ').') + '</li>' +
       '<li>' + (s.bizInherit.applicable
-        ? '가업상속공제(한도 ' + eok(s.bizInherit.limit) + ')를 적용하면 상속세가 <b>' + eok(s.bizInherit.taxWithLocal) + '</b>으로, 증여세 ' + eok(s.gift.taxWithLocal) + ' 대비 <b>' + eok(s.bizInherit.savingWithLocal) + '</b> 낮습니다.'
+        ? '가업상속공제(한도 ' + eok(s.bizInherit.limit) + ')를 적용하면 상속세가 <b>' + eok(s.bizInherit.taxWithLocal) + '</b>입니다.' +
+          ' 공제를 적용하지 않은 상속세 ' + eok(s.inherit.taxWithLocal) + '보다 <b>' + eok(s.bizInherit.savingWithLocal) + '</b>' +
+          (s.gift.ok ? ', 같은 지분을 지금 증여할 때의 증여세 ' + eok(s.gift.taxWithLocal) + '보다 <b>' +
+            eok(Math.max(0, s.gift.taxWithLocal - s.bizInherit.taxWithLocal)) + '</b>' : '') + ' 적게 부담합니다.'
         : '가업상속공제는 경영 10년 이상이어야 적용됩니다. 현재 ' + (s.bizInherit.years == null ? '확인 필요' : s.bizInherit.years + '년') + '입니다.') + '</li>' +
       '</ol></div>');
     H.push('<table class="pr-table"><thead><tr><th>항목</th><th>결과</th><th>비고</th></tr></thead><tbody>');
@@ -1021,7 +1024,7 @@
         });
         H.push('</tbody></table>');
       } else {
-        H.push('<p class="pr-p">판정 가능한 요건을 모두 충족했습니다. 신청 서류를 준비하세요.</p>');
+        H.push('<p class="pr-p small">부족 항목: 없음.</p>');
       }
     });
     H.push('<h3>6th — 직무발명보상제도 (별도)</h3><p class="pr-p">' + STATUS[o.jobinv.status].label + '. ' +
