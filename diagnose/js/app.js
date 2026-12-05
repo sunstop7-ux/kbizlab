@@ -211,7 +211,7 @@
       html += '<div class="tbl-wrap"><table><thead><tr><th>항목</th><th>읽은 값</th><th>출처</th><th>신뢰도</th></tr></thead><tbody>';
       r.fields.forEach(function (f) {
         var val = f.value;
-        if (typeof val === 'number' && /revenue|assets|liabilities|equity|capital|rndCost|operatingProfit|investedAmount|jobinvPaidAmount/.test(f.field)) val = won(val);
+        if (typeof val === 'number' && /revenue|assets|liabilities|equity|capital|rndCost|opIncome|operatingProfit|investedAmount|jobinvPaidAmount/.test(f.field)) val = won(val);
         html += '<tr><td>' + esc(f.label) + '</td><td><b>' + esc(val) + '</b>' +
           (f.note ? '<div class="basis">' + esc(f.note) + '</div>' : '') + '</td><td class="basis">' + esc(f.source) + '</td>' +
           '<td><span class="conf-badge conf-' + f.confidence + '">' + ({ high: '확실', medium: '확인', low: '주의' }[f.confidence] || '-') + '</span></td></tr>';
@@ -1138,6 +1138,219 @@
     state.profitManual = false;
   }
 
+  /* ══ 크레탑360 PDF → 실시간 추출 → (스캔) OCR → 확인 후 반영 ══════════
+     · 파싱·OCR은 js/cretop-pdf.js, 파서는 js/vendor/cretop-pdf.js(KBCretop)
+     · 읽는 대로 표 한 줄씩 채우고, '폼에 반영'을 눌러야 값이 들어간다(자동 덮어쓰기 금지)
+     · OCR로 읽은 값은 상태 '확인 필요'로 올리고, 틀릴 수 있다고 표시한다 */
+  var CP = window.KB_CRETOP_PDF;
+  var cpState = { rows: [], excluded: {}, busy: false, mode: '', done: false, isEmpty: false, startedAt: 0 };
+
+  function cpMoney(v) { return won(v); }
+
+  function cpFormValue(field) {
+    if (!formEl) return null;
+    var el = formEl.querySelector('[name="' + field + '"]');
+    if (!el) return null;
+    if (el.tagName === 'SELECT') return el.value || null;
+    if (el.type === 'checkbox') return el.checked;
+    return el.value === '' ? null : el.value;
+  }
+
+  function cpShowValue(f, v) {
+    if (v == null || v === '') return '—';
+    if (f && (f.kind === 'money')) return cpMoney(Number(v));
+    if (f && f.kind === 'pct') return Number(v) + '%';
+    return String(v);
+  }
+
+  function cpProg(pct, label) {
+    var prog = $('#progCretop');
+    if (!prog) return;
+    prog.classList.remove('hidden');
+    prog.querySelector('.bar').style.width = Math.max(2, Math.min(100, Math.round(pct * 100))) + '%';
+    prog.querySelector('span').textContent = label;
+  }
+
+  function cpRender() {
+    var out = $('#outCretopPdf');
+    if (!out) return;
+    var rows = cpState.rows;
+    if (!rows.length) { out.innerHTML = ''; return; }
+    var need = rows.filter(function (r) { return r.needsCheck; }).length;
+    var core = rows.filter(function (r) { return (CP.CORE || []).indexOf(r.field) >= 0; }).length;
+    var html = '<div class="cretop-sum">읽은 항목 <b>' + rows.length + '</b>개 · 핵심 ' + core + '/' + (CP.CORE ? CP.CORE.length : 8) +
+      (need ? ' · <span class="need">확인 필요 ' + need + '건</span>' : '') +
+      (cpState.mode === 'ocr' ? ' · <span class="ocr-tag">OCR 인식</span>' : '') + '</div>';
+    html += '<div class="tbl-wrap"><table class="cretop-table"><thead><tr>' +
+      '<th class="sel">반영</th><th>항목</th><th>추출값</th><th class="col-old">기존값</th><th>상태</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var old = cpFormValue(r.field);
+      var changed = old != null && String(old) !== String(r.value);
+      html += '<tr' + (r.isNew ? ' class="is-new"' : '') + ' data-row="' + esc(r.field) + '">' +
+        '<td class="sel"><input type="checkbox" data-apply-row="' + esc(r.field) + '"' + (cpState.excluded[r.field] ? '' : ' checked') + '></td>' +
+        '<td><b>' + esc(r.label) + '</b></td>' +
+        '<td><b class="cp-new">' + esc(cpShowValue(r, r.value)) + '</b>' +
+          '<div class="basis">p.' + (r.page || '—') + ' · ' + (r.method === 'ocr' ? 'OCR' : '텍스트') + '</div></td>' +
+        '<td class="basis col-old">' + (old == null ? '<span class="cp-none">비어 있음</span>' : esc(cpShowValue(r, old)) + (changed ? ' <span class="cp-diff">→ 새 값</span>' : '')) + '</td>' +
+        '<td>' + (r.needsCheck
+          ? '<span class="conf-badge conf-low">확인 필요</span>'
+          : '<span class="conf-badge conf-high">확인됨</span>') + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="actions"><button class="btn primary" id="btnCretopApply"' + (cpState.busy ? ' disabled' : '') + '>폼에 반영하고 확인하기 →</button>' +
+      '<button class="btn ghost" id="btnCretopReset">지우기</button></div>';
+    html += '<p class="hint">체크한 항목만 폼에 들어갑니다. 빈칸은 덮어쓰지 않습니다. OCR·확인 필요 값은 통합진단 전에 원본과 대조해 주세요.</p>';
+    out.innerHTML = html;
+    out.querySelectorAll('[data-apply-row]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        if (cb.checked) delete cpState.excluded[cb.dataset.applyRow];
+        else cpState.excluded[cb.dataset.applyRow] = 1;
+      });
+    });
+    var apply = $('#btnCretopApply');
+    if (apply) apply.addEventListener('click', cpApply);
+    var reset = $('#btnCretopReset');
+    if (reset) reset.addEventListener('click', cpReset);
+  }
+
+  function cpReset() {
+    cpState = { rows: [], excluded: {}, busy: false, mode: '', done: false, isEmpty: false, startedAt: 0 };
+    var out = $('#outCretopPdf'); if (out) out.innerHTML = '';
+    var note = $('#modeCretop'); if (note) { note.classList.add('hidden'); note.innerHTML = ''; }
+    var prog = $('#progCretop'); if (prog) prog.classList.add('hidden');
+    var inp = $('#fileCretop'); if (inp) inp.value = '';
+  }
+
+  function cpApply() {
+    var picked = cpState.rows.filter(function (r) { return !cpState.excluded[r.field]; });
+    if (!picked.length) { alert('반영할 항목을 하나 이상 체크해 주세요.'); return; }
+    var fields = picked.map(function (r) {
+      return {
+        field: r.field, label: r.label, value: r.value,
+        source: '크레탑360 PDF p.' + (r.page || '—') + ' · ' + (r.method === 'ocr' ? 'OCR' : '텍스트'),
+        confidence: r.needsCheck ? 'low' : 'high'
+      };
+    });
+    var touched = setFields(fields);
+    state.extracted = fields.slice();
+    state.profitManual = false;
+    renderConfirmTable();
+    moveForm('formSlotConfirm');
+    show('screen-confirm');
+    if (touched[0]) setTimeout(function () { touched[0].focus(); }, 350);
+  }
+
+  function cpError(msg, detail) {
+    var out = $('#outCretopPdf');
+    if (!out) return;
+    out.innerHTML = '<div class="ex-warn"><b>' + esc(msg) + '</b>' +
+      (detail ? '<div class="basis" style="margin-top:4px">' + esc(detail) + '</div>' : '') +
+      '</div><p class="hint">「직접 입력」으로 진행하셔도 진단 결과는 같습니다.</p>';
+  }
+
+  function bindCretopPdf() {
+    var drop = $('#dropCretop'), input = $('#fileCretop');
+    if (!drop || !input) return;
+    if (!CP) { cpError('크레탑 PDF 모듈을 불러오지 못했습니다.'); return; }
+
+    function pick(file) { if (file) run(file); }
+    drop.addEventListener('click', function () { if (!cpState.busy) input.click(); });
+    drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('is-over'); });
+    drop.addEventListener('dragleave', function () { drop.classList.remove('is-over'); });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault(); drop.classList.remove('is-over');
+      if (cpState.busy) return;
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]);
+    });
+    input.addEventListener('change', function () { if (input.files[0]) pick(input.files[0]); });
+
+    function run(file) {
+      cpReset();
+      var chk = CP.validateFile(file);
+      if (!chk.ok) { cpError('PDF를 읽을 수 없습니다.', chk.message); return; }
+      cpState.busy = true; cpState.startedAt = Date.now();
+      cpProg(0.03, 'PDF 확인 중…');
+      var note = $('#modeCretop');
+      CP.analyze(file, {
+        onMode: function (mode) {
+          cpState.mode = mode;
+          if (note) {
+            note.classList.remove('hidden');
+            note.innerHTML = '<b>' + CP.OCR_NOTICE + '</b> <span>· ' + CP.OCR_ETA + '</span>';
+          }
+        },
+        onProgress: function (p) {
+          if (p.stage === 'ocr-prep') {
+            cpProg(0.02, '글자인식(OCR) 준비 중… 엔진·언어데이터 내려받는 중');
+          } else if (p.stage === 'text') {
+            cpProg(p.pct, '텍스트 읽는 중… p.' + p.page + '/' + p.pages + ' (' + Math.round(p.pct * 100) + '%)');
+          } else {
+            var sub = Math.round((p.sub || 0) * 100);
+            cpProg(p.pct, '글자인식(OCR) p.' + p.page + '/' + p.pages + ' · 인식 ' + sub + '%');
+          }
+        },
+        onFields: function (fields, added) {
+          var prev = {};
+          cpState.rows.forEach(function (r) { prev[r.field] = r; });
+          cpState.rows = fields.map(function (f) {
+            var row = prev[f.field] || {};
+            row.field = f.field; row.label = f.label; row.kind = f.kind; row.value = f.value;
+            row.page = f.page || row.page; row.method = f.method || row.method;
+            row.needsCheck = (f.method === 'ocr' || row.needsCheck);
+            if (added && added.indexOf(f.field) >= 0) row.isNew = true;
+            return row;
+          });
+          cpRender();
+          /* 새로 잡힌 줄이 화면에 보이게 잠깐 강조한 뒤 표시를 지운다 */
+          setTimeout(function () {
+            cpState.rows.forEach(function (r) { r.isNew = false; });
+            $$('#outCretopPdf tr.is-new').forEach(function (tr) { tr.classList.remove('is-new'); });
+          }, 1400);
+        }
+      }).then(function (res) {
+        cpState.busy = false; cpState.done = true;
+        cpState.mode = res.mode;
+        cpState.rows = (res.fields || []).map(function (f) {
+          var row = null;
+          cpState.rows.forEach(function (r) { if (r.field === f.field) row = r; });
+          row = row || { field: f.field, label: f.label, kind: f.kind };
+          row.value = f.value;
+          row.page = f.page || row.page;
+          row.method = f.method || (res.mode === 'ocr' ? 'ocr' : 'text');
+          row.needsCheck = (row.method === 'ocr') || !!f.needsCheck;
+          return row;
+        });
+        var sec = ((Date.now() - cpState.startedAt) / 1000);
+        cpProg(1, '완료 · ' + res.readPages + '쪽 · ' + (res.mode === 'ocr' ? 'OCR' : '텍스트') + ' · ' + CP.fmtSec(sec));
+        if (res.isEmpty) {
+          cpState.rows = [];
+          cpError('인식 실패 — 원본 확인 필요',
+            '이 PDF에서 기업 정보를 하나도 찾지 못했습니다. 크레탑360 보고서가 맞는지, 스캔 상태가 너무 흐리지 않은지 확인해 주세요. 값을 추정해 채우지 않았습니다.');
+          return;
+        }
+        cpRender();
+        if (res.truncated) {
+          var w0 = document.createElement('div');
+          w0.className = 'ex-warn';
+          w0.innerHTML = '⚠ ' + res.truncated + '쪽 PDF 중 앞 ' + res.readPages + '쪽만 읽었습니다(1회 20쪽 상한). 나머지 쪽은 PDF를 나눠 올려 주세요.';
+          var host0 = $('#outCretopPdf');
+          if (host0) host0.insertBefore(w0, host0.firstChild);
+        }
+        if (res.reasons && res.reasons.length) {
+          var w = document.createElement('div');
+          w.className = 'ex-warn';
+          w.innerHTML = '⚠ ' + res.reasons.map(esc).join('<br>⚠ ') + '<br>표시된 값은 원본과 대조해 주세요.';
+          var host = $('#outCretopPdf');
+          if (host) host.insertBefore(w, host.firstChild);
+        }
+      }).catch(function (err) {
+        cpState.busy = false;
+        var prog = $('#progCretop'); if (prog) prog.classList.add('hidden');
+        cpError('PDF를 읽지 못했습니다.', (err && err.message) || String(err));
+      });
+    }
+  }
+
   /* ── 초기화 ───────────────────────────────────────────── */
   function init() {
     formEl = $('#formHost');
@@ -1149,6 +1362,7 @@
     bindTabs();
     bindDrop('dropBiz', 'fileBiz', 'outBiz', 'progBiz');
     bindDrop('dropFin', 'fileFin', 'outFin', 'progFin');
+    bindCretopPdf();
 
     $$('.f.money input').forEach(function (el) {
       el.addEventListener('input', function () { updateConv(el); });

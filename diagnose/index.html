@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0F2446">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230F2446'/><text x='32' y='45' font-size='34' font-family='serif' font-weight='700' fill='%23C09A52' text-anchor='middle'>K</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=20261205e">
-<link rel="stylesheet" href="css/print.css?v=20261205e" media="print">
+<link rel="stylesheet" href="css/style.css?v=20261205f">
+<link rel="stylesheet" href="css/print.css?v=20261205f" media="print">
 
 <!-- ── 비밀번호 게이트 (화면 잠금) ─────────────────────────────────────────
      서버 인증이 아니라 화면을 가리는 잠금입니다. 한계와 비밀번호 교체 방법은
@@ -88,7 +88,7 @@ html.gate-pending #gateScreen {
     <p class="gate-note" id="gateNote">🔒 탭을 닫으면 다시 잠깁니다.</p>
   </form>
 </div>
-<script src="js/gate.js?v=20261205e"></script>
+<script src="js/gate.js?v=20261205f"></script>
 
 <header class="topbar no-print">
   <a class="brand" href="#top">
@@ -124,7 +124,7 @@ html.gate-pending #gateScreen {
     <button class="tab is-on" data-tab="direct" role="tab" aria-selected="true"><span class="n">1</span>직접 입력</button>
     <button class="tab" data-tab="biz" role="tab" aria-selected="false"><span class="n">2</span>사업자등록증</button>
     <button class="tab" data-tab="fin" role="tab" aria-selected="false"><span class="n">3</span>재무제표</button>
-    <button class="tab" data-tab="cretop" role="tab" aria-selected="false" aria-label="크레탑360 텍스트로 진단" title="크레탑360 텍스트로 진단"><span class="n">4</span>크레탑360</button>
+    <button class="tab" data-tab="cretop" role="tab" aria-selected="false" aria-label="크레탑360 PDF로 진단" title="크레탑360 PDF로 진단"><span class="n">4</span>크레탑360 PDF</button>
   </div>
 
   <div class="panes no-print">
@@ -177,10 +177,21 @@ html.gate-pending #gateScreen {
 
     <div class="pane" data-pane="cretop">
       <div class="pane-head">
-        <h2>크레탑360 결과를 붙여넣기</h2>
-        <p>크레탑360 화면의 점수·등급·재무요약을 복사해 붙여넣으면, 읽어낸 값만 폼에 채웁니다.</p>
+        <h2>크레탑360 PDF로 채우기</h2>
+        <p>크레탑360 기업종합보고서·재무제표 <b>PDF를 올리면 읽는 대로</b> 기업명·사업자번호·업종·매출·영업이익·당기순이익·자산·부채·자본·주식수·주주지분을 채웁니다.
+          글자가 없는 <b>스캔(이미지) PDF는 브라우저 안에서 글자인식(OCR)</b>으로 읽습니다. 읽은 값은 표에서 확인한 뒤 반영합니다.</p>
       </div>
-      <textarea id="cretopText" class="ta" rows="8" placeholder="예)
+      <div class="drop" id="dropCretop" data-kind="cretop">
+        <div class="drop-icon">🧾</div>
+        <div class="drop-main">크레탑360 PDF를 여기에 끌어다 놓거나 클릭하세요</div>
+        <div class="drop-sub">PDF 1개 · 30MB까지 · 스캔(이미지) PDF도 인식 · 파일은 이 브라우저 밖으로 나가지 않습니다</div>
+        <input type="file" id="fileCretop" accept=".pdf,application/pdf" hidden>
+      </div>
+      <div class="progress hidden" id="progCretop"><div class="bar"></div><span>읽는 중…</span></div>
+      <div class="ocr-note hidden" id="modeCretop"></div>
+      <div class="extract-out" id="outCretopPdf"></div>
+      <div class="paste-sep">또는 크레탑360 화면의 글을 그대로 붙여넣기</div>
+      <textarea id="cretopText" class="ta" rows="6" placeholder="예)
 회사명 : 주식회사 샘플
 신용등급 : BB+
 종합평점 : 72
@@ -193,7 +204,7 @@ html.gate-pending #gateScreen {
 종업원 수 : 14명
 업력 : 8년
 업종 : 기계 부품 제조"></textarea>
-      <div class="actions"><button class="btn primary" id="btnCretop">텍스트에서 읽기</button></div>
+      <div class="actions"><button class="btn ghost" id="btnCretop">텍스트에서 읽기</button></div>
       <div class="extract-out" id="outCretop"></div>
     </div>
   </div>
@@ -422,18 +433,20 @@ html.gate-pending #gateScreen {
   </fieldset>
 </div>
 
-<script src="js/vendor/pdf.min.js?v=20261205e"></script>
-<script src="js/vendor/xlsx.full.min.js?v=20261205e"></script>
-<script src="js/criteria.js?v=20261205e"></script>
-<script src="js/engine.js?v=20261205e"></script>
-<script src="js/parse.js?v=20261205e"></script>
-<script src="js/vendor/cretop-engine.js?v=20261205e"></script>
-<script src="data/criteria-official.js?v=20261205e"></script>
-<script src="js/valuation.js?v=20261205e"></script>
-<script src="js/succession.js?v=20261205e"></script>
-<script src="js/finstatement.js?v=20261205e"></script>
-<script src="js/docs.js?v=20261205e"></script>
-<script src="js/official.js?v=20261205e"></script>
-<script src="js/app.js?v=20261205e"></script>
+<script src="js/vendor/pdf.min.js?v=20261205f"></script>
+<script src="js/vendor/xlsx.full.min.js?v=20261205f"></script>
+<script src="js/criteria.js?v=20261205f"></script>
+<script src="js/engine.js?v=20261205f"></script>
+<script src="js/parse.js?v=20261205f"></script>
+<script src="js/vendor/cretop-engine.js?v=20261205f"></script>
+<script src="data/criteria-official.js?v=20261205f"></script>
+<script src="js/valuation.js?v=20261205f"></script>
+<script src="js/succession.js?v=20261205f"></script>
+<script src="js/finstatement.js?v=20261205f"></script>
+<script src="js/vendor/cretop-pdf.js?v=20261205f"></script>
+<script src="js/cretop-pdf.js?v=20261205f"></script>
+<script src="js/docs.js?v=20261205f"></script>
+<script src="js/official.js?v=20261205f"></script>
+<script src="js/app.js?v=20261205f"></script>
 </body>
 </html>

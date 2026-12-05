@@ -54,3 +54,21 @@
 | 일시 | 내용 |
 |---|---|
 | 2026-12-05 17:20 | 대표님 지정값으로 교체(값은 해시로만 보관) |
+
+## 6. 크레탑360 PDF · 스캔 OCR 입력 (2026-12-05 추가)
+
+입력 4번째 탭이 텍스트 붙여넣기에서 **PDF 업로드 + 실시간 추출**로 넓어졌습니다. 붙여넣기는 그대로 남아 있습니다.
+
+| 파일 | 역할 |
+|---|---|
+| `js/cretop-pdf.js` | 화면과 이어지는 실행부 — 쪽별 텍스트 읽기, 경로 판정(텍스트/OCR), 진행률, 쪽 렌더·이진화, OCR 숫자·라벨 보정, 값 점검 |
+| `js/vendor/cretop-pdf.js` | **크레탑360·SUITE·지원레이더와 같은 파서**(`work/cretop360/js/cretop.js` 복사본). 여기만 고치면 세 사이트의 추출 결과가 함께 바뀝니다 |
+| `js/vendor/tesseract/` | Tesseract.js 5.1.1 + tesseract.js-core 5.1.0 (WASM) — `tesseract.min.js` 66KB, `worker.min.js` 124KB, `tesseract-core-simd-lstm.wasm.js` 3.9MB / `tesseract-core-lstm.wasm.js` 3.9MB |
+| `js/vendor/tessdata/` | `kor.traineddata.gz`(fast, 1.1MB) · `eng.traineddata.gz`(fast, 1.98MB) |
+
+- **지연 로딩**: 첫 화면에서는 OCR 관련 파일을 하나도 내려받지 않습니다. 스캔 PDF를 올려 OCR 경로로 갈 때만 `tesseract.min.js` → worker → core(WASM 약 3.9MB) → 언어데이터(약 3.1MB)를 이 도메인에서 받습니다. 한 번 받으면 브라우저 캐시(IndexedDB)에 남습니다.
+- **외부 호출 없음**: pdf.js·Tesseract 모두 `diagnose/js/vendor/`에서만 부릅니다. 파일은 서버로 나가지 않습니다.
+- **상한**: PDF 1개 30MB, 1회 20쪽까지(넘으면 앞 20쪽만 읽고 안내). 쪽을 다 읽을 때마다 canvas와 페이지 객체를 즉시 해제합니다.
+- **경로 판정**: 쪽당 유효 글자수가 평균 40자 미만이거나 문서 전체 160자 미만이면 스캔으로 보고 OCR로 넘어갑니다. 텍스트 PDF인데 읽힌 항목이 3개 미만이면 글자 없는 쪽만 골라 OCR을 보탭니다.
+- **화면 반영**: 값은 표에서 확인한 뒤 `폼에 반영`을 눌러야 들어갑니다(자동 덮어쓰기 없음). 기존 값이 있으면 `기존값` 칸에 함께 보여 주고, OCR로 읽은 값·값이 서로 안 맞는 항목(자산≠부채+자본 등)은 `확인 필요`로 표시합니다.
+- **라이브러리 교체**: 같은 경로에 파일을 바꿔 넣고 `index.html`의 `?v=` 값을 올리면 됩니다. Tesseract 버전을 올릴 때는 `js/cretop-pdf.js`의 `makeWorker` 옵션(`workerPath`·`corePath`·`langPath`)이 새 파일 이름과 맞는지 확인하세요.
