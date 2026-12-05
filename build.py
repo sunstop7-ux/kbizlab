@@ -2386,20 +2386,15 @@ def build_books():
 </div>""" for i, (num, n, d) in enumerate(CHECKLIST_LIST))
     body = f"""{header_html(root="./")}
 <main id="main">
-<section class="page-hero">
+<section class="page-hero page-hero--books">
   <div class="container">
     <nav class="breadcrumb" aria-label="위치"><a href="./">홈</a><span>/</span><span>저서 12권</span></nav>
     <h1>현장의 질문을 책으로,<br>저서 12권</h1>
     <p>법인경영·승계·정책자금·노무·창업·AI까지, 기업 대표가 실제로 막히는 지점을 법령과 사례 순서로 정리했습니다. 종이책은 부크크, 전자책은 유페이퍼에서 만나실 수 있습니다.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
       <a class="btn btn--gold" href="https://sunstop7-ux.github.io/kbizlab-books/checklists.html" target="_blank" rel="noopener">무료 체크리스트 5종 받기</a>
       <a class="btn btn--ghost" href="https://www.yes24.com/product/author/534829" target="_blank" rel="noopener">예스24 저자 페이지</a>
     </div>
-  </div>
-</section>
-
-<section class="section section--tight">
-  <div class="container">
     <div class="books-kpi">
       <div class="books-kpi__item">
         <p class="books-kpi__num">12<small>권</small></p>
@@ -2425,7 +2420,7 @@ def build_books():
   </div>
 </section>
 
-<section class="section section--paper">
+<section class="section section--paper section--books">
   <div class="container">
     <div class="section-head">
       <div class="section-head__text"><p class="eyebrow">Books</p><h2 class="h2">저서 12권 표지</h2>
