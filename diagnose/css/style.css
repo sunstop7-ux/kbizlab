@@ -469,6 +469,9 @@ table.compare tr.hl td { background: var(--gold-bg); }
     padding: 10px 6px;
     white-space: normal;
   }
+  /* 결과 탭 바 sticky 해제 — 2×2로 바뀌며 바 높이가 108px(844px의 12.8%)까지 커져
+     스크롤하는 동안 표·본문을 가렸다. 모바일에서만 흐름에 두고, 데스크톱(761px 이상)은 그대로. */
+  #screen-result .result-tabs { position: static; }
   /* 히어로 제목 — 모바일에서는 데스크톱용 <br>을 숨기고, 낱말 단위로만 줄을 바꿔
      '을'이 혼자 한 줄을 차지하지 않게 한다. 데스크톱(761px 이상)은 그대로. */
   .hero h1 { word-break: keep-all; }
