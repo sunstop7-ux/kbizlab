@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261204b"
+ASSET_VER = "20261205a"
 THEME = "#FAF8F3"          # PWA theme/background — 라이트 페이퍼 테마
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
@@ -2303,21 +2303,81 @@ def build_education():
                                  keywords="강민수, 강민수 기업성장연구소, 케이비즈랩, KbizLab, " + KEYWORDS) + "\n<body>\n" + body + "\n</body>\n</html>\n")
 
 
+def load_books():
+    path = os.path.join(BASE_DIR, "data", "books.json")
+    return json.load(open(path, encoding="utf-8"))
+
+
+MARKETS = (("yes24", "예스24"), ("upaper", "유페이퍼"), ("bookk", "부크크"))
+
+
+def _date_short(iso):
+    if not iso:
+        return ""
+    return iso.replace("-", ".")
+
+
+def market_links(rec, cls=""):
+    out = []
+    for key, label in MARKETS:
+        url = (rec.get("links") or {}).get(key)
+        if url:
+            out.append(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>')
+    if not out:
+        out.append('<span class="shelf-card__pending">판매 페이지 준비 중</span>')
+    return "".join(out)
+
+
+def book_card(rec):
+    no = int(rec["id"])
+    title = rec["title"]
+    sub = rec.get("subtitle") or ""
+    meta = [rec.get("publisher") or ""]
+    if rec.get("pubDate"):
+        meta.append(_date_short(rec["pubDate"]))
+    if rec.get("pages"):
+        meta.append(f"{rec['pages']:,}쪽")
+    if rec.get("price"):
+        meta.append(f"{rec['price']:,}원")
+    meta_line = " · ".join([m for m in meta if m])
+    links = market_links(rec)
+
+    if not rec.get("cover"):
+        # 표지를 확보하지 못한 책 — 표지인 척하는 이미지 없이 텍스트 카드로만 남긴다.
+        return f"""<article class="shelf-card shelf-card--text" id="book-{no:02d}">
+  <div class="shelf-card__body">
+    <p class="shelf-card__no">BOOK {no:02d}</p>
+    <h3 class="shelf-card__title">《{title}》</h3>
+    <p class="shelf-card__sub">{sub}</p>
+    <p class="shelf-card__meta">{meta_line}</p>
+  </div>
+  <div class="shelf-card__body" style="gap:0;padding-top:0;flex:0 0 auto">
+    <div class="shelf-card__links">{links}</div>
+  </div>
+</article>"""
+
+    w = rec.get("coverWidth") or 400
+    h = rec.get("coverHeight") or 571
+    data_links = " ".join(
+        f'data-{k}="{html.escape((rec.get("links") or {}).get(k) or "")}"' for k, _ in MARKETS
+    )
+    return f"""<article class="shelf-card" id="book-{no:02d}">
+  <button type="button" class="shelf-card__zoom" data-cover="{rec['cover']}" data-title="《{html.escape(title)}》" data-sub="{html.escape(sub)}" data-meta="{html.escape(meta_line)}" {data_links} aria-label="《{html.escape(title)}》 표지 크게 보기">
+    <img class="shelf-card__img" src="{rec['cover']}" width="{w}" height="{h}" alt="《{html.escape(title)}》 표지 — 강민수 지음" loading="lazy" decoding="async">
+  </button>
+  <div class="shelf-card__body">
+    <p class="shelf-card__no">BOOK {no:02d}</p>
+    <h3 class="shelf-card__title">《{html.escape(title)}》</h3>
+    <p class="shelf-card__sub">{html.escape(sub)}</p>
+    <p class="shelf-card__meta">{meta_line}</p>
+    <div class="shelf-card__links">{links}</div>
+  </div>
+</article>"""
+
+
 def build_books():
-    cards = []
-    for no, title, sub, yes, up, bk in BOOKS_LIST:
-        links = []
-        if yes: links.append(f'<a href="{yes}" target="_blank" rel="noopener">예스24</a>')
-        if up: links.append(f'<a href="{up}" target="_blank" rel="noopener">유페이퍼</a>')
-        if bk: links.append(f'<a href="{bk}" target="_blank" rel="noopener">부크크</a>')
-        if not links:
-            links.append('<span style="font-size:11.5px;color:var(--muted)">판매 페이지 준비 중</span>')
-        cards.append(f"""<article class="book-item">
-  <p class="book-item__no">BOOK {no:02d}</p>
-  <h3>《{title}》</h3>
-  <p>{sub}</p>
-  <div class="book-item__links">{''.join(links)}</div>
-</article>""")
+    books = load_books()
+    cards = "".join(book_card(b) for b in books)
     cl = "".join(f"""<div class="book-item">
   <p class="book-item__no">FREE {i+1:02d}</p>
   <h3>{n}</h3>
@@ -2332,16 +2392,55 @@ def build_books():
     <h1>현장의 질문을 책으로,<br>저서 12권</h1>
     <p>법인경영·승계·정책자금·노무·창업·AI까지, 기업 대표가 실제로 막히는 지점을 법령과 사례 순서로 정리했습니다. 종이책은 부크크, 전자책은 유페이퍼에서 만나실 수 있습니다.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
-      <a class="btn btn--gold" href="{CHECKLISTS}" target="_blank" rel="noopener">무료 체크리스트 5종 받기</a>
-      <a class="btn btn--ghost" href="{YES24}" target="_blank" rel="noopener">예스24 저자 페이지</a>
+      <a class="btn btn--gold" href="https://sunstop7-ux.github.io/kbizlab-books/checklists.html" target="_blank" rel="noopener">무료 체크리스트 5종 받기</a>
+      <a class="btn btn--ghost" href="https://www.yes24.com/product/author/534829" target="_blank" rel="noopener">예스24 저자 페이지</a>
     </div>
   </div>
 </section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="books-kpi">
+      <div class="books-kpi__item">
+        <p class="books-kpi__num">12<small>권</small></p>
+        <p class="books-kpi__label">저서</p>
+        <p class="books-kpi__desc">법인경영·승계·정책자금·노무·창업·AI, 그리고 시집 2권</p>
+      </div>
+      <div class="books-kpi__item">
+        <p class="books-kpi__num">2026<small>년</small></p>
+        <p class="books-kpi__label">출간 기간</p>
+        <p class="books-kpi__desc">5월부터 12월까지, 한 해에 걸쳐 차례로 출간</p>
+      </div>
+      <div class="books-kpi__item">
+        <p class="books-kpi__num">3<small>곳</small></p>
+        <p class="books-kpi__label">판매처</p>
+        <p class="books-kpi__desc">부크크 종이책 · 유페이퍼 전자책 · 예스24</p>
+      </div>
+      <div class="books-kpi__item">
+        <p class="books-kpi__num">5<small>종</small></p>
+        <p class="books-kpi__label">무료 체크리스트</p>
+        <p class="books-kpi__desc">회원가입 없이 바로 쓰는 실무 점검표</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text"><p class="eyebrow">Books</p><h2 class="h2">저서 12권 표지</h2>
+      <p class="lead">표지를 누르면 크게 볼 수 있습니다. 판매처 버튼은 실제 상품 페이지로 연결됩니다.</p></div>
+    </div>
+    <div class="books-shelf">{cards}</div>
+    <p class="books-source"><strong>출처</strong> — 저서 정보는 부크크·유페이퍼·예스24 등 판매처와 저자 프로필 기준, 표지는 각 판매처 상품 페이지의 표지 이미지입니다. 마지막 업데이트 2026-12-05.</p>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="books__grid">
       <figure class="books__figure">
-        <img src="assets/images/books-collection.jpg" alt="강민수 저자 저서 12권 도서 컬렉션" width="1024" height="1536">
+        <img src="assets/images/books-collection.jpg" alt="강민수 저자 저서 12권 도서 컬렉션" width="1024" height="1536" loading="lazy" decoding="async">
         <figcaption class="books__cap"><b>저서 12권</b> — 경제경영 8권 · 시문학 4권 · 종이책 부크크 · 전자책 유페이퍼</figcaption>
       </figure>
       <div class="prose" style="margin-top:0">
@@ -2351,11 +2450,23 @@ def build_books():
       </div>
     </div>
 
-    <div class="section-head" style="margin-top:clamp(44px,5vw,64px)">
-      <div class="section-head__text"><p class="eyebrow">Books</p><h2 class="h2">저서 12권 전체</h2>
-      <p class="lead">가업승계·자본구조·정책자금·노무·창업·AI 활용까지. 제목을 누르면 구매 페이지로 이동합니다.</p></div>
+    <div class="career-block">
+      <div>
+        <h2>강민수 — 법인경영·승계 전략 컨설턴트</h2>
+        <p class="career-block__now">현 소속 <strong>KbizLab 강민수 기업성장연구소 대표</strong>. 22년간 기업현장에서 지배구조·자본구조·가업승계를 자문하며 CEO 특강과 법인컨설턴트 양성교육을 진행해 왔습니다. 책은 그 현장의 질문을 순서대로 정리한 결과물입니다.</p>
+      </div>
+      <div>
+        <h2>주요 경력</h2>
+        <ul>
+          <li>씨이오파트너스(주) 대표이사</li>
+          <li>(주)비즈인터페이스 대표이사</li>
+          <li>중기이코노미 기업지원단 본부장</li>
+          <li>한경경영지원단 본부장</li>
+          <li>CEO 특강 및 법인컨설턴트 양성교육</li>
+          <li>22년 기업현장 컨설팅 · 3,000여 개 기업 방문</li>
+        </ul>
+      </div>
     </div>
-    <div class="book-grid">{''.join(cards)}</div>
 
     <div class="section-head" style="margin-top:clamp(48px,5.4vw,72px)">
       <div class="section-head__text"><p class="eyebrow">Free Checklists</p><h2 class="h2">무료 실무 체크리스트 5종</h2>
@@ -2381,12 +2492,80 @@ def build_books():
     </div>
   </div>
 </section>
+
+<div class="cover-zoom" id="cover-zoom" role="dialog" aria-modal="true" aria-label="저서 표지 크게 보기" aria-hidden="true">
+  <button type="button" class="cover-zoom__close" data-zoom-close aria-label="닫기">×</button>
+  <figure class="cover-zoom__figure">
+    <img alt="" width="400" height="571">
+    <figcaption class="cover-zoom__cap"></figcaption>
+  </figure>
+  <div class="cover-zoom__panel">
+    <h3></h3>
+    <p class="cover-zoom__sub"></p>
+    <p class="cover-zoom__meta"></p>
+    <div class="cover-zoom__links"></div>
+  </div>
+</div>
+<script>
+(function () {{
+  var box = document.getElementById('cover-zoom');
+  if (!box) return;
+  var img = box.querySelector('img');
+  var cap = box.querySelector('.cover-zoom__cap');
+  var h3 = box.querySelector('h3');
+  var sub = box.querySelector('.cover-zoom__sub');
+  var meta = box.querySelector('.cover-zoom__meta');
+  var links = box.querySelector('.cover-zoom__links');
+  var lastFocus = null;
+  var MARKETS = [['yes24', '예스24'], ['upaper', '유페이퍼'], ['bookk', '부크크']];
+
+  function close() {{
+    box.classList.remove('is-open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus({{ preventScroll: true }});
+  }}
+
+  document.addEventListener('click', function (e) {{
+    var btn = e.target.closest('.shelf-card__zoom');
+    if (btn) {{
+      lastFocus = btn;
+      img.src = btn.getAttribute('data-cover');
+      img.alt = btn.getAttribute('data-title') + ' 표지';
+      h3.textContent = btn.getAttribute('data-title');
+      sub.textContent = btn.getAttribute('data-sub') || '';
+      meta.textContent = btn.getAttribute('data-meta') || '';
+      cap.textContent = '표지 이미지 — ' + (btn.getAttribute('data-title') || '') + ' · 강민수 지음';
+      links.innerHTML = '';
+      MARKETS.forEach(function (m) {{
+        var url = btn.getAttribute('data-' + m[0]);
+        if (!url) return;
+        var a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m[1];
+        links.appendChild(a);
+      }});
+      box.classList.add('is-open');
+      box.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      var closeBtn = box.querySelector('[data-zoom-close]');
+      if (closeBtn) closeBtn.focus({{ preventScroll: true }});
+      return;
+    }}
+    if (e.target.closest('[data-zoom-close]') || e.target === box) close();
+  }});
+
+  document.addEventListener('keydown', function (e) {{
+    if (e.key === 'Escape' && box.classList.contains('is-open')) close();
+  }});
+}})();
+</script>
 </main>
 {footer_html(root="./")}"""
-    title = "저서 12권 · 무료 실무 체크리스트 | KbizLab(케이비즈랩) 강민수 기업성장연구소"
-    desc = "케이비즈랩(KbizLab) 강민수 대표 저서 12권(법인경영의 정석, 가업승계의 비밀, 정책자금·인증·R&D 완전정복 등)과 무료 실무 체크리스트 5종. 예스24·유페이퍼·부크크 구매 링크."
+    title = "저서 12권 표지 · 무료 실무 체크리스트 | KbizLab(케이비즈랩) 강민수 기업성장연구소"
+    desc = "케이비즈랩(KbizLab) 강민수 대표 저서 12권 표지와 구매 링크. 법인경영의 정석·가업승계의 비밀·정책자금·인증·R&D 완전정복·2026 노무 핵심가이드 등 부크크·유페이퍼·예스24 판매 중, 무료 실무 체크리스트 5종."
     write("books.html", head(title, desc, "/books.html", jsonld_common(),
-                                 keywords="강민수, 강민수 저서, 케이비즈랩, KbizLab, " + KEYWORDS) + "\n<body>\n" + body + "\n</body>\n</html>\n")
+                                 keywords="강민수, 강민수 저서, 강민수 책, 케이비즈랩, KbizLab, " + KEYWORDS) + "\n<body>\n" + body + "\n</body>\n</html>\n")
+
 
 
 def build_privacy():
@@ -2598,6 +2777,7 @@ def build_sitemap():
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</urlset>\n')
     write("robots.txt", f"""User-agent: *
 Allow: /
+Disallow: /diagnose/
 
 Sitemap: {SITE}/sitemap.xml
 """)
