@@ -111,10 +111,7 @@
   function bindTabs() {
     $$('#screen-input .tab').forEach(function (t) {
       t.addEventListener('click', function () {
-        $$('#screen-input .tab').forEach(function (x) {
-          x.classList.toggle('is-on', x === t);
-          x.setAttribute('aria-selected', x === t ? 'true' : 'false');
-        });
+        $$('#screen-input .tab').forEach(function (x) { x.classList.toggle('is-on', x === t); });
         $$('#screen-input .pane').forEach(function (p) { p.classList.toggle('is-on', p.dataset.pane === t.dataset.tab); });
       });
     });
@@ -1199,13 +1196,16 @@
     html += '</tbody></table></div>';
     html += '<div class="actions"><button class="btn primary" id="btnCretopApply"' + (cpState.busy ? ' disabled' : '') + '>폼에 반영하고 확인하기 →</button>' +
       '<button class="btn ghost" id="btnCretopReset">지우기</button></div>';
-    html += '<p class="hint">체크한 항목만 폼에 들어갑니다. 빈칸은 덮어쓰지 않습니다. OCR·확인 필요 값은 통합진단 전에 원본과 대조해 주세요.</p>';
+    var unitBad = rows.filter(function (r) { return r.unitSuspect; }).length;
+    html += '<p class="hint">체크한 항목만 폼에 들어갑니다. 빈칸은 덮어쓰지 않습니다. OCR·확인 필요 값은 통합진단 전에 원본과 대조해 주세요.' +
+      (unitBad ? ' <b>단위를 확인하지 못한 ' + unitBad + '개 값은 체크를 풀어 두었습니다.</b> 원본의 단위(천원·백만원)를 보고 직접 입력하세요.' : '') + '</p>';
     if (cpState.rawText) {
       html += '<details class="cp-raw"><summary>읽은 글자 보기(원문)</summary><pre>' + esc(cpState.rawText.slice(0, 3000)) + '</pre></details>';
     }
     out.innerHTML = html;
     out.querySelectorAll('[data-apply-row]').forEach(function (cb) {
       cb.addEventListener('change', function () {
+        cpState.userTouched = true;
         if (cb.checked) delete cpState.excluded[cb.dataset.applyRow];
         else cpState.excluded[cb.dataset.applyRow] = 1;
       });
@@ -1291,8 +1291,6 @@
         onProgress: function (p) {
           if (p.stage === 'ocr-prep') {
             cpProg(0.02, '글자인식(OCR) 준비 중… 엔진·언어데이터 내려받는 중');
-          } else if (p.stage === 'ocr-retry') {
-            cpProg(0.4, '단위 표기 재확인 중… 4배로 다시 읽습니다');
           } else if (p.stage === 'text') {
             cpProg(p.pct, '텍스트 읽는 중… p.' + p.page + '/' + p.pages + ' (' + Math.round(p.pct * 100) + '%)');
           } else {
@@ -1308,6 +1306,7 @@
             row.field = f.field; row.label = f.label; row.kind = f.kind; row.value = f.value;
             row.page = f.page || row.page; row.method = f.method || row.method;
             row.needsCheck = (f.method === 'ocr' || row.needsCheck);
+            if (f.unitSuspect) row.unitSuspect = true;
             if (added && added.indexOf(f.field) >= 0) row.isNew = true;
             return row;
           });
@@ -1330,6 +1329,8 @@
           row.page = f.page || row.page;
           row.method = f.method || (res.mode === 'ocr' ? 'ocr' : 'text');
           row.needsCheck = (row.method === 'ocr') || !!f.needsCheck;
+          /* 단위를 잘못 읽은 것으로 보이는 값은 기본 반영 해제 — 1,000배 오류가 폼에 들어가지 않게 */
+          if (f.unitSuspect && !cpState.userTouched) { cpState.excluded[row.field] = 1; }
           return row;
         });
         var sec = ((Date.now() - cpState.startedAt) / 1000);

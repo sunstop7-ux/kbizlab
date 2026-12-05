@@ -168,14 +168,17 @@
     });
     var sh = by.shares;
     if (sh && sh.value > 2000000000) { reasons.push('발행주식수가 20억주를 넘습니다 — 자릿수 확인'); sh.needsCheck = true; }
-    /* 자릿수가 커도 매출 대비 자산이 100배를 넘으면 단위 표기를 잘못 읽은 경우가 많다 */
+    /* 자릿수가 커도 매출 대비 자산이 100배를 넘으면 단위 표기를 잘못 읽은 경우가 많다.
+       이때는 해당 값을 '단위 확인'으로 표시하고 화면에서 기본 반영 해제한다(1,000배 오류 방지). */
     if (by.assets && by.revenue && by.revenue.value > 0 && by.assets.value > by.revenue.value * 100) {
-      reasons.push('자산이 매출의 100배를 넘습니다 — 단위(천원·백만원) 확인');
-      by.assets.needsCheck = true;
+      reasons.push('재무상태표 단위(천원·백만원)를 읽지 못한 것 같습니다. 자산이 매출의 100배를 넘습니다 — 원본 단위를 확인해 직접 입력하세요.');
+      ['assets', 'liabilities', 'equity', 'capital'].forEach(function (k) {
+        if (by[k]) { by[k].needsCheck = true; by[k].unitSuspect = true; }
+      });
     }
     ['assets', 'revenue'].forEach(function (k) {
       var f = by[k];
-      if (f && Math.abs(f.value) >= 1e13) { reasons.push(f.label + '이 10조원 이상 — 단위·자릿수 확인'); f.needsCheck = true; }
+      if (f && Math.abs(f.value) >= 1e13) { reasons.push(f.label + '이 10조원 이상 — 단위·자릿수 확인'); f.needsCheck = true; f.unitSuspect = true; }
     });
     if (opt && opt.ocr) {
       (fields || []).forEach(function (f) { f.ocr = true; f.needsCheck = true; });
@@ -562,46 +565,20 @@
         });
       }
 
-      function score(fields, reasons) {
-        return coreCount(fields) * 20 + (fields || []).length * 2 - (reasons || []).length * 10;
-      }
-
-      return ocrPass(ocrPages, null, true).then(function (first) {
-        var reasons1 = sanity(first.fields.slice(), { ocr: true });
-        /* 단위·자릿수가 의심되면(예: 재무상태표 '단위: 천원' 줄을 못 읽음) 한 번 더,
-           더 크게(4배) 다른 조판 모드로 읽어 보고 값 점검을 통과하는 쪽을 쓴다. */
-        var suspect = reasons1.some(function (r) { return /단위|자릿수|10조|100배/.test(r); });
-        if (!suspect) return { read: first, reasons: reasons1, rechecked: false };
-        onProgress({ stage: 'ocr-retry', page: 1, pages: Math.min(ocrPages.length, 3), pct: 0 });
-        return ocrPass(ocrPages.slice(0, 3), { scale: 4.0, psm: '4' }, false).then(function (second) {
-          var reasons2 = sanity(second.fields.slice(), { ocr: true });
-          if (score(second.fields, reasons2) > score(first.fields, reasons1)) {
-            try {
-              onFields(second.fields.map(function (f) {
-                f.page = ocrPages[0]; f.method = 'ocr'; return f;
-              }).sort(function (a, b) { return idxOf(a.field) - idxOf(b.field); }), []);
-            } catch (e) { }
-            return { read: second, reasons: reasons2, rechecked: true };
-          }
-          return { read: first, reasons: reasons1, rechecked: false, bothFailed: reasons2.length > 0 };
-        });
-      }).then(function (pick) {
-        var ocrFields = pick.read.fields;
+      return ocrPass(ocrPages, null, true).then(function (read) {
+        var ocrFields = read.fields;
+        var reasons1 = sanity(ocrFields.slice(), { ocr: true });
         /* OCR이 텍스트 레이어보다 적게 읽었으면 텍스트 결과를 남긴다(오탐 방지) */
         var useOcr = coreCount(ocrFields) >= coreCount(textFields);
         var fields = useOcr ? ocrFields : textFields.map(function (f) {
           f.method = 'text'; return f;
         });
-        var reasons = useOcr ? pick.reasons.slice() : sanity(fields, { ocr: false });
-        var extra = [];
-        if (pick.rechecked) extra.push('단위 표기를 다시 읽어 확인했습니다(2차 인식).');
-        if (pick.bothFailed) extra.push('두 번 읽어도 단위(천원·백만원)가 확인되지 않았습니다 — 원본과 대조해 주세요.');
+        var reasons = useOcr ? reasons1 : sanity(fields, { ocr: false });
         return {
           mode: 'ocr', pages: r.numPages, readPages: r.readPages, fields: fields,
-          reasons: reasons.concat(extra),
-          parsed: pick.read.parsed || lastParsed, ocrPages: ocrPages.length, usedText: !useOcr,
-          rechecked: !!pick.rechecked,
-          text: (useOcr ? pick.read.acc : acc).slice(0, 4000),
+          reasons: reasons,
+          parsed: read.parsed || lastParsed, ocrPages: ocrPages.length, usedText: !useOcr,
+          text: (useOcr ? read.acc : acc).slice(0, 4000),
           seconds: (Date.now() - started) / 1000
         };
       });
