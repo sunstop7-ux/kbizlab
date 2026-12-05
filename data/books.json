@@ -3,256 +3,475 @@
   "id": 1,
   "title": "대한민국 CEO를 위한 법인경영의 정석",
   "subtitle": "지배구조·자본구조·승계를 하나의 시간표로",
-  "publisher": "부크크",
-  "pubDate": "2026-05-30",
-  "pages": 455,
-  "price": 40900,
-  "isbn": "9791112201119",
-  "cover": "assets/images/books/01-ceo-corporate-management.jpg",
-  "coverSource": "유페이퍼 판매 페이지 표지",
+  "category": "경제경영",
+  "slug": "01-ceo-corporate-management",
+  "cover": "assets/images/books/01-ceo-corporate-management-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 571,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/191020993",
-   "upaper": "https://vision316.upaper.kr/content/1214801",
-   "bookk": "https://bookk.co.kr/bookStore/6a0f0f19eb140d31230fc9e2"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/191020993",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112201119",
+    "pages": 455,
+    "price": 40900,
+    "pubDate": "2026-05-30",
+    "cover": "assets/images/books/01-ceo-corporate-management-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6a0f0f19eb140d31230fc9e2",
+    "verifiedAt": "2026-12-05"
+   },
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791176606486",
+    "pages": 471,
+    "price": 15000,
+    "pubDate": "2026-05-09",
+    "cover": "assets/images/books/01-ceo-corporate-management-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1214801",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 2,
   "title": "사장님들이 몰래 사보는 법인컨설턴트 비밀노트",
   "subtitle": "가지급금·차명주식·이익잉여금 정리",
-  "publisher": "부크크",
-  "pubDate": "2026-09-10",
-  "pages": 404,
-  "price": 37000,
-  "isbn": "9791112284136",
-  "cover": "assets/images/books/02-corporate-consultant-notebook.jpg",
-  "coverSource": "유페이퍼 판매 페이지 표지",
+  "category": "경제경영",
+  "slug": "02-corporate-consultant-notebook",
+  "cover": "assets/images/books/02-corporate-consultant-notebook-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 571,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/196555683",
-   "upaper": "https://vision316.upaper.kr/content/1219960",
-   "bookk": "https://bookk.co.kr/bookStore/6a9a4372e5c62d28b0b39e16"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/196555683",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112284136",
+    "pages": 404,
+    "price": 37000,
+    "pubDate": "2026-09-10",
+    "cover": "assets/images/books/02-corporate-consultant-notebook-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6a9a4372e5c62d28b0b39e16",
+    "verifiedAt": "2026-12-05"
+   },
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791176848589",
+    "pages": 297,
+    "price": 14000,
+    "pubDate": "2026-07-29",
+    "cover": "assets/images/books/02-corporate-consultant-notebook-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1219960",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 3,
   "title": "재무와 세무의 밸런스 컨설팅",
   "subtitle": "숫자는 하나, 읽는 눈은 둘",
-  "publisher": "유페이퍼",
-  "pubDate": "2026-11-10",
-  "pages": 100,
-  "price": null,
-  "isbn": "9791144440494",
-  "cover": "assets/images/books/03-finance-tax-balance.jpg",
+  "category": "경제경영",
+  "slug": "03-finance-tax-balance",
+  "cover": "assets/images/books/03-finance-tax-balance-ebook.jpg",
   "coverSource": "유페이퍼 판매 페이지 표지",
   "coverWidth": 400,
   "coverHeight": 571,
   "status": "확인",
-  "links": {
-   "upaper": "https://vision316.upaper.kr/content/1227335"
-  },
-  "sourceUrl": "https://vision316.upaper.kr/content/1227335",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791144440494",
+    "pages": 100,
+    "price": 9000,
+    "pubDate": "2026-11-10",
+    "cover": "assets/images/books/03-finance-tax-balance-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1227335",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 4,
   "title": "가업승계의 비밀",
   "subtitle": "증여·상속 전에 해두어야 할 정리",
-  "publisher": "부크크",
-  "pubDate": "2026-11-16",
-  "pages": 521,
-  "price": 46100,
-  "isbn": "9791112357304",
-  "cover": "assets/images/books/04-family-business-succession.jpg",
-  "coverSource": "유페이퍼 판매 페이지 표지",
+  "category": "경제경영",
+  "slug": "04-family-business-succession",
+  "cover": "assets/images/books/04-family-business-succession-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 571,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/201227993",
-   "upaper": "https://vision316.upaper.kr/content/1229587",
-   "bookk": "https://bookk.co.kr/bookStore/6af4880f815950a57845b487"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/201227993",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112357304",
+    "pages": 521,
+    "price": 46100,
+    "pubDate": "2026-11-16",
+    "cover": "assets/images/books/04-family-business-succession-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6af4880f815950a57845b487",
+    "verifiedAt": "2026-12-05"
+   },
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791144445611",
+    "pages": 522,
+    "price": 20000,
+    "pubDate": "2026-11-25",
+    "cover": "assets/images/books/04-family-business-succession-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1229587",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 5,
   "title": "장특공제 개편 시대의 건물주 생존전략",
   "subtitle": "건물주·임대법인의 새 기준",
-  "publisher": "유페이퍼",
-  "pubDate": "2026-05-12",
-  "pages": null,
-  "price": 5000,
-  "isbn": "9791176842952",
-  "cover": "assets/images/books/05-building-owner-strategy.jpg",
+  "category": "경제경영",
+  "slug": "05-building-owner-strategy",
+  "cover": "assets/images/books/05-building-owner-strategy-ebook.jpg",
   "coverSource": "유페이퍼 판매 페이지 표지",
   "coverWidth": 400,
   "coverHeight": 571,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/194199226",
-   "upaper": "https://vision316.upaper.kr/content/1215616"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/194199226",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791176842952",
+    "pages": 73,
+    "price": 5000,
+    "pubDate": "2026-05-27",
+    "cover": "assets/images/books/05-building-owner-strategy-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1215616",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 6,
   "title": "삶은 작은 것에서 깊어진다",
   "subtitle": "서른 해의 문장들 (시집)",
-  "publisher": "부크크",
-  "pubDate": "2026-10-23",
-  "pages": 281,
-  "price": 20100,
-  "isbn": "9791112317612",
-  "cover": "assets/images/books/06-life-deepens-in-small-things.jpg",
+  "category": "시문학",
+  "slug": "06-life-deepens-in-small-things",
+  "cover": "assets/images/books/06-life-deepens-in-small-things-paper.jpg",
   "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 567,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/199015382",
-   "bookk": "https://bookk.co.kr/bookStore/6ac7a26fa934e09cc844290a"
-  },
-  "sourceUrl": "https://bookk.co.kr/bookStore/6ac7a26fa934e09cc844290a",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112317612",
+    "pages": 281,
+    "price": 20100,
+    "pubDate": "2026-10-23",
+    "cover": "assets/images/books/06-life-deepens-in-small-things-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6ac7a26fa934e09cc844290a",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 7,
   "title": "정책자금·인증·R&D 완전정복",
   "subtitle": "과제 선정부터 사업계획서까지",
-  "publisher": "부크크",
-  "pubDate": "2026-08-14",
-  "pages": 496,
-  "price": 44100,
-  "isbn": "9791112255839",
-  "cover": "assets/images/books/07-policy-fund-cert-rd.jpg",
-  "coverSource": "유페이퍼 판매 페이지 표지",
+  "category": "경제경영",
+  "slug": "07-policy-fund-cert-rd",
+  "cover": "assets/images/books/07-policy-fund-cert-rd-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 571,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/195087543",
-   "upaper": "https://vision316.upaper.kr/content/1215760",
-   "bookk": "https://bookk.co.kr/bookStore/6a7279d8b6a29216a7dd6f4a"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/195087543",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112255839",
+    "pages": 496,
+    "price": 44100,
+    "pubDate": "2026-08-14",
+    "cover": "assets/images/books/07-policy-fund-cert-rd-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6a7279d8b6a29216a7dd6f4a",
+    "verifiedAt": "2026-12-05"
+   },
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791176842969",
+    "pages": 359,
+    "price": 14000,
+    "pubDate": "2026-05-28",
+    "cover": "assets/images/books/07-policy-fund-cert-rd-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1215760",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 8,
   "title": "AI를 활용한 기업인증 실무가이드",
   "subtitle": "진단부터 GPT 인증 챗봇까지",
-  "publisher": "부크크",
-  "pubDate": "2026-10-27",
-  "pages": 217,
-  "price": 16700,
-  "isbn": "9791112330260",
-  "cover": "assets/images/books/08-ai-certification-guide.jpg",
-  "coverSource": "유페이퍼 판매 페이지 표지",
+  "category": "경제경영",
+  "slug": "08-ai-certification-guide",
+  "cover": "assets/images/books/08-ai-certification-guide-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 571,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/199460980",
-   "upaper": "https://vision316.upaper.kr/content/1226876",
-   "bookk": "https://bookk.co.kr/bookStore/6ad8158b83a633ddc5005170"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/199460980",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112330260",
+    "pages": 217,
+    "price": 16700,
+    "pubDate": "2026-10-27",
+    "cover": "assets/images/books/08-ai-certification-guide-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6ad8158b83a633ddc5005170",
+    "verifiedAt": "2026-12-05"
+   },
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791144438224",
+    "pages": 175,
+    "price": 10000,
+    "pubDate": "2026-11-05",
+    "cover": "assets/images/books/08-ai-certification-guide-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1226876",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 9,
   "title": "2026 노무 핵심가이드",
   "subtitle": "요건·서류·환수 기준까지",
-  "publisher": "유페이퍼",
-  "pubDate": "2026-12-06",
-  "pages": 110,
-  "price": null,
-  "isbn": "9791144452831",
-  "cover": "assets/images/books/09-2026-labor-guide.jpg",
+  "category": "경제경영",
+  "slug": "09-2026-labor-guide",
+  "cover": "assets/images/books/09-2026-labor-guide-ebook.jpg",
   "coverSource": "유페이퍼 판매 페이지 표지",
   "coverWidth": 400,
   "coverHeight": 571,
   "status": "확인",
-  "links": {
-   "upaper": "https://vision316.upaper.kr/content/1230710"
-  },
-  "sourceUrl": "https://vision316.upaper.kr/content/1230710",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791144452831",
+    "pages": 110,
+    "price": 7000,
+    "pubDate": "2026-12-06",
+    "cover": "assets/images/books/09-2026-labor-guide-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1230710",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 10,
   "title": "창업과 투자",
   "subtitle": "성장자금의 구조를 만드는 법",
-  "publisher": "부크크",
-  "pubDate": "2026-10-27",
-  "pages": 250,
-  "price": 24900,
-  "isbn": "9791112336644",
-  "cover": "assets/images/books/10-startup-and-investment.jpg",
-  "coverSource": "유페이퍼 판매 페이지 표지",
+  "category": "경제경영",
+  "slug": "10-startup-and-investment",
+  "cover": "assets/images/books/10-startup-and-investment-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 571,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/199841203",
-   "upaper": "https://vision316.upaper.kr/content/1227268",
-   "bookk": "https://bookk.co.kr/bookStore/6ae01c99ade03c4253e038fc"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/199841203",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112336644",
+    "pages": 250,
+    "price": 24900,
+    "pubDate": "2026-10-27",
+    "cover": "assets/images/books/10-startup-and-investment-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6ae01c99ade03c4253e038fc",
+    "verifiedAt": "2026-12-05"
+   },
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791144439375",
+    "pages": 274,
+    "price": 15000,
+    "pubDate": "2026-11-09",
+    "cover": "assets/images/books/10-startup-and-investment-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1227268",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 11,
   "title": "AI로 내 경험을 파는 사장님",
   "subtitle": "경력을 상품으로 만드는 기술",
-  "publisher": "부크크",
-  "pubDate": "2026-11-05",
-  "pages": 264,
-  "price": 22300,
-  "isbn": "9791112339157",
-  "cover": "assets/images/books/11-ai-experience-business.jpg",
-  "coverSource": "유페이퍼 판매 페이지 표지",
+  "category": "경제경영",
+  "slug": "11-ai-experience-business",
+  "cover": "assets/images/books/11-ai-experience-business-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
   "coverWidth": 400,
-  "coverHeight": 571,
+  "coverHeight": 565,
   "status": "확인",
-  "links": {
-   "yes24": "https://www.yes24.com/product/goods/199841175",
-   "upaper": "https://vision316.upaper.kr/content/1221153",
-   "bookk": "https://bookk.co.kr/bookStore/6ae2133fc803daaa6959fe27"
-  },
-  "sourceUrl": "https://www.yes24.com/product/goods/199841175",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112339157",
+    "pages": 264,
+    "price": 22300,
+    "pubDate": "2026-11-05",
+    "cover": "assets/images/books/11-ai-experience-business-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6ae2133fc803daaa6959fe27",
+    "verifiedAt": "2026-12-05"
+   },
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791144403109",
+    "pages": 250,
+    "price": 15000,
+    "pubDate": "2026-08-16",
+    "cover": "assets/images/books/11-ai-experience-business-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1221153",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  },
  {
   "id": 12,
   "title": "인생 시(詩)로 말하다",
   "subtitle": "47편의 시와 수채화 (시집)",
-  "publisher": "유페이퍼",
-  "pubDate": "2026-10-21",
-  "pages": 234,
-  "price": null,
-  "isbn": "9791144432222",
-  "cover": "assets/images/books/12-life-poem.jpg",
+  "category": "시문학",
+  "slug": "12-life-poem",
+  "cover": "assets/images/books/12-life-poem-ebook.jpg",
   "coverSource": "유페이퍼 판매 페이지 표지",
   "coverWidth": 400,
   "coverHeight": 571,
   "status": "확인",
-  "links": {
-   "upaper": "https://vision316.upaper.kr/content/1226260"
-  },
-  "sourceUrl": "https://vision316.upaper.kr/content/1226260",
-  "verifiedAt": "2026-12-05"
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "전자책",
+    "publisher": "유페이퍼",
+    "isbn": "9791144432222",
+    "pages": 234,
+    "price": 10000,
+    "pubDate": "2026-10-21",
+    "cover": "assets/images/books/12-life-poem-ebook.jpg",
+    "coverSource": "유페이퍼 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 571,
+    "link": "https://vision316.upaper.kr/content/1226260",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "title": "AI 시대, 준비 없는 은퇴",
+  "subtitle": "일자리가 사라지기 전에, 남은 30년을 재설계하라",
+  "category": "경제경영",
+  "slug": "13-ai-retirement",
+  "cover": "assets/images/books/13-ai-retirement-paper.jpg",
+  "coverSource": "부크크 판매 페이지 표지",
+  "coverWidth": 400,
+  "coverHeight": 565,
+  "status": "확인",
+  "verifiedAt": "2026-12-05",
+  "editions": [
+   {
+    "format": "종이책",
+    "publisher": "부크크",
+    "isbn": "9791112374059",
+    "pages": 257,
+    "price": 21100,
+    "pubDate": "2026-11-30",
+    "cover": "assets/images/books/13-ai-retirement-paper.jpg",
+    "coverSource": "부크크 판매 페이지 표지",
+    "coverWidth": 400,
+    "coverHeight": 565,
+    "link": "https://bookk.co.kr/bookStore/6b045b239ac313960b44c2c3",
+    "verifiedAt": "2026-12-05"
+   }
+  ]
  }
 ]
