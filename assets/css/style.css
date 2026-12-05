@@ -1197,9 +1197,9 @@ body.lecture-pop-open .pwa-card{opacity:0;visibility:hidden;pointer-events:none;
 
 @media (max-width:1000px){
   .books-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .books-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
-  .books-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
   .career-block{grid-template-columns:1fr;gap:20px}
   .cover-zoom{flex-direction:column;gap:16px;overflow:auto}
   .cover-zoom__figure img{max-height:52vh;width:auto;max-width:min(300px,80vw)}
