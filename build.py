@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261205j"
+ASSET_VER = "20261205k"
 THEME = "#FAF8F3"          # PWA theme/background — 라이트 페이퍼 테마
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
@@ -1953,7 +1953,7 @@ def books_strip_html():
   <div class="books-strip__inner">
     <span class="books-strip__covers" aria-hidden="true">{figs}</span>
     <p class="books-strip__text"><b>저서 13권</b><span class="books-strip__meta"><span class="books-strip__dash"> — </span>종이책 9<span class="books-strip__unit">종</span> · 전자책 11<span class="books-strip__unit">종</span></span></p>
-    <a class="books-strip__cta" href="books.html"><span>표지 보기</span> <span aria-hidden="true">→</span></a>
+    <a class="books-strip__cta" href="books.html"><span>저서 13권 보기</span> <span aria-hidden="true">→</span></a>
     <button class="books-strip__close" type="button" data-books-strip-close aria-label="닫기">{ICONS["close"]}</button>
   </div>
 </aside>"""
