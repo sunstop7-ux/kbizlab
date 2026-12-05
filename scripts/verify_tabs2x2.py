@@ -64,6 +64,9 @@ MEASURE = r"""
 }
 """
 
+REPAINT = """() => { const t = document.querySelector('#screen-input .tabs');
+  t.style.transform = 'translateZ(0)'; t.style.opacity = '0.999'; }"""
+
 CLICK_JS = r"""
 (tab) => {
   const b = document.querySelector('#screen-input .tab[data-tab="' + tab + '"]');
@@ -100,6 +103,8 @@ def run(url, label, sizes=(390, 768, 1440), shots_prefix=None, shoot=True):
             page.goto(url, wait_until="load")
             gate = gate_pass(page)
             page.wait_for_timeout(500)
+            page.mouse.move(1, 1)   # 게이트 버튼 클릭 위치의 hover 잔상 제거
+            page.wait_for_timeout(120)
             m = page.evaluate(MEASURE)
             m["gate"] = gate
             m["consoleErrors"] = errs
@@ -107,10 +112,15 @@ def run(url, label, sizes=(390, 768, 1440), shots_prefix=None, shoot=True):
             clicks = {}
             for t in ["direct", "biz", "fin", "cretop"]:
                 clicks[t] = page.evaluate(CLICK_JS, t)
+                page.wait_for_timeout(300)   # 배경색 전환(.16s)이 끝난 뒤 촬영
+                page.evaluate(REPAINT)       # 헤드리스 합성 레이어 잔상 제거
+                page.wait_for_timeout(120)
                 if shoot:
                     page.screenshot(path=os.path.join(SHOTS, f"{shots_prefix}-{w}-on-{t}.png"), full_page=False)
             page.evaluate(CLICK_JS, "direct")
             m["clicks"] = clicks
+            page.evaluate(REPAINT)
+            page.wait_for_timeout(150)
             if shoot:
                 page.screenshot(path=os.path.join(SHOTS, f"{shots_prefix}-{w}-default.png"), full_page=False)
             results[str(w)] = m
