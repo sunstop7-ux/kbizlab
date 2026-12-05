@@ -136,6 +136,15 @@ MEMBER_TOOLS = [
          label="kbizlab-bizradar.pages.dev",
          tags=["유료회원 전용", "DART 12만 법인", "CSV 내보내기"],
          video=""),
+    dict(no="06",
+         name="KbizLab 기업 통합진단",
+         sub="6대 인증 · 주식평가 · 승계세액",
+         desc="사업자등록증·재무제표 한 번 입력으로 5대 인증 갭, 비상장주식 평가액, 가업승계 세액을 한 화면에서 진단합니다. (직무발명보상제도 별도)",
+         url=SITE + "/diagnose/",
+         label="kbizlab.co.kr/diagnose",
+         tags=["유료회원 전용", "5대 인증 갭", "주식평가·승계세액"],
+         cta="바로 진단하기",
+         video=""),
 ]
 
 # ---------------------------------------------------------------------------
@@ -2472,6 +2481,7 @@ def build_members():
     cards = []
     for t in MEMBER_TOOLS:
         tags = "".join(f"<li>{esc(x)}</li>" for x in t["tags"])
+        cta = esc(t.get("cta", "로그인 · 접속하기"))
         play = ""
         if t.get("video"):
             play = (f'<button type="button" class="tool-card__play" data-video="{attr(t["video"])}"'
@@ -2489,7 +2499,7 @@ def build_members():
   <ul class="tool-card__tags">{tags}</ul>
   <div class="tool-card__foot">
     <span class="tool-card__url">{esc(t['label'])}</span>
-    <div class="tool-card__actions">{play}<a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">로그인 · 접속하기 {ICONS['up-right']}</a></div>
+    <div class="tool-card__actions">{play}<a class="tool-card__cta" href="{attr(t['url'])}" target="_blank" rel="noopener noreferrer">{cta} {ICONS['up-right']}</a></div>
   </div>
 </article>""")
     body = f"""{header_html(root="../")}

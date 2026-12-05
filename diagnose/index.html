@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기업 통합진단 · KbizLab</title>
+<meta name="description" content="사업자등록증·재무제표 한 번으로 5대 인증 갭, 비상장주식 평가, 가업승계 세액을 한 화면에서 진단합니다. 파일은 브라우저 밖으로 나가지 않습니다.">
+<meta name="theme-color" content="#0F2446">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230F2446'/><text x='32' y='45' font-size='34' font-family='serif' font-weight='700' fill='%23C09A52' text-anchor='middle'>K</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+<header class="topbar no-print">
+  <a class="brand" href="#top">
+    <span class="brand-mark">K</span>
+    <span class="brand-txt">
+      <span class="brand-name">KbizLab <em>기업 통합진단</em></span>
+      <span class="brand-sub">Certification · Valuation · Succession</span>
+    </span>
+  </a>
+  <span class="top-sp"></span>
+  <span class="tb-chip" title="기준 확인일"><span class="dot"></span>기준 <b id="tbAsOf">2026-12-05</b></span>
+  <span class="tb-chip priv" title="파일은 이 브라우저 안에서만 처리됩니다"><span class="lock">🔒</span>파일은 브라우저 밖으로 나가지 않습니다</span>
+  <a class="tb-btn" href="https://kbizlab.co.kr" target="_blank" rel="noopener">kbizlab.co.kr</a>
+</header>
+
+<main id="top">
+
+<!-- ══════════════ ① 입력 ══════════════ -->
+<section class="screen" id="screen-input">
+  <div class="hero no-print">
+    <div class="eyebrow">기업 진단 · 인증 · 주식평가 · 승계</div>
+    <h1>대표님 회사의 <span class="hl">인증·기업가치·승계 세액</span>을<br>한 번의 입력으로</h1>
+    <p class="hero-sub">5대 인증(연구개발전담부서·기업부설연구소·벤처기업·이노비즈·메인비즈) 갭 분석,
+      비상장주식 보충적 평가, 증여·상속 세액 시나리오를 한 화면에서 이어서 봅니다.
+      직무발명보상제도는 6번째 별도 항목으로 분리했습니다.</p>
+    <div class="hero-note">
+      <b>파일은 이 브라우저 밖으로 나가지 않습니다.</b>
+      사업자등록증·재무제표는 서버로 전송하지 않고 이 화면 안에서만 읽습니다. 저장·전송 기능이 없습니다.
+    </div>
+  </div>
+
+  <div class="tabs no-print" role="tablist" aria-label="입력 방법">
+    <button class="tab is-on" data-tab="direct" role="tab" aria-selected="true"><span class="n">1</span>직접 입력</button>
+    <button class="tab" data-tab="biz" role="tab"><span class="n">2</span>사업자등록증</button>
+    <button class="tab" data-tab="fin" role="tab"><span class="n">3</span>재무제표</button>
+    <button class="tab" data-tab="cretop" role="tab"><span class="n">4</span>크레탑360 텍스트</button>
+  </div>
+
+  <div class="panes no-print">
+    <div class="pane is-on" data-pane="direct">
+      <div class="pane-head">
+        <h2>기업 정보를 직접 입력합니다</h2>
+        <p>모르는 항목은 비워 두세요. 비운 항목은 결과에 <b>“확인 필요”</b>로 표시되고, 추정값으로 채우지 않습니다.</p>
+      </div>
+      <div class="sample-bar">
+        <span>샘플로 먼저 확인</span>
+        <button class="btn sm" id="btnSample1">① 중소 제조업</button>
+        <button class="btn sm" id="btnSample2">② 부동산 보유 법인</button>
+      </div>
+      <div id="formSlotDirect"></div>
+      <div class="actions">
+        <button class="btn primary lg" id="btnDiagnose1">통합진단 시작</button>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="biz">
+      <div class="pane-head">
+        <h2>사업자등록증으로 기본정보 채우기</h2>
+        <p>PDF 또는 사진(JPG·PNG)을 올리면 <b>사업자등록번호·법인구분·업태·종목·개업일</b>을 읽어 폼에 넣습니다.</p>
+      </div>
+      <div class="drop" id="dropBiz" data-kind="biz">
+        <div class="drop-icon">📄</div>
+        <div class="drop-main">사업자등록증 파일을 여기에 끌어다 놓거나 클릭하세요</div>
+        <div class="drop-sub">PDF · JPG · PNG · 이미지 OCR은 인터넷 연결이 필요합니다</div>
+        <input type="file" id="fileBiz" accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp" hidden>
+      </div>
+      <div class="progress hidden" id="progBiz"><div class="bar"></div><span>읽는 중…</span></div>
+      <div class="extract-out" id="outBiz"></div>
+    </div>
+
+    <div class="pane" data-pane="fin">
+      <div class="pane-head">
+        <h2>재무제표로 숫자 채우기</h2>
+        <p>엑셀(xlsx·xls)·CSV·PDF에서 <b>최근 3개년 매출·영업이익·당기순이익·자산·부채·자본</b>을 찾아 넣습니다.
+          단위(천원·백만원)가 적혀 있으면 그대로 환산합니다.</p>
+      </div>
+      <div class="drop" id="dropFin" data-kind="fin">
+        <div class="drop-icon">📊</div>
+        <div class="drop-main">재무제표 파일을 끌어다 놓거나 클릭하세요</div>
+        <div class="drop-sub">XLSX · XLS · CSV · PDF</div>
+        <input type="file" id="fileFin" accept=".xlsx,.xls,.csv,.pdf" hidden>
+      </div>
+      <div class="progress hidden" id="progFin"><div class="bar"></div><span>읽는 중…</span></div>
+      <div class="extract-out" id="outFin"></div>
+    </div>
+
+    <div class="pane" data-pane="cretop">
+      <div class="pane-head">
+        <h2>크레탑360 결과를 붙여넣기</h2>
+        <p>크레탑360 화면의 점수·등급·재무요약을 복사해 붙여넣으면, 읽어낸 값만 폼에 채웁니다.</p>
+      </div>
+      <textarea id="cretopText" class="ta" rows="8" placeholder="예)
+회사명 : 주식회사 샘플
+신용등급 : BB+
+종합평점 : 72
+매출액 : 30억원
+영업이익 : 1억 2천만원
+자산총계 : 90억원
+부채총계 : 30억원
+자본총계 : 60억원
+부채비율 : 50%
+종업원 수 : 14명
+업력 : 8년
+업종 : 기계 부품 제조"></textarea>
+      <div class="actions"><button class="btn primary" id="btnCretop">텍스트에서 읽기</button></div>
+      <div class="extract-out" id="outCretop"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ② 추출값 확인 ══════════════ -->
+<section class="screen hidden" id="screen-confirm">
+  <div class="confirm-head no-print">
+    <div class="eyebrow">2단계</div>
+    <h1>추출값 확인</h1>
+    <p>파일에서 읽은 값입니다. <b>읽지 못한 값은 비워 두었습니다</b>(추정해서 채우지 않습니다). 틀린 값은 고쳐 주세요.</p>
+  </div>
+  <div class="extract-table no-print" id="extractTable"></div>
+  <div class="pane-head mt no-print">
+    <h2>나머지 항목 확인·보완</h2>
+    <p>파란 테두리 칸이 파일에서 채워진 값입니다. 빈칸은 직접 채우면 진단에 반영됩니다.</p>
+  </div>
+  <div id="formSlotConfirm"></div>
+  <div class="actions sticky-actions no-print">
+    <button class="btn ghost" id="btnBack1">← 입력으로</button>
+    <button class="btn primary lg" id="btnDiagnose2">이 값으로 통합진단</button>
+  </div>
+</section>
+
+<!-- ══════════════ ③ 결과 ══════════════ -->
+<section class="screen hidden" id="screen-result">
+  <div id="resultTop"></div>
+
+  <div class="tabs result-tabs no-print" role="tablist" aria-label="진단 결과 탭">
+    <button class="tab is-on" data-rtab="cert" role="tab"><span class="n">①</span>5대 인증</button>
+    <button class="tab" data-rtab="value" role="tab"><span class="n">②</span>주식평가</button>
+    <button class="tab" data-rtab="succ" role="tab"><span class="n">③</span>승계 세액</button>
+    <button class="tab" data-rtab="docs" role="tab"><span class="n">④</span>매뉴얼·서류</button>
+  </div>
+
+  <div class="rpane is-on" data-rpane="cert" id="paneCert"></div>
+  <div class="rpane" data-rpane="value" id="paneValue"></div>
+  <div class="rpane" data-rpane="succ" id="paneSucc"></div>
+  <div class="rpane" data-rpane="docs" id="paneDocs"></div>
+
+  <div class="actions result-actions no-print">
+    <button class="btn primary" id="btnPrint">🖨 전문 리포트 인쇄 / PDF 저장</button>
+    <button class="btn" id="btnCopy">📋 결과 텍스트 복사</button>
+    <button class="btn ghost" id="btnAgain">다시 진단</button>
+  </div>
+  <div class="basis-foot no-print" id="basisFoot"></div>
+</section>
+
+<!-- 인쇄 전용 리포트 -->
+<section id="printDoc" class="print-doc" aria-hidden="true"></section>
+
+</main>
+
+<footer class="site-foot no-print">
+  <div class="foot-brand">KbizLab 강민수 기업성장연구소 <span class="sep">|</span> 기업 통합진단</div>
+  <div class="foot-links">
+    <a href="https://kbizlab.co.kr" target="_blank" rel="noopener">kbizlab.co.kr</a>
+    <span class="sep">·</span> 010-8353-6477
+  </div>
+  <p class="foot-disc">이 도구의 인증 판정은 공개된 법령·고시 요건과 공식 배점표를 기준으로 한 <b>사전점검</b>이며, 실제 심사 결과를 보장하지 않습니다.
+    주식평가·세액은 제공된 입력값 기준의 <b>잠정 검산값</b>으로, 세무전문가 검산과 최신 법령 확인이 필요합니다. 기준일 <span id="footAsOf">2026-12-05</span>.</p>
+</footer>
+
+<!-- 폼 원본 (자바스크립트가 화면 사이를 옮겨 다닌다) -->
+<div id="formHost" class="form-grid" hidden>
+
+  <fieldset class="fs">
+    <legend><span class="fs-n">A</span>기업 기본정보</legend>
+    <label class="f"><span>회사명</span><input type="text" name="companyName" placeholder="(주)샘플"></label>
+    <label class="f"><span>사업자등록번호</span><input type="text" name="bizNo" placeholder="123-45-67890"></label>
+    <label class="f"><span>대표자</span><input type="text" name="repName" placeholder="강민수"></label>
+    <label class="f"><span>법인 구분</span>
+      <select name="entityType"><option value="법인">법인</option><option value="개인">개인</option></select></label>
+    <label class="f"><span>업종</span>
+      <select name="industry">
+        <option value="manufacturing">제조업(기타)</option>
+        <option value="sw">소프트웨어·정보서비스(SI·프로그래밍)</option>
+        <option value="machinery">기계·장비 제조·통신</option>
+        <option value="electric">전기·전자·반도체 부품</option>
+        <option value="computer">컴퓨터·주변장치·사무기기</option>
+        <option value="medical">의료·정밀·광학기기</option>
+        <option value="pharma">의약품·바이오</option>
+        <option value="other">도소매·건설·기타 서비스</option>
+      </select></label>
+    <label class="f"><span>업태·종목(선택)</span><input type="text" name="industryText" placeholder="자동차부품 제조"></label>
+    <label class="f"><span>개업일</span><input type="date" name="openDate"></label>
+    <label class="f"><span>기업 규모</span>
+      <select name="sizeClass"><option>소기업</option><option>중기업</option><option>중견기업</option><option>대기업</option></select></label>
+    <label class="f"><span>상시근로자 수</span><span class="inrow"><input type="number" name="employees" min="0" placeholder="14"><em>명</em></span></label>
+    <label class="f"><span>4대보험 가입 인원</span><span class="inrow"><input type="number" name="insured" min="0" placeholder="14"><em>명</em></span></label>
+    <div class="f checks">
+      <span>자격 확인</span>
+      <label class="chk"><input type="checkbox" name="smeOk" checked>중소기업</label>
+      <label class="chk"><input type="checkbox" name="midOk">중견기업</label>
+      <label class="chk"><input type="checkbox" name="excludedIndustryOk" checked>제외 업종 아님</label>
+      <label class="chk"><input type="checkbox" name="cleanRecord" checked>신용·법령 위반 없음</label>
+      <p class="hint">제외 업종: 불건전 게임·도박·담배·주류·숙박·주점 등. 중소기업 범위는 매출·자산 기준으로 자동 추정합니다.</p>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs">
+    <legend><span class="fs-n">B</span>재무 (직전 사업연도)</legend>
+    <label class="f money"><span>매출액</span><span class="inrow"><input type="number" name="revenue"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>연구개발비</span><span class="inrow"><input type="number" name="rndCost"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>영업이익</span><span class="inrow"><input type="number" name="opIncome"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>자산총계</span><span class="inrow"><input type="number" name="assets"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>부채총계</span><span class="inrow"><input type="number" name="liabilities"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>자본총계</span><span class="inrow"><input type="number" name="equity"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>자본금</span><span class="inrow"><input type="number" name="capital"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>벤처투자 누적액</span><span class="inrow"><input type="number" name="investedAmount"><em>원</em></span><i class="conv"></i></label>
+    <p class="hint">금액은 <b>원 단위</b>로 넣습니다(예: 30억원 → 3000000000). 입력하면 억원 환산이 표시됩니다.
+      벤처 연구개발유형은 <b>직전 4개 분기 합계</b>가 기준입니다.</p>
+  </fieldset>
+
+  <fieldset class="fs">
+    <legend><span class="fs-n">C</span>연구·기술</legend>
+    <label class="f"><span>연구조직</span>
+      <select name="labKind">
+        <option value="institute">기업부설연구소(인정 보유)</option>
+        <option value="dept">연구개발전담부서(인정 보유)</option>
+        <option value="none">없음</option>
+      </select></label>
+    <label class="f"><span>연구전담요원 수</span><span class="inrow"><input type="number" name="staffCount" min="0" placeholder="4"><em>명</em></span></label>
+    <label class="f"><span>자격 충족 인원</span><span class="inrow"><input type="number" name="staffQualified" min="0" placeholder="4"><em>명</em></span></label>
+    <label class="f"><span>전용 연구공간</span>
+      <select name="labSpaceMode">
+        <option value="ceiling">독립공간 — 바닥~천장 벽체 + 별도 출입문</option>
+        <option value="2m">바닥 2m 이상 벽체(고정·이동) + 별도 출입문</option>
+        <option value="partition50">분리구역 — 칸막이·이격, 50㎡ 이하</option>
+        <option value="none">없음</option>
+      </select></label>
+    <label class="f"><span>연구공간 면적</span><span class="inrow"><input type="number" name="labSpaceArea" min="0" placeholder="66"><em>㎡</em></span></label>
+    <label class="f"><span>창업기업 유형</span>
+      <select name="founderType">
+        <option value="none">해당 없음</option>
+        <option value="researcher">연구원·교원 창업기업(연구개발형 중소기업)</option>
+      </select></label>
+    <label class="f"><span>특허·실용신안</span><span class="inrow"><input type="number" name="patents" min="0" placeholder="4"><em>건</em></span></label>
+    <div class="f checks">
+      <span>보유·해당 여부</span>
+      <label class="chk"><input type="checkbox" name="labEquip">연구전용 기자재</label>
+      <label class="chk"><input type="checkbox" name="labSupportStaff">연구 외 업무 전담 인력</label>
+      <label class="chk"><input type="checkbox" name="labLegalBuilding" checked>연구소 건물 적법(주거용·가건물 아님)</label>
+      <label class="chk"><input type="checkbox" name="isVentureConfirmed">벤처기업 확인 보유</label>
+      <label class="chk"><input type="checkbox" name="creditGradeOk">기술평가 B등급 이상 가능</label>
+      <label class="chk"><input type="checkbox" name="overseasLab">해외소재 연구소</label>
+      <label class="chk"><input type="checkbox" name="promotedFromSmall">소기업→중기업 1년 이내(3명 유예)</label>
+      <label class="chk"><input type="checkbox" name="repCeoCounted">대표이사가 연구전담요원 겸직(창업 3년 이내 소기업)</label>
+      <label class="chk"><input type="checkbox" name="serviceIndustry">정보서비스·SW업종(대기업·중견 전담부서 분리구역 해당)</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs">
+    <legend><span class="fs-n">D</span>준비 자료</legend>
+    <div class="f checks full">
+      <span>보유·준비 여부</span>
+      <label class="chk"><input type="checkbox" name="bizPlan">사업계획서</label>
+      <label class="chk"><input type="checkbox" name="productCompetitive">제품·서비스 경쟁력 자료</label>
+      <label class="chk"><input type="checkbox" name="growthEvidence">매출·고객 성장 증빙</label>
+      <label class="chk"><input type="checkbox" name="innovDocs">사내 표준·매뉴얼 문서화</label>
+      <label class="chk"><input type="checkbox" name="awards">인증·수상·특허 등 대외 성과</label>
+      <label class="chk"><input type="checkbox" name="profitOk">직전 사업연도 영업이익 흑자</label>
+      <label class="chk"><input type="checkbox" name="export">수출 실적</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs">
+    <legend><span class="fs-n">E</span>직무발명보상제도 <span class="badge-6th">6th · 별도</span></legend>
+    <div class="f checks full">
+      <span>보상규정</span>
+      <label class="chk"><input type="checkbox" name="jobinvRuleAssign">권리승계 절차</label>
+      <label class="chk"><input type="checkbox" name="jobinvRuleReward">보상기준·지급방법</label>
+      <label class="chk"><input type="checkbox" name="jobinvRuleCommittee">심의위원회·이의절차</label>
+    </div>
+    <label class="f money"><span>2년 내 보상 금액</span><span class="inrow"><input type="number" name="jobinvPaidAmount"><em>원</em></span><i class="conv"></i></label>
+    <label class="f"><span>보상 건수</span><span class="inrow"><input type="number" name="jobinvPaidCount" min="0" placeholder="5"><em>건</em></span></label>
+    <label class="f"><span>보상 대상 건수</span><span class="inrow"><input type="number" name="jobinvTargetCount" min="0" placeholder="5"><em>건</em></span></label>
+    <div class="f checks full">
+      <span>절차 운영</span>
+      <label class="chk"><input type="checkbox" name="jobinvConsult">규정 도입·변경 시 협의·공표</label>
+      <label class="chk"><input type="checkbox" name="jobinvNotice">발명신고·보상 통지</label>
+      <label class="chk"><input type="checkbox" name="jobinvCommittee">위원회 운영·이의 처리</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fs">
+    <legend><span class="fs-n">F</span>주식평가 <span class="fs-tag">비상장 보충적 평가</span></legend>
+    <label class="f"><span>평가기준일</span><input type="date" name="evalDate"></label>
+    <label class="f"><span>발행주식총수</span><span class="inrow"><input type="number" name="shares" min="0" placeholder="100000"><em>주</em></span></label>
+    <label class="f money"><span>최근 3년 당기순이익(당기)</span><span class="inrow"><input type="number" name="netIncome0"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>최근 3년 당기순이익(전기)</span><span class="inrow"><input type="number" name="netIncome1"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>최근 3년 당기순이익(전전기)</span><span class="inrow"><input type="number" name="netIncome2"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>부동산등 장부가</span><span class="inrow"><input type="number" name="realEstateBook"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>부동산 평가액(감정가·기준시가)</span><span class="inrow"><input type="number" name="realEstateValue"><em>원</em></span><i class="conv"></i></label>
+    <label class="f money"><span>간접보유 부동산</span><span class="inrow"><input type="number" name="indirectRealEstate"><em>원</em></span><i class="conv"></i></label>
+    <label class="f"><span>순손익가치환원율</span><span class="inrow"><input type="number" name="capRate" step="0.1" placeholder="10"><em>%</em></span></label>
+    <label class="f"><span>최대주주 지분율</span><span class="inrow"><input type="number" name="repOwnPct" min="0" max="100" step="0.1" placeholder="60"><em>%</em></span></label>
+    <div class="f checks full">
+      <span>시가·부동산</span>
+      <label class="chk"><input type="checkbox" name="noRealEstate">부동산 없음(0원)</label>
+      <label class="chk"><input type="checkbox" name="marketExists">시가 있음(매매사례·감정가)</label>
+      <label class="chk"><input type="checkbox" name="recentTrade">최근 거래사례 있음</label>
+      <label class="chk"><input type="checkbox" name="relatedParty">특수관계자 거래</label>
+    </div>
+    <label class="f money"><span>1주당 시가</span><span class="inrow"><input type="number" name="marketPerShare"><em>원</em></span><i class="conv"></i></label>
+    <p class="hint">시가가 있으면 시가가 우선입니다(상증세법 §60②·§63①). 시가가 없을 때만 보충적 평가(순손익·순자산 가중평균)를 적용합니다.</p>
+  </fieldset>
+
+  <fieldset class="fs">
+    <legend><span class="fs-n">G</span>승계 세액 <span class="fs-tag">증여·상속·가업승계</span></legend>
+    <label class="f"><span>가업 경영기간</span><span class="inrow"><input type="number" name="successionYears" min="0" placeholder="12"><em>년</em></span></label>
+    <label class="f"><span>증여재산공제</span>
+      <select name="giftDeduction">
+        <option value="adultChild">직계비속(성년) 5천만원</option>
+        <option value="minorChild">직계비속(미성년) 2천만원</option>
+        <option value="spouse">배우자 6억원</option>
+        <option value="parent">직계존속 5천만원</option>
+        <option value="other">기타 친족 1천만원</option>
+        <option value="none">공제 없음</option>
+      </select></label>
+    <label class="f"><span>자녀 수</span><span class="inrow"><input type="number" name="children" min="0" placeholder="2"><em>명</em></span></label>
+    <label class="f money"><span>기타 상속재산(주식 외)</span><span class="inrow"><input type="number" name="inheritExtra"><em>원</em></span><i class="conv"></i></label>
+    <label class="f"><span>배우자 생존</span>
+      <select name="hasSpouse"><option value="yes">예</option><option value="no">아니오</option></select></label>
+    <p class="hint">증여·상속 대상 주식가액은 ② 주식평가의 <b>최대주주 지분가치</b>를 그대로 씁니다. 지분율을 넣지 않으면 회사 전체 가치로 계산합니다.</p>
+  </fieldset>
+</div>
+
+<script src="js/vendor/pdf.min.js"></script>
+<script src="js/vendor/xlsx.full.min.js"></script>
+<script src="js/criteria.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/vendor/cretop-engine.js"></script>
+<script src="data/criteria-official.js"></script>
+<script src="js/valuation.js"></script>
+<script src="js/succession.js"></script>
+<script src="js/finstatement.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/official.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
