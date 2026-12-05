@@ -8,6 +8,16 @@
 
   var NEED = '[확인 필요]';
 
+  /* 전용 연구공간 형태 — 폼(<select name="labSpaceMode">)의 값과 1:1 */
+  var LAB_SPACE = {
+    ceiling: '고정 벽체(바닥~천장)와 별도 출입문을 갖춘 독립 공간',
+    '2m': '바닥 2m 이상 벽체(고정·이동)와 별도 출입문으로 구분된 독립 공간',
+    partition50: '칸막이로 구분된 공간(50㎡ 이하 중소기업·벤처에 한해 인정)',
+    none: '독립 공간을 갖추지 못한 상태',
+    door: '고정 벽체와 별도 출입문을 갖춘 독립 공간',
+    partition: '칸막이로 구분된 공간(50㎡ 이하 중소기업·벤처에 한해 인정)'
+  };
+
   function won(v) {
     if (v === null || v === undefined || v === '' || isNaN(Number(v))) return NEED;
     var n = Number(v);
@@ -63,7 +73,7 @@
           ' / 기업 규모: ' + txt(f.sizeClass) + '.'
         ] },
         { h: '2. 연구개발 조직', ps: [
-          '연구개발 조직 형태는 ' + (f.labKind === 'dept' ? '연구개발전담부서' : '기업부설연구소') + '이며, 명칭은 ' + NEED + '입니다.',
+          '연구개발 조직 형태는 ' + (f.labKind === 'dept' ? '연구개발전담부서' : f.labKind === 'none' ? '연구 조직 없음(설립 예정)' : '기업부설연구소') + '이며, 명칭은 ' + NEED + '입니다.',
           '연구전담요원은 ' + txt(f.staffCount, '명') + '(자격 충족 ' + txt(f.staffQualified, '명') + ')으로, 연구 외 업무를 겸하지 않는 전담 인력입니다.',
           '주요 연구인력의 학력·전공·담당업무는 아래 표에 정리합니다.'
         ],
@@ -73,8 +83,7 @@
           } },
         { h: '3. 연구 시설·장비', ps: [
           '연구 전용 공간은 ' + txt(f.labSpaceArea, '㎡') + ' 규모로, ' +
-          (f.labSpaceMode === 'door' ? '고정 벽체와 별도 출입문을 갖춘 독립 공간' :
-            f.labSpaceMode === 'partition' ? '칸막이로 구분된 공간(50㎡ 이하 중소기업·벤처에 한해 인정)' : '독립 공간을 갖추지 못한 상태') + '입니다.',
+          (LAB_SPACE[f.labSpaceMode] || '독립 공간을 갖추지 못한 상태') + '입니다.',
           '연구 전용 기자재·부대시설: ' + (f.labEquip ? '구비' : NEED) + '. 건축물 적법 여부: ' +
           (f.labLegalBuilding ? '주거용·가건물 아님' : NEED) + '.'
         ],
