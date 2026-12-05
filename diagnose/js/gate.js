@@ -24,7 +24,7 @@
   'use strict';
 
   /* SHA-256(초기 비밀번호). 값은 위 주석의 절차로 교체하세요. */
-  var GATE_HASH = '4f8e26cd52a4790c319661a5a7e79e12076914a77777aa934ac6bf013f1a246f';
+  var GATE_HASH = '18f6964c657a53f491b716654360e4a12de4bb628a05aabdb34a3eb10780de82';
 
   var KEY_OK = 'kbz-gate-diagnose';   // 통과 표시 (sessionStorage · 화면(문서) 단위)
   var KEY_LOAD = 'kbz-gate-load';     // 이번 화면의 로드 ID (새로고침하면 바뀜)

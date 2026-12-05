@@ -48,3 +48,9 @@
 ### (B) 서버 측 검증 — Cloudflare Pages Functions + 환경변수
 
 비밀번호를 파일에 두지 않고 서버에서 확인하는 방식입니다. 호스팅을 Cloudflare Pages로 옮기고 `functions/diagnose/_middleware.js`에서 `context.env.GATE_PW`와 비교한 뒤 쿠키를 주는 형태이며, 비밀번호는 대시보드 **Settings → Variables and Secrets**에만 둡니다. GitHub Pages만 쓰는 동안에는 쓸 수 없습니다.
+
+## 5. 비밀번호 교체 이력
+
+| 일시 | 내용 |
+|---|---|
+| 2026-12-05 17:20 | 대표님 지정값으로 교체(값은 해시로만 보관) |
