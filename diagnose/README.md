@@ -74,3 +74,39 @@
 - **라이브러리 교체**: 같은 경로에 파일을 바꿔 넣고 `index.html`의 `?v=` 값을 올리면 됩니다. Tesseract 버전을 올릴 때는 `js/cretop-pdf.js`의 `makeWorker` 옵션(`workerPath`·`corePath`·`langPath`)이 새 파일 이름과 맞는지 확인하세요.
 - **단위를 못 읽은 경우**: 스캔에서 `재무상태표 (단위: 천원)` 같은 머리글을 인식하지 못하면, 그 아래 자산·부채·자본이 1,000배 큰 값으로 잡힙니다. 이때는 `자산이 매출의 100배를 넘습니다 — 단위 확인` 경고를 띄우고, **해당 값들의 반영 체크를 기본으로 풀어 둡니다**(폼에 1,000배 값이 들어가지 않게). 값은 표에 그대로 보여 주고 `확인 필요`로 남기며, 추정해서 고치지 않습니다. 원본 단위를 보고 직접 입력하는 것이 가장 빠릅니다.
 - **원문 보기**: 결과 표 아래 `읽은 글자 보기(원문)`을 펼치면 OCR이 실제로 읽은 글자가 나옵니다. 값이 이상할 때 원인을 확인하는 용도입니다.
+
+## 7. 6대 인증 롱폼 영상 탑재 · 전달용 링크 (2026-12-05 추가)
+
+결과 탭 ① 인증 패널의 각 카드 맨 위에 **롱폼 영상 6편**이 페이지 안에서 바로 재생됩니다(YouTube 임베드 아님, HTML5 `<video>`). 영상 바로 아래에 **수강생·고객 전달용 링크**가 있습니다.
+
+| 순서 | 카드(`data-cert`) | 영상 | 전달용 링크 |
+|---|---|---|---|
+| 1 | 연구개발전담부서 (`dept`) | `videos/02-rnd-dept.mp4` | `https://kbizlab.co.kr/diagnose/video.html?id=02-rnd-dept` |
+| 2 | 기업부설연구소 (`lab`) | `videos/01-lab.mp4` | `https://kbizlab.co.kr/diagnose/video.html?id=01-lab` |
+| 3 | 벤처기업확인 (`venture`) | `videos/03-venture.mp4` | `https://kbizlab.co.kr/diagnose/video.html?id=03-venture` |
+| 4 | 이노비즈 (`innobiz`) | `videos/04-innobiz.mp4` | `https://kbizlab.co.kr/diagnose/video.html?id=04-innobiz` |
+| 5 | 메인비즈 (`mainbiz`) | `videos/05-mainbiz.mp4` | `https://kbizlab.co.kr/diagnose/video.html?id=05-mainbiz` |
+| 6 | 직무발명보상제도 (`jobinv`) | `videos/06-invention.mp4` | `https://kbizlab.co.kr/diagnose/video.html?id=06-invention` |
+
+### 파일 구성
+
+| 경로 | 역할 |
+|---|---|
+| `js/videos.js` | 영상 목록·카드 매핑·링크 생성 단일 출처(진단툴 카드와 시청 페이지가 함께 씀) |
+| `videos/01-lab.mp4` ~ `videos/06-invention.mp4` | 롱폼 영상 6편(합계 약 94MB, 개별 15~17MB — GitHub 100MB/파일 제한 이하) |
+| `videos/posters/*.png` | 카드·시청 페이지의 포스터(1920×1080 썸네일) |
+| `videos/captions/*.vtt` | 한국어 자막(원본 `.srt`를 WebVTT로 변환, `<track>`으로 제공) |
+| `video.html` | **전달용 시청 페이지** — 비밀번호 게이트 없이 `?id=` 영상만 재생, `noindex` |
+
+### 전달 방법
+
+- 각 카드의 `링크 복사` 버튼을 누르면 `https://kbizlab.co.kr/diagnose/video.html?id=…`가 클립보드에 복사됩니다(모바일은 길게 눌러 복사해도 됨).
+- `새 창 열기`는 같은 링크를 새 탭에서 엽니다.
+- 시청 페이지는 카드와 같은 영상·자막·설명을 보여 주고, 하단에 6편 목록과 `kbizlab.co.kr` 안내가 있습니다. 링크를 받은 수강생·고객은 진단툴 비밀번호를 몰라도 됩니다.
+- 시청 페이지와 영상 파일은 `robots.txt`(`Disallow: /diagnose/`)와 `noindex`로 검색에 노출되지 않습니다. 다만 **링크를 아는 사람은 볼 수 있으므로**, 배포 범위는 전달한 사람까지로 관리하세요.
+
+### 영상 교체·추가
+
+1. 같은 이름으로 `videos/` 안의 mp4(포스터·자막 포함)를 바꿔 넣습니다. 이름을 바꿀 때는 `js/videos.js`의 `file`·`poster`·`captions`도 함께 고칩니다.
+2. `index.html`의 `?v=` 값을 올려 캐시를 갱신하고 commit·push 합니다(GitHub Pages 반영 1~2분).
+3. 영상은 GitHub 단일 파일 100MB를 넘길 수 없습니다. 더 길거나 큰 영상은 화질을 낮춰 mp4(H.264/AAC)로 다시 인코딩하거나 외부 스토리지(Cloudflare R2 등)에 두고 `js/videos.js`의 `file`만 그 주소로 바꿉니다.

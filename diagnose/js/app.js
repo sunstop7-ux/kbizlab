@@ -538,6 +538,11 @@
   };
 
   function videoBlock(cert, key) {
+    /* 6대 인증 롱폼 영상이 탑재된 카드는 페이지 안 HTML5 플레이어로 바로 재생 */
+    var lib = window.KBZ_VIDEOS;
+    var local = lib && lib.forCard ? lib.forCard(key) : null;
+    if (local) return localVideoBlock(local, cert);
+
     var v = Object.assign({}, cert.video || {}, VIDEO_OVERRIDE[key] || {});
     var id = (v.youtubeId || '').trim();
     var inner = id
@@ -551,6 +556,35 @@
       '<div class="video-info"><h4>' + esc(v.title || (cert.name + ' 설명 영상')) + '</h4>' +
       '<div class="muted" style="font-size:12px;margin-bottom:6px">이 영상에서 다루는 것</div><ul>' + sum + '</ul>' +
       '<a class="manual-link" href="' + manualHref(cert) + '">📘 단계별 매뉴얼 보기 →</a></div></div></div>';
+  }
+
+  /* 인증 카드 안 영상 + 수강생·고객 전달용 링크 */
+  function localVideoBlock(v, cert) {
+    var lib = window.KBZ_VIDEOS;
+    var watch = lib.url(v.id);
+    var sum = (v.summary || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    return '<div class="sec video-sec">' +
+      '<div class="sec-h"><span class="n">1</span>설명 영상 <span class="tag">롱폼 실습 가이드 · ' + esc(v.name) + '</span></div>' +
+      '<div class="video-wrap" data-video-id="' + esc(v.id) + '" data-video-kind="' + esc(v.cardKey) + '">' +
+      '<div class="video-box">' +
+        '<video class="kbz-video" controls preload="metadata" playsinline poster="' + esc(v.poster) + '" title="' + esc(v.title) + '">' +
+          '<source src="' + esc(v.file) + '" type="video/mp4">' +
+          (v.captions ? '<track kind="captions" src="' + esc(v.captions) + '" srclang="ko" label="한국어" default>' : '') +
+          '이 브라우저에서는 영상을 재생할 수 없습니다. <a href="' + esc(v.file) + '">영상 파일 열기</a>' +
+        '</video>' +
+      '</div>' +
+      '<div class="video-info"><h4>' + esc(v.title) + ' <span class="video-sub">' + esc(v.sub) + '</span></h4>' +
+      '<div class="muted" style="font-size:12px;margin-bottom:6px">이 영상에서 다루는 것</div><ul>' + sum + '</ul>' +
+      '<a class="manual-link" href="' + manualHref(cert) + '">📘 단계별 매뉴얼 보기 →</a></div></div>' +
+      '<div class="share-link">' +
+        '<div class="share-head"><b>수강생·고객 전달용 링크</b><span>비밀번호 없이 링크만 누르면 바로 재생됩니다</span></div>' +
+        '<div class="share-row">' +
+          '<input class="share-url" type="text" readonly value="' + esc(watch) + '" aria-label="' + esc(v.name) + ' 전달용 영상 링크" onfocus="this.select()">' +
+          '<button type="button" class="share-copy" data-share-url="' + esc(watch) + '">링크 복사</button>' +
+          '<a class="share-open" href="video.html?id=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">새 창 열기 ↗</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   }
 
   function itemsSection(card) {
@@ -632,6 +666,7 @@
         '<div class="card-right"><span class="badge-status ' + st.cls + '">' + st.label + '</span><span class="caret">▼</span></div>' +
       '</header>' +
       '<div class="card-body">' + renumber(
+        videoBlock(cert, 'jobinv') +
         '<div class="tax-link">직무발명보상제도를 갖추면 종업원이 받는 <b>직무발명보상금을 연 700만원까지 비과세</b>로 처리할 수 있습니다' +
         '(소득세법 §12③어목, 시행령 §17의3①). 단, 대표·지배주주와 그 친족이 받는 보상금은 제외됩니다(시행령 §17의3②).</div>' +
         '<div class="sec"><div class="sec-h"><span class="n">1</span>요건 점검표 <span class="tag">공식 배점 30·30·40</span></div>' +
@@ -1395,6 +1430,13 @@
 
     $('#btnPrint').addEventListener('click', function () { buildPrint(); window.print(); });
     $('#btnCopy').addEventListener('click', function () { copyText(buildText(), this); });
+
+    /* 인증 카드의 '링크 복사' (위임) */
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.share-copy') : null;
+      if (!btn) return;
+      copyText(btn.getAttribute('data-share-url') || '', btn);
+    });
 
     $('#btnCretop').addEventListener('click', function () {
       var txt = $('#cretopText').value.trim();

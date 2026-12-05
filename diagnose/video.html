@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>인증 실무 롱폼 · KbizLab</title>
+<meta name="description" content="KbizLab 6대 인증 실무 롱폼 강의 — 기업부설연구소·연구개발전담부서·벤처기업확인·이노비즈·메인비즈·직무발명보상 신청 절차를 실제 화면으로 따라갑니다.">
+<meta name="theme-color" content="#0F2446">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="KbizLab 강민수 기업성장연구소">
+<meta property="og:title" content="KbizLab 인증 실무 롱폼 강의">
+<meta property="og:description" content="6대 인증 신청 절차를 실제 화면으로 따라가는 실습 가이드">
+<meta property="og:image" content="https://kbizlab.co.kr/assets/images/og-image.jpg">
+<meta property="og:url" content="https://kbizlab.co.kr/diagnose/video.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230F2446'/><text x='32' y='45' font-size='34' font-family='serif' font-weight='700' fill='%23C09A52' text-anchor='middle'>K</text></svg>">
+<style>
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+:root {
+  --navy: #0F2446; --navy-2: #1B3260; --gold: #C09A52; --gold-soft: #E8D7B4; --gold-bg: #FBF5E9;
+  --ivory: #FBF9F4; --ink: #172033; --ink-2: #46536B; --ink-3: #7C879C;
+  --line: #E3DFD3; --line-2: #EFEBE1; --card: #fff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  background: var(--ivory); color: var(--ink); line-height: 1.6; font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 420px at 6% -10%, rgba(192,154,82,.14), transparent 62%),
+              radial-gradient(760px 380px at 100% 0%, rgba(15,36,70,.05), transparent 62%);
+}
+a { color: inherit; }
+h1, h2, h3 { margin: 0; letter-spacing: -.02em; line-height: 1.35; }
+.hidden { display: none !important; }
+
+/* 상단 바 */
+.topbar { background: var(--navy); color: #fff; }
+.topbar-in { max-width: 1060px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 30px; height: 30px; border-radius: 9px; background: rgba(232,215,180,.14); border: 1px solid rgba(232,215,180,.45);
+  color: var(--gold-soft); font-weight: 800; font-size: 16px; display: grid; place-items: center; font-family: Georgia, 'Times New Roman', serif; }
+.brand-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-txt b { font-size: 13px; letter-spacing: .02em; }
+.brand-txt em { font-style: normal; font-size: 10.5px; color: #B9C4D8; letter-spacing: .06em; }
+.topbar .sp { flex: 1; }
+.topbar a.home { font-size: 11.5px; color: #C9D3E4; text-decoration: none; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+.topbar a.home:hover { border-color: var(--gold-soft); color: #fff; }
+
+main { max-width: 1060px; margin: 0 auto; padding: 22px 16px 56px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  color: #7A5E2A; background: var(--gold-bg); border: 1px solid var(--gold-soft); border-radius: 999px; padding: 3px 10px; }
+.eyebrow i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.head { margin: 12px 0 14px; }
+.head h1 { font-size: 24px; color: var(--navy); }
+.head .sub { margin-top: 5px; font-size: 13.5px; color: var(--ink-2); }
+.head .ep { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+
+/* 플레이어 */
+.player-card { background: var(--navy); border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(15,36,70,.18); aspect-ratio: 16 / 9; }
+.player-card video { width: 100%; height: 100%; display: block; background: #081428; object-fit: contain; }
+.player-card video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* 본문 */
+.body-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; margin-top: 14px;
+  box-shadow: 0 1px 2px rgba(15,36,70,.04), 0 10px 28px rgba(15,36,70,.05); }
+.body-card h2 { font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+.body-card p.desc { margin: 0 0 14px; font-size: 13px; color: var(--ink-2); word-break: keep-all; }
+.body-card ul { margin: 0 0 4px; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); }
+.body-card ul li { margin-bottom: 4px; word-break: keep-all; }
+.meta-line { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.meta-line span { font-size: 10.5px; color: var(--ink-3); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+
+/* 링크 복사 */
+.share { margin-top: 14px; padding: 12px; border: 1px solid var(--gold-soft); border-radius: 12px; background: var(--gold-bg); }
+.share-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.share-head b { font-size: 12px; color: #5A4620; }
+.share-head span { font-size: 10.5px; color: #8A7546; }
+.share-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.share-url { width: 100%; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid #E4D6B4; border-radius: 9px; background: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--ink-2); text-overflow: ellipsis; }
+.share-url:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(192,154,82,.16); }
+.share-copy { height: 36px; padding: 0 14px; border: 1px solid var(--navy); border-radius: 9px; background: var(--navy); color: #fff;
+  font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.share-copy:hover { background: var(--navy-2); }
+
+/* 목록 */
+.list-h { display: flex; align-items: baseline; gap: 8px; margin: 26px 0 10px; }
+.list-h h2 { font-size: 15px; color: var(--navy); }
+.list-h span { font-size: 11.5px; color: var(--ink-3); }
+.grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.ep-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: center; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-decoration: none; transition: border-color .15s, transform .15s; }
+.ep-card:hover { border-color: var(--gold); }
+.ep-card.is-on { border-color: var(--navy); background: #fff; box-shadow: 0 6px 18px rgba(15,36,70,.08); }
+.ep-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--navy); }
+.ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ep-card.is-on .ep-thumb::after { content: '재생 중'; position: absolute; left: 5px; bottom: 5px; font-size: 9px; font-weight: 700;
+  color: #fff; background: rgba(15,36,70,.82); border-radius: 4px; padding: 1px 5px; }
+.ep-txt { min-width: 0; }
+.ep-txt b { display: block; font-size: 12.5px; color: var(--navy); line-height: 1.4; }
+.ep-txt em { display: block; font-style: normal; font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+.ep-txt .no { display: inline-block; font-size: 9.5px; font-weight: 700; color: var(--gold); letter-spacing: .04em; margin-bottom: 2px; }
+
+/* 푸터 */
+footer { border-top: 1px solid var(--line); background: #fff; }
+.foot-in { max-width: 1060px; margin: 0 auto; padding: 18px 18px 26px; font-size: 11px; color: var(--ink-3); line-height: 1.7; }
+.foot-in b { color: var(--navy); font-size: 12px; }
+.foot-in a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--gold-soft); }
+.foot-in .fine { margin-top: 6px; font-size: 10.5px; color: #9AA3B4; }
+
+/* 안내(잘못된 id) */
+.notice { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-align: center; }
+.notice b { display: block; font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+.notice p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+@media (min-width: 720px) {
+  main { padding: 30px 20px 70px; }
+  .head h1 { font-size: 30px; }
+  .body-card { padding: 22px 24px 18px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .topbar-in { padding: 13px 20px; }
+  .foot-in { padding: 20px 20px 30px; }
+}
+@media (max-width: 400px) {
+  main { padding: 18px 12px 44px; }
+  .head h1 { font-size: 21px; }
+  .body-card { padding: 15px 14px 14px; }
+  .share-row { grid-template-columns: 1fr; }
+  .ep-card { grid-template-columns: 96px minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="brand-mark">K</span>
+    <span class="brand-txt"><b>KbizLab</b><em>인증 실무 롱폼</em></span>
+    <span class="sp"></span>
+    <a class="home" href="https://kbizlab.co.kr/" target="_blank" rel="noopener">kbizlab.co.kr ↗</a>
+  </div>
+</header>
+
+<main>
+  <div id="view">
+    <div class="head">
+      <span class="eyebrow"><i></i>6대 인증 실무 롱폼</span>
+      <h1 id="vTitle">영상을 불러오는 중…</h1>
+      <div class="sub" id="vSub"></div>
+    </div>
+
+    <div class="player-card">
+      <video id="player" controls preload="metadata" playsinline controlslist="nodownload">
+        <track kind="captions" id="vTrack" srclang="ko" label="한국어" default>
+        이 브라우저에서는 영상을 재생할 수 없습니다.
+      </video>
+    </div>
+
+    <div class="body-card">
+      <h2 id="vName">인증 실무 롱폼</h2>
+      <p class="desc" id="vDesc"></p>
+      <h2>이 영상에서 다루는 것</h2>
+      <ul id="vPoints"></ul>
+      <div class="meta-line">
+        <span>한국어 자막</span><span>실제 신청 화면</span><span>2026 기준 절차</span><span id="vEp"></span>
+      </div>
+
+      <div class="share">
+        <div class="share-head"><b>이 영상 링크</b><span>필요한 수강생·고객에게 그대로 보내면 됩니다</span></div>
+        <div class="share-row">
+          <input class="share-url" id="shareUrl" type="text" readonly aria-label="영상 링크">
+          <button type="button" class="share-copy" id="shareBtn">링크 복사</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-h"><h2>다른 편 보기</h2><span>6대 인증 · 각 편 약 10분</span></div>
+    <div class="grid" id="epList"></div>
+  </div>
+
+  <div id="notice" class="notice hidden">
+    <b>영상을 찾을 수 없습니다</b>
+    <p>주소가 정확한지 확인해 주세요. 아래 목록에서 영상을 고를 수 있습니다.</p>
+    <div class="grid" id="epList2" style="margin-top:14px;text-align:left"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <b>KbizLab · 강민수 기업성장연구소</b><br>
+    법인경영 · 지배구조 · 자본구조 · 승계 전략 자문 | <a href="https://kbizlab.co.kr/" target="_blank" rel="noopener">kbizlab.co.kr</a>
+    <div class="fine">이 페이지는 수강생·고객 전달용입니다. 검색에는 노출되지 않으며, 링크를 받은 분만 볼 수 있습니다. 영상의 무단 재배포·재업로드는 삼가 주세요.</div>
+  </div>
+</footer>
+
+<script src="js/videos.js"></script>
+<script>
+(function () {
+  'use strict';
+  var lib = window.KBZ_VIDEOS;
+  var params = new URLSearchParams(location.search);
+  var id = (params.get('id') || '').trim();
+  var item = (lib && id) ? lib.get(id) : null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  if (!lib || !item) {
+    document.getElementById('view').classList.add('hidden');
+    document.getElementById('notice').classList.remove('hidden');
+    if (lib) {
+      var lh = lib.order.map(function (oid) {
+        var it = lib.get(oid);
+        return '<a class="ep-card" href="video.html?id=' + encodeURIComponent(oid) + '">' +
+          '<span class="ep-thumb"><img src="' + esc(it.poster) + '" alt="' + esc(it.name) + ' 썸네일" loading="lazy"></span>' +
+          '<span class="ep-txt"><span class="no">0' + it.num + '</span><b>' + esc(it.name) + '</b><em>' + esc(it.title) + '</em></span></a>';
+      }).join('');
+      document.getElementById('epList2').innerHTML = lh;
+    }
+    return;
+  }
+
+  document.title = item.title + ' · KbizLab';
+  document.getElementById('vTitle').textContent = item.title;
+  document.getElementById('vSub').textContent = item.sub || '';
+  document.getElementById('vName').textContent = item.num + '. ' + item.name + ' — 실습 가이드';
+  document.getElementById('vDesc').textContent = item.desc || '';
+  document.getElementById('vEp').textContent = '0' + item.num + ' / 06';
+
+  var pl = document.getElementById('player');
+  pl.poster = item.poster;
+  pl.setAttribute('title', item.title);
+  pl.addEventListener('error', function () { /* 재생 실패는 브라우저 기본 UI로 안내 */ }, true);
+
+  var src = document.createElement('source');
+  src.src = item.file; src.type = 'video/mp4';
+  pl.insertBefore(src, pl.firstChild);
+
+  var tr = document.getElementById('vTrack');
+  tr.src = item.captions;
+
+  document.getElementById('vPoints').innerHTML = (item.summary || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+
+  var url = lib.url(item.id);
+  var su = document.getElementById('shareUrl');
+  su.value = url;
+
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var btn = this, old = btn.textContent;
+    var done = function () { btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = old; }, 1600); };
+    var fb = function () {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { alert('복사에 실패했습니다. 주소창의 링크를 복사해 주세요.'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb);
+    else fb();
+  });
+
+  var listHTML = lib.order.map(function (oid) {
+    var it = lib.get(oid);
+    return '<a class="ep-card' + (oid === item.id ? ' is-on' : '') + '" href="video.html?id=' + encodeURIComponent(oid) + '">' +
+      '<span class="ep-thumb"><img src="' + esc(it.poster) + '" alt="' + esc(it.name) + ' 썸네일" loading="lazy"></span>' +
+      '<span class="ep-txt"><span class="no">0' + it.num + '</span><b>' + esc(it.name) + '</b><em>' + esc(it.title) + '</em></span></a>';
+  }).join('');
+  document.getElementById('epList').innerHTML = listHTML;
+  var l2 = document.getElementById('epList2');
+  if (l2) l2.innerHTML = listHTML;
+
+  /* OG 태그도 현재 영상에 맞춰 갱신(브라우저 공유 미리보기용) */
+  var ogt = document.querySelector('meta[property="og:title"]');
+  if (ogt) ogt.setAttribute('content', item.title + ' · KbizLab');
+  var ogi = document.querySelector('meta[property="og:image"]');
+  if (ogi) ogi.setAttribute('content', lib.base + item.poster);
+  var ogu = document.querySelector('meta[property="og:url"]');
+  if (ogu) ogu.setAttribute('content', url);
+})();
+</script>
+</body>
+</html>
