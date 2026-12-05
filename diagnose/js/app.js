@@ -1328,6 +1328,7 @@
           row.page = f.page || row.page;
           row.method = f.method || (res.mode === 'ocr' ? 'ocr' : 'text');
           row.needsCheck = (row.method === 'ocr') || !!f.needsCheck;
+          if (f.unitSuspect) row.unitSuspect = true;
           /* 단위를 잘못 읽은 것으로 보이는 값은 기본 반영 해제 — 1,000배 오류가 폼에 들어가지 않게 */
           if (f.unitSuspect && !cpState.userTouched) { cpState.excluded[row.field] = 1; }
           return row;
