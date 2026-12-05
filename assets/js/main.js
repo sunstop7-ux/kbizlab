@@ -466,7 +466,7 @@
       try { return stripStore.getItem(STRIP_KEY) === '1'; } catch (e) { return false; }
     }
 
-    /* 저서 섹션 끝의 문서상 위치 — 섹션을 지났는지 판단하는 기준선 */
+    /* 저서 섹션 끝의 문서상 위치 — 이 선에서 200px 더 내려가면 띠가 뜬다(판단은 updateStrip) */
     function measureStripLine() {
       stripLine = booksSection.getBoundingClientRect().bottom + window.scrollY;
     }
@@ -504,9 +504,10 @@
     function updateStrip() {
       if (stripDismissed()) return;
       var y = window.scrollY;
-      /* 켜지는 선과 꺼지는 선을 다르게 두어 경계에서 깜빡이지 않게 한다 */
-      if (!stripOpen && y > stripLine - 40) openStrip();
-      else if (stripOpen && y < stripLine - 140) closeStrip(false);
+      /* 켜지는 선과 꺼지는 선을 다르게 두어 경계에서 깜빡이지 않게 한다.
+         저서 섹션에 표지 줄이 생겨 시선이 먼저 가므로, 섹션 끝에서 200px 더 내려간 뒤에 띄운다. */
+      if (!stripOpen && y > stripLine + 200) openStrip();
+      else if (stripOpen && y < stripLine + 100) closeStrip(false);
     }
 
     function queueStripCheck() {

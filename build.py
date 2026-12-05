@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261205k"
+ASSET_VER = "20261205l"
 THEME = "#FAF8F3"          # PWA theme/background — 라이트 페이퍼 테마
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
@@ -1966,6 +1966,22 @@ def books_html():
         ("03", "우리 회사에 맞는 정책자금과 인증은 무엇일까?", "정책자금·인증·R&amp;D 완전정복"),
     ]
     picks_html = "".join(f'<div class="book-pick"><i>{n}</i><div><p class="book-pick__q">{q}</p><p class="book-pick__t">《{t}》</p></div></div>' for n, q, t in picks)
+    # 저서 섹션 위쪽 표지 한 줄 — 가로 240px 리사이즈본(assets/images/books/card)만 쓴다.
+    # 카드는 모두 books.html(저서 전체 보기)로 가고, 마지막 칸이 나머지 10권을 암시한다.
+    covers = [
+        ("01-ceo-corporate-management-paper", "대한민국 CEO를 위한 법인경영의 정석"),
+        ("04-family-business-succession-paper", "가업승계의 비밀"),
+        ("07-policy-fund-cert-rd-paper", "정책자금·인증·R&amp;D 완전정복"),
+    ]
+    covers_html = "".join(
+        f'<li class="books-row__item"><a class="books-row__card" href="books.html">'
+        f'<picture class="books-row__pic"><source type="image/webp" '
+        f'srcset="assets/images/books/card/{n}.webp">'
+        f'<img src="assets/images/books/card/{n}.jpg" width="300" height="424" alt="" '
+        f'loading="lazy" decoding="async"></picture>'
+        f'<span class="books-row__title">{t}</span></a></li>'
+        for n, t in covers
+    )
     return f"""<section class="section section--ivory2" id="books">
   <div class="container">
     <div class="section-head">
@@ -1975,6 +1991,13 @@ def books_html():
         <p class="lead">현장에서 만난 경영자들의 질문을 책으로 정리했습니다. 무료 실무 체크리스트 5종과 함께, 지금 고민하시는 주제부터 골라 보세요.</p>
       </div>
       <a class="link-arrow reveal" href="{BOOKS}" target="_blank" rel="noopener">저서·무료 체크리스트 바로가기 {ICONS["up-right"]}</a>
+    </div>
+    <div class="books-row reveal">
+      <div class="books-row__head">
+        <p class="books-row__label"><b>저서 13권</b><span>종이책 9종 · 전자책 11종</span></p>
+        <a class="books-row__more" href="books.html">13권 전체 보기 {ICONS["arrow"]}</a>
+      </div>
+      <ul class="books-row__list">{covers_html}<li class="books-row__item books-row__item--more"><a class="books-row__card books-row__card--more" href="books.html"><span class="books-row__plus">+10</span><span class="books-row__pluslabel">권 더 보기</span></a></li></ul>
     </div>
     <div class="books__grid">
       <figure class="books__figure reveal">

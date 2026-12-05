@@ -477,6 +477,41 @@ body.nav-open .mobile-menu{opacity:1;visibility:visible;transform:none}
 .lecture-stats div:first-child{padding-left:0;border-left:0}
 .lecture-stats b{display:block;font-family:var(--serif);font-size:clamp(20px,2.1vw,26px);font-weight:500;color:var(--navy);line-height:1.2}
 .lecture-stats span{font-size:11px;color:var(--muted);letter-spacing:.02em}
+/* 저서 섹션 표지 한 줄 — 기존 글자 목록 위에 얹는 표지 카드 (모두 books.html 로 이동) */
+.books-row{margin:-8px 0 clamp(26px,3.4vw,42px)}
+.books-row__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 14px;border-bottom:1px solid var(--rule-soft);padding-bottom:10px}
+.books-row__label{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0}
+.books-row__label b{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--navy);letter-spacing:-.01em}
+.books-row__label span{font-size:12px;color:var(--muted);letter-spacing:.01em}
+.books-row__more{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--navy);border-bottom:1px solid rgba(13,31,60,.22);padding-bottom:3px}
+.books-row__more:hover{color:var(--brass-dk);border-color:var(--brass-dk)}
+.books-row__more svg{width:12px;height:12px}
+.books-row__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin:16px 0 0;padding:0;list-style:none}
+.books-row__item{min-width:0;scroll-snap-align:start}
+.books-row__card{display:block;text-decoration:none}
+.books-row__pic{display:block;border:1px solid var(--rule);background:var(--white);overflow:hidden}
+.books-row__card img{display:block;width:100%;height:auto;transition:transform .35s var(--ease)}
+.books-row__card:hover img{transform:scale(1.015)}
+.books-row__title{display:block;margin-top:8px;font-family:var(--serif);font-size:11.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em}
+.books-row__card:hover .books-row__title{color:var(--navy)}
+.books-row__item--more{align-self:start}
+.books-row__card--more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;aspect-ratio:300/424;border:1px dashed rgba(13,31,60,.24);background:rgba(255,255,255,.45);color:var(--navy);transition:border-color .2s,background .2s}
+.books-row__plus{font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);font-weight:500;line-height:1;color:var(--brass-dk)}
+.books-row__pluslabel{font-size:11.5px;color:var(--muted)}
+.books-row__card--more:hover{border-color:var(--brass-dk);background:rgba(255,255,255,.78)}
+@media (max-width:860px){
+  .books-row__list{grid-template-columns:repeat(3,minmax(0,1fr))}   /* 768px 급 — 표지 3장 */
+  .books-row__item--more{display:none}
+}
+@media (max-width:760px){
+  .books-row{margin-bottom:26px}
+  .books-row__label span{display:none}
+  .books-row__list{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 0 4px;scrollbar-width:none}
+  .books-row__list::-webkit-scrollbar{display:none}
+  .books-row__item{flex:0 0 62%}
+  .books-row__item--more{display:block;align-self:stretch}
+  .books-row__item--more .books-row__card--more{aspect-ratio:auto;height:100%}
+}
 .gallery-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:clamp(44px,5vw,68px);margin-bottom:22px;padding-top:20px;border-top:1px solid var(--rule)}
 .gallery-head h3{font-family:var(--serif);font-size:clamp(20px,2.1vw,26px);font-weight:600;color:var(--navy);letter-spacing:-.03em}
 .gallery-head p{font-size:12.5px;color:var(--muted);margin-top:6px}
