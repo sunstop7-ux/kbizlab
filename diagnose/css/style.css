@@ -440,6 +440,22 @@ table.compare tr.hl td { background: var(--gold-bg); }
   .card-body { padding: 0 18px 18px; }
   .tab { font-size: 13.5px; }
 }
+/* 입력 탭 2×2 — 모바일에서 4번째 탭(크레탑360)이 오른쪽에서 잘리지 않도록.
+   4탭이 모두 한눈에 보이게 하고, 가로 스크롤을 없앤다. 결과 화면 탭(.result-tabs)은 그대로. */
+@media (max-width: 760px) {
+  #screen-input .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    overflow: visible;
+  }
+  #screen-input .tab {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 6px;
+    white-space: normal;
+  }
+}
 @media (max-width: 400px) {
   .topbar { padding: 9px 12px; }
   .brand-name em { display: none; }

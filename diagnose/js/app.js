@@ -111,7 +111,10 @@
   function bindTabs() {
     $$('#screen-input .tab').forEach(function (t) {
       t.addEventListener('click', function () {
-        $$('#screen-input .tab').forEach(function (x) { x.classList.toggle('is-on', x === t); });
+        $$('#screen-input .tab').forEach(function (x) {
+          x.classList.toggle('is-on', x === t);
+          x.setAttribute('aria-selected', x === t ? 'true' : 'false');
+        });
         $$('#screen-input .pane').forEach(function (p) { p.classList.toggle('is-on', p.dataset.pane === t.dataset.tab); });
       });
     });
