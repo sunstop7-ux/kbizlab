@@ -1288,6 +1288,8 @@
         onProgress: function (p) {
           if (p.stage === 'ocr-prep') {
             cpProg(0.02, '글자인식(OCR) 준비 중… 엔진·언어데이터 내려받는 중');
+          } else if (p.stage === 'ocr-retry') {
+            cpProg(0.4, '단위 표기 재확인 중… 4배로 다시 읽습니다');
           } else if (p.stage === 'text') {
             cpProg(p.pct, '텍스트 읽는 중… p.' + p.page + '/' + p.pages + ' (' + Math.round(p.pct * 100) + '%)');
           } else {

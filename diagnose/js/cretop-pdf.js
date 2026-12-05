@@ -288,7 +288,7 @@
     return canvas;
   }
 
-  function makeWorker(logger) {
+  function makeWorker(logger, psm) {
     var A = (root.KBCretop && root.KBCretop.tessAssets) ? root.KBCretop.tessAssets() : null;
     var base = A || { script: 'js/vendor/tesseract/tesseract.min.js', worker: 'js/vendor/tesseract/worker.min.js', core: 'js/vendor/tesseract/', lang: 'js/vendor/tessdata' };
     return loadScriptOnce(base.script, 'Tesseract').then(function () {
@@ -301,7 +301,7 @@
         errorHandler: function (e) { try { console.warn('[cretop-ocr]', e); } catch (x) { } }
       });
     }).then(function (w) {
-      return w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' })
+      return w.setParameters({ tessedit_pageseg_mode: String(psm || '6'), preserve_interword_spaces: '1' })
         .catch(function () { return null; }).then(function () { return w; });
     });
   }
@@ -375,13 +375,14 @@
   }
 
   /* 쪽 렌더 → 이진화 → OCR. 쪽마다 canvas를 즉시 버린다. */
-  function ocrDocument(pdf, count, ctx, onPageText, onPercent) {
+  function ocrDocument(pdf, count, ctx, onPageText, onPercent, opt) {
     var worker = null, chain = Promise.resolve(), texts = [], seconds = [], curPage = 0;
+    var scale = (opt && opt.scale) || OCR_SCALE;
     return makeWorker(function (m) {
       if (worker && onPercent && m && m.status === 'recognizing text') {
         onPercent(Math.max(0, Math.min(1, m.progress || 0)), curPage);
       }
-    }).then(function (w) {
+    }, opt && opt.psm).then(function (w) {
       worker = w;
       for (var p = 1; p <= count; p++) {
         (function (no) {
@@ -390,7 +391,7 @@
             curPage = no;
             if (ctx.onStage) ctx.onStage('ocr-page', no, count);
             return pdf.getPage(no).then(function (page) {
-              var vp = page.getViewport({ scale: OCR_SCALE });
+              var vp = page.getViewport({ scale: scale });
               var cv = document.createElement('canvas');
               cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
               var g = cv.getContext('2d', { willReadFrequently: true });
@@ -525,43 +526,82 @@
       /* ── OCR 경로 ── */
       onMode('ocr');
       onProgress({ stage: 'ocr-prep', page: 1, pages: ocrPages.length, pct: 0 });
-      var ocrAcc = '', ocrSeen = {}, ocrParsed = null;
-      return ocrDocument(r.pdf, ocrPages.length, {
-        onStage: function (st, no) {
-          onProgress({ stage: 'ocr', page: no, pages: ocrPages.length, pct: (no - 1) / ocrPages.length, sub: 0 });
-        }
-      }, function (no, txt) {
-        var pageNo = ocrPages[no - 1];
-        ocrAcc += (ocrAcc ? '\n' : '') + txt;
-        var parsed = null;
-        try { parsed = KBP.parse(ocrAcc); } catch (e) { parsed = null; }
-        if (parsed) {
-          ocrParsed = parsed;
-          var fields = collectFields(parsed).map(function (f) {
-            if (!ocrSeen[f.field]) { ocrSeen[f.field] = 1; f.isNew = true; }
-            f.page = pageNo; f.method = 'ocr';
-            return f;
+      var ocrSeen = {};
+
+      /* 한 번의 OCR 읽기 — 쪽별 결과를 읽는 대로 onFields로 올린다. */
+      function ocrPass(pages, opt, emit) {
+        var acc2 = '', parsed2 = null;
+        return ocrDocument(r.pdf, pages.length, {
+          onStage: function (st, no) {
+            onProgress({ stage: 'ocr', page: no, pages: pages.length, pct: (no - 1) / pages.length, sub: 0 });
+          }
+        }, function (no, txt) {
+          var pageNo = pages[no - 1];
+          acc2 += (acc2 ? '\n' : '') + txt;
+          var parsed = null;
+          try { parsed = KBP.parse(acc2); } catch (e) { parsed = null; }
+          if (parsed) {
+            parsed2 = parsed;
+            if (emit) {
+              var fields = collectFields(parsed).map(function (f) {
+                if (!ocrSeen[f.field]) { ocrSeen[f.field] = 1; f.isNew = true; }
+                f.page = pageNo; f.method = 'ocr';
+                return f;
+              });
+              try { onFields(fields.slice().sort(function (a, b) { return idxOf(a.field) - idxOf(b.field); }), []); } catch (e) { }
+            }
+          }
+          onProgress({ stage: 'ocr', page: no, pages: pages.length, pct: no / pages.length, sub: 1 });
+        }, function (frac, pageNo) {
+          onProgress({
+            stage: 'ocr', page: pageNo || 1, pages: pages.length,
+            pct: ((pageNo || 1) - 1 + frac) / pages.length, sub: frac
           });
-          try { onFields(fields.slice().sort(function (a, b) { return idxOf(a.field) - idxOf(b.field); }), []); } catch (e) { }
-        }
-        onProgress({ stage: 'ocr', page: no, pages: ocrPages.length, pct: no / ocrPages.length, sub: 1 });
-      }, function (frac, pageNo) {
-        onProgress({
-          stage: 'ocr', page: pageNo || 1, pages: ocrPages.length,
-          pct: ((pageNo || 1) - 1 + frac) / ocrPages.length, sub: frac
+        }, opt).then(function () {
+          return { parsed: parsed2, fields: collectFields(parsed2), acc: acc2 };
         });
-      }).then(function () {
-        var ocrFields = collectFields(ocrParsed || lastParsed);
+      }
+
+      function score(fields, reasons) {
+        return coreCount(fields) * 20 + (fields || []).length * 2 - (reasons || []).length * 10;
+      }
+
+      return ocrPass(ocrPages, null, true).then(function (first) {
+        var reasons1 = sanity(first.fields.slice(), { ocr: true });
+        /* 단위·자릿수가 의심되면(예: 재무상태표 '단위: 천원' 줄을 못 읽음) 한 번 더,
+           더 크게(4배) 다른 조판 모드로 읽어 보고 값 점검을 통과하는 쪽을 쓴다. */
+        var suspect = reasons1.some(function (r) { return /단위|자릿수|10조|100배/.test(r); });
+        if (!suspect) return { read: first, reasons: reasons1, rechecked: false };
+        onProgress({ stage: 'ocr-retry', page: 1, pages: Math.min(ocrPages.length, 3), pct: 0 });
+        return ocrPass(ocrPages.slice(0, 3), { scale: 4.0, psm: '4' }, false).then(function (second) {
+          var reasons2 = sanity(second.fields.slice(), { ocr: true });
+          if (score(second.fields, reasons2) > score(first.fields, reasons1)) {
+            try {
+              onFields(second.fields.map(function (f) {
+                f.page = ocrPages[0]; f.method = 'ocr'; return f;
+              }).sort(function (a, b) { return idxOf(a.field) - idxOf(b.field); }), []);
+            } catch (e) { }
+            return { read: second, reasons: reasons2, rechecked: true };
+          }
+          return { read: first, reasons: reasons1, rechecked: false, bothFailed: reasons2.length > 0 };
+        });
+      }).then(function (pick) {
+        var ocrFields = pick.read.fields;
         /* OCR이 텍스트 레이어보다 적게 읽었으면 텍스트 결과를 남긴다(오탐 방지) */
         var useOcr = coreCount(ocrFields) >= coreCount(textFields);
         var fields = useOcr ? ocrFields : textFields.map(function (f) {
           f.method = 'text'; return f;
         });
-        var reasons = sanity(fields, { ocr: useOcr });
+        var reasons = useOcr ? pick.reasons.slice() : sanity(fields, { ocr: false });
+        var extra = [];
+        if (pick.rechecked) extra.push('단위 표기를 다시 읽어 확인했습니다(2차 인식).');
+        if (pick.bothFailed) extra.push('두 번 읽어도 단위(천원·백만원)가 확인되지 않았습니다 — 원본과 대조해 주세요.');
         return {
-          mode: 'ocr', pages: r.numPages, readPages: r.readPages, fields: fields, reasons: reasons,
-          parsed: ocrParsed || lastParsed, ocrPages: ocrPages.length, usedText: !useOcr,
-          text: (useOcr ? ocrAcc : acc).slice(0, 4000),
+          mode: 'ocr', pages: r.numPages, readPages: r.readPages, fields: fields,
+          reasons: reasons.concat(extra),
+          parsed: pick.read.parsed || lastParsed, ocrPages: ocrPages.length, usedText: !useOcr,
+          rechecked: !!pick.rechecked,
+          text: (useOcr ? pick.read.acc : acc).slice(0, 4000),
           seconds: (Date.now() - started) / 1000
         };
       });
