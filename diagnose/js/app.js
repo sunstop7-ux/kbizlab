@@ -1227,21 +1227,20 @@
   function cpApply() {
     var picked = cpState.rows.filter(function (r) { return !cpState.excluded[r.field]; });
     if (!picked.length) { alert('반영할 항목을 하나 이상 체크해 주세요.'); return; }
-    var fields = picked.map(function (r) {
-      /* 확인 표(renderConfirmTable)는 숫자를 금액(원)으로 그린다. 주식수·지분율·인원은
-         단위를 붙인 문자열로 넘겨 '20만원'·'58원'처럼 잘못 보이지 않게 한다. */
+    function srcOf(r) { return '크레탑360 PDF p.' + (r.page || '—') + ' · ' + (r.method === 'ocr' ? 'OCR' : '텍스트'); }
+    /* 폼에는 숫자 그대로 넣고(setFields), 확인 표에는 단위를 붙여 보여 준다.
+       (확인 표는 숫자를 금액 '원'으로 그리므로 '20만원'·'58원'처럼 잘못 보이지 않게) */
+    var apply = picked.map(function (r) {
+      return { field: r.field, label: r.label, value: r.value, source: srcOf(r), confidence: r.needsCheck ? 'low' : 'high' };
+    });
+    var touched = setFields(apply);
+    state.extracted = picked.map(function (r) {
       var v = r.value;
       if (r.kind === 'int' && r.field === 'shares') v = Number(v).toLocaleString('ko-KR') + '주';
       else if (r.kind === 'int' && r.field === 'employees') v = Number(v).toLocaleString('ko-KR') + '명';
       else if (r.kind === 'pct') v = v + '%';
-      return {
-        field: r.field, label: r.label, value: v,
-        source: '크레탑360 PDF p.' + (r.page || '—') + ' · ' + (r.method === 'ocr' ? 'OCR' : '텍스트'),
-        confidence: r.needsCheck ? 'low' : 'high'
-      };
+      return { field: r.field, label: r.label, value: v, source: srcOf(r), confidence: r.needsCheck ? 'low' : 'high' };
     });
-    var touched = setFields(fields);
-    state.extracted = fields.slice();
     state.profitManual = false;
     renderConfirmTable();
     moveForm('formSlotConfirm');
