@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /diagnose/
 
 Sitemap: https://kbizlab.co.kr/sitemap.xml
