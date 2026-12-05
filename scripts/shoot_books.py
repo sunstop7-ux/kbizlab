@@ -19,7 +19,16 @@ async def main():
             pg.on("console", lambda m: msgs.append((m.type, m.text)) if m.type == "error" else None)
             pg.on("pageerror", lambda e: msgs.append(("pageerror", str(e))))
             pg.on("requestfailed", lambda r: msgs.append(("requestfailed", r.url + " " + str(r.failure))))
-            resp = await pg.goto(BASE + "/books.html", wait_until="networkidle")
+            import time
+            url = BASE + "/books.html?shot=" + str(int(time.time()))
+            resp = None
+            for attempt in range(3):
+                try:
+                    resp = await pg.goto(url, wait_until="load", timeout=45000)
+                    break
+                except Exception as e:
+                    print("goto retry", attempt, str(e)[:70])
+                    await pg.wait_for_timeout(2500)
             await pg.wait_for_timeout(500)
             # scroll through to trigger lazy loading
             height = await pg.evaluate("() => document.body.scrollHeight")

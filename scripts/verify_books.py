@@ -14,7 +14,17 @@ async def main():
         pg = await ctx.new_page()
         pg.on("console", lambda m: report["console"].append((m.type, m.text)) if m.type == "error" else None)
         pg.on("pageerror", lambda e: report["console"].append(("pageerror", str(e))))
-        resp = await pg.goto(BASE + "/books.html", wait_until="networkidle")
+        import time
+        url = BASE + "/books.html?verify=" + str(int(time.time()))
+        for attempt in range(3):
+            try:
+                resp = await pg.goto(url, wait_until="load", timeout=45000)
+                break
+            except Exception as e:
+                print("goto retry", attempt, str(e)[:80])
+                await pg.wait_for_timeout(2500)
+        else:
+            raise SystemExit("goto failed")
         report["status"] = resp.status if resp else None
         await pg.wait_for_timeout(600)
 
