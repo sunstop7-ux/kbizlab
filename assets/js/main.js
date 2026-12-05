@@ -441,6 +441,95 @@
     }
   }
 
+  /* ---------- 저서 표지 하단 띠 (홈 전용) ----------
+     저서 섹션(#books)을 지나 아래로 스크롤하면 나타나고, 섹션 위로 돌아가면 사라진다.
+     닫으면 sessionStorage 에만 기억한다 — 같은 탭(세션)에서는 다시 뜨지 않고 새 탭에서는 다시 뜬다. */
+  var booksStrip = document.getElementById('books-strip');
+  var booksSection = document.getElementById('books');
+  if (booksStrip && booksSection) {
+    var STRIP_KEY = 'kbz.booksStrip.dismissed';
+    var stripOpen = false;
+    var stripLine = 0;
+    var stripTimer = null;
+    var stripTick = false;
+
+    var stripStore = (function () {
+      try {
+        var s = window.sessionStorage;
+        s.setItem('kbz.s.t', '1'); s.removeItem('kbz.s.t');
+        return s;
+      } catch (e) { return null; }
+    })();
+
+    function stripDismissed() {
+      if (!stripStore) return false;
+      try { return stripStore.getItem(STRIP_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    /* 저서 섹션 끝의 문서상 위치 — 섹션을 지났는지 판단하는 기준선 */
+    function measureStripLine() {
+      stripLine = booksSection.getBoundingClientRect().bottom + window.scrollY;
+    }
+
+    function syncStripSpace() {
+      var h = (stripOpen && !booksStrip.hidden) ? booksStrip.offsetHeight : 0;
+      document.documentElement.style.setProperty('--books-strip-h', h + 'px');
+      document.body.classList.toggle('books-strip-open', h > 0);
+    }
+
+    function openStrip() {
+      if (stripOpen || stripDismissed()) return;
+      stripOpen = true;
+      clearTimeout(stripTimer);
+      booksStrip.hidden = false;
+      void booksStrip.offsetHeight; /* display:none → block 을 반영한 뒤 클래스를 붙여야 전환이 보인다 */
+      booksStrip.classList.add('is-open');
+      syncStripSpace();
+    }
+
+    function closeStrip(remember) {
+      if (!stripOpen) return;
+      stripOpen = false;
+      if (remember && stripStore) {
+        try { stripStore.setItem(STRIP_KEY, '1'); } catch (e) { }
+      }
+      booksStrip.classList.remove('is-open');
+      syncStripSpace();
+      clearTimeout(stripTimer);
+      stripTimer = setTimeout(function () {
+        if (!stripOpen) booksStrip.hidden = true;
+      }, 220);
+    }
+
+    function updateStrip() {
+      if (stripDismissed()) return;
+      var y = window.scrollY;
+      /* 켜지는 선과 꺼지는 선을 다르게 두어 경계에서 깜빡이지 않게 한다 */
+      if (!stripOpen && y > stripLine - 40) openStrip();
+      else if (stripOpen && y < stripLine - 140) closeStrip(false);
+    }
+
+    function queueStripCheck() {
+      if (stripTick) return;
+      stripTick = true;
+      requestAnimationFrame(function () { stripTick = false; updateStrip(); });
+    }
+
+    booksStrip.querySelectorAll('[data-books-strip-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () { closeStrip(true); });
+    });
+    window.addEventListener('scroll', queueStripCheck, { passive: true });
+    window.addEventListener('resize', function () {
+      measureStripLine();
+      syncStripSpace();
+      queueStripCheck();
+    });
+    window.addEventListener('load', function () { measureStripLine(); updateStrip(); });
+
+    measureStripLine();
+    updateStrip();
+  }
+
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {

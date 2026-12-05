@@ -20,7 +20,7 @@ KEYWORDS = ", ".join([
     "법인컨설턴트", "법인영업전문가", "가업승계전문가", "상속증여컨설팅전문가", "창업코치", "책쓰기강사",
     "서초 법인경영 컨설팅", "기업경영컨설턴트",
 ])
-ASSET_VER = "20261205i"
+ASSET_VER = "20261205j"
 THEME = "#FAF8F3"          # PWA theme/background — 라이트 페이퍼 테마
 VIDEO_VER = "20261203b"   # SUITE 쇼츠 재렌더(성우 교체) 캐시 버스트
 TEL = "010-8353-6477"
@@ -1930,6 +1930,35 @@ def ceo_html():
 </section>"""
 
 
+def books_strip_html():
+    """홈 첫 화면 아래쪽 고정 띠 — 저서 섹션(#books)을 지나면 나타난다.
+
+    나타나는 시점·닫기 기억은 assets/js/main.js 의 '저서 표지 하단 띠' 블록이 맡고,
+    모양은 style.css 의 .books-strip 이 맡는다. 홈(index.html)에만 넣는다.
+    표지 썸네일은 가로 88px 리사이즈본(assets/images/books/mini)만 쓴다.
+    """
+    covers = [
+        "01-ceo-corporate-management-paper",
+        "04-family-business-succession-paper",
+        "07-policy-fund-cert-rd-paper",
+    ]
+    figs = "".join(
+        f'<picture class="books-strip__cover"><source type="image/webp" '
+        f'srcset="assets/images/books/mini/{n}.webp">'
+        f'<img src="assets/images/books/mini/{n}.jpg" width="88" height="124" alt="" '
+        f'loading="lazy" decoding="async"></picture>'
+        for n in covers
+    )
+    return f"""<aside class="books-strip" id="books-strip" role="complementary" aria-label="저서 안내" hidden>
+  <div class="books-strip__inner">
+    <span class="books-strip__covers" aria-hidden="true">{figs}</span>
+    <p class="books-strip__text"><b>저서 13권</b><span class="books-strip__meta"><span class="books-strip__dash"> — </span>종이책 9<span class="books-strip__unit">종</span> · 전자책 11<span class="books-strip__unit">종</span></span></p>
+    <a class="books-strip__cta" href="books.html"><span>표지 보기</span> <span aria-hidden="true">→</span></a>
+    <button class="books-strip__close" type="button" data-books-strip-close aria-label="닫기">{ICONS["close"]}</button>
+  </div>
+</aside>"""
+
+
 def books_html():
     picks = [
         ("01", "법인을 운영하면서 무엇을 점검해야 할까?", "대한민국 CEO를 위한 법인경영의 정석"),
@@ -2210,6 +2239,7 @@ def build_index():
 {modal_html()}
 {lightbox_html()}
 {lecture_popup_html()}
+{books_strip_html()}
 {footer_html()}"""
     title = "KbizLab(케이비즈랩) 강민수 기업성장연구소 | 서초 법인경영·가업승계 컨설팅"
     desc = "케이비즈랩(KbizLab) 강민수 기업성장연구소가 서울 서초에서 중소기업 대표의 법인경영·지배구조·가업승계를 함께 설계합니다. 22년 현장 컨설팅, 3,000여 개 기업 방문, 저서 13권. 첫 상담 무료."

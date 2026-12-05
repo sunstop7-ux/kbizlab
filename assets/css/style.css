@@ -1248,3 +1248,84 @@ body.lecture-pop-open .pwa-card{opacity:0;visibility:hidden;pointer-events:none;
 .section--books .section-head{padding-top:clamp(12px,1.5vw,18px);margin-bottom:clamp(14px,1.8vw,22px)}
 .section--books .lead{margin-top:12px}
 .page-hero--books .books-kpi__item{padding-top:clamp(14px,1.7vw,22px);padding-bottom:clamp(14px,1.7vw,22px)}
+
+/* ---------- 저서 표지 하단 고정 띠 (홈 전용) ----------
+   저서 섹션을 지나면 아래에서 200ms 동안 올라온다. 열고 닫는 판단은 main.js.
+   아이보리 바탕 + 네이비 글자 + 골드 포인트 버튼. 다크 띠 아님. */
+.books-strip{
+  position:fixed;left:0;right:0;bottom:0;z-index:92;
+  background:rgba(250,248,243,.975);color:var(--navy);
+  border-top:1px solid rgba(13,31,60,.14);
+  box-shadow:0 -16px 38px -24px rgba(8,20,38,.5);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  -webkit-backdrop-filter:saturate(120%) blur(10px);
+  backdrop-filter:saturate(120%) blur(10px);
+  opacity:0;transform:translateY(100%);
+  transition:opacity .2s var(--ease),transform .2s var(--ease);
+}
+.books-strip[hidden]{display:none}
+.books-strip.is-open{opacity:1;transform:none}
+.books-strip__inner{
+  max-width:var(--container);margin:0 auto;
+  padding:12px clamp(14px,4.2vw,48px);
+  display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);
+}
+.books-strip__covers{display:flex;align-items:center;flex:0 0 auto}
+.books-strip__cover{
+  display:block;width:44px;flex:0 0 44px;overflow:hidden;
+  border:1px solid rgba(13,31,60,.16);border-radius:1px;background:var(--sand);
+  box-shadow:0 10px 20px -14px rgba(8,20,38,.75);
+}
+.books-strip__cover+.books-strip__cover{margin-left:-15px}
+.books-strip__cover img{display:block;width:100%;height:auto}
+.books-strip__text{
+  display:flex;align-items:baseline;gap:0;min-width:0;
+  font-size:14px;line-height:1.4;letter-spacing:-.01em;
+}
+.books-strip__text b{
+  font-weight:600;font-size:15px;letter-spacing:-.025em;white-space:nowrap;color:var(--navy);
+}
+.books-strip__meta{color:var(--ink-2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.books-strip__cta{
+  display:inline-flex;align-items:center;gap:7px;margin-left:auto;flex:0 0 auto;
+  padding:11px 18px;border-radius:2px;border:1px solid var(--brass);
+  background:var(--brass);color:#0B1B33;
+  font-size:13px;font-weight:700;letter-spacing:.01em;line-height:1;white-space:nowrap;
+  transition:background .2s,border-color .2s;
+}
+.books-strip__cta:hover{background:var(--brass-lt);border-color:var(--brass-lt)}
+.books-strip__close{
+  display:grid;place-items:center;flex:0 0 auto;
+  width:32px;height:32px;border-radius:2px;border:1px solid transparent;
+  color:var(--muted);transition:color .2s,border-color .2s,background .2s;
+}
+.books-strip__close:hover{color:var(--navy);border-color:rgba(13,31,60,.2);background:rgba(13,31,60,.04)}
+.books-strip__close svg{width:13px;height:13px}
+/* 띠가 떠 있는 동안 본문이 가려지지 않게 — 띠 높이는 main.js 가 --books-strip-h 로 넘긴다 */
+body.books-strip-open{padding-bottom:var(--books-strip-h,0px)}
+/* 같은 아래쪽 자리를 쓰는 특강 팝업·앱 설치 안내는 띠 위로 올린다 */
+body.books-strip-open .lecture-pop{
+  bottom:calc(var(--books-strip-h,0px) + 16px);
+  max-height:calc(100vh - var(--books-strip-h,0px) - 32px);
+}
+body.books-strip-open .pwa-card{bottom:calc(var(--books-strip-h,0px) + 16px)}
+@media (max-width:760px){
+  .books-strip__inner{padding:10px 14px;gap:10px}
+  .books-strip__cover{width:40px;flex:0 0 40px}
+  .books-strip__cover+.books-strip__cover{margin-left:-12px}
+  .books-strip__cover:nth-child(3){display:none}      /* 모바일은 표지 2장 */
+  .books-strip__text{display:block;font-size:12px;line-height:1.32}
+  .books-strip__text b{display:block;font-size:14px;line-height:1.35}
+  .books-strip__meta{display:block;font-size:11.5px;letter-spacing:0}
+  .books-strip__dash,.books-strip__unit{display:none}
+  .books-strip__cta{padding:10px 13px;font-size:12.5px;gap:5px}
+  .books-strip__close{width:28px;height:28px}
+}
+@media (max-width:339px){
+  .books-strip__meta{display:none}                     /* 아주 좁은 화면은 표지+한 줄 문구만 */
+}
+/* 모바일 메뉴(전체 화면)가 열려 있는 동안은 띠를 보이지 않게 한다 */
+body.nav-open .books-strip{opacity:0;visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .books-strip{transition:none}
+}
