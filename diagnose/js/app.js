@@ -1143,7 +1143,7 @@
      · 읽는 대로 표 한 줄씩 채우고, '폼에 반영'을 눌러야 값이 들어간다(자동 덮어쓰기 금지)
      · OCR로 읽은 값은 상태 '확인 필요'로 올리고, 틀릴 수 있다고 표시한다 */
   var CP = window.KB_CRETOP_PDF;
-  var cpState = { rows: [], excluded: {}, busy: false, mode: '', done: false, isEmpty: false, startedAt: 0 };
+  var cpState = { rows: [], excluded: {}, busy: false, mode: '', done: false, isEmpty: false, startedAt: 0, rawText: '' };
 
   function cpMoney(v) { return won(v); }
 
@@ -1200,6 +1200,9 @@
     html += '<div class="actions"><button class="btn primary" id="btnCretopApply"' + (cpState.busy ? ' disabled' : '') + '>폼에 반영하고 확인하기 →</button>' +
       '<button class="btn ghost" id="btnCretopReset">지우기</button></div>';
     html += '<p class="hint">체크한 항목만 폼에 들어갑니다. 빈칸은 덮어쓰지 않습니다. OCR·확인 필요 값은 통합진단 전에 원본과 대조해 주세요.</p>';
+    if (cpState.rawText) {
+      html += '<details class="cp-raw"><summary>읽은 글자 보기(원문)</summary><pre>' + esc(cpState.rawText.slice(0, 3000)) + '</pre></details>';
+    }
     out.innerHTML = html;
     out.querySelectorAll('[data-apply-row]').forEach(function (cb) {
       cb.addEventListener('change', function () {
@@ -1214,7 +1217,7 @@
   }
 
   function cpReset() {
-    cpState = { rows: [], excluded: {}, busy: false, mode: '', done: false, isEmpty: false, startedAt: 0 };
+    cpState = { rows: [], excluded: {}, busy: false, mode: '', done: false, isEmpty: false, startedAt: 0, rawText: '' };
     var out = $('#outCretopPdf'); if (out) out.innerHTML = '';
     var note = $('#modeCretop'); if (note) { note.classList.add('hidden'); note.innerHTML = ''; }
     var prog = $('#progCretop'); if (prog) prog.classList.add('hidden');
@@ -1318,6 +1321,7 @@
       }).then(function (res) {
         cpState.busy = false; cpState.done = true;
         cpState.mode = res.mode;
+        cpState.rawText = res.text || '';
         cpState.rows = (res.fields || []).map(function (f) {
           var row = null;
           cpState.rows.forEach(function (r) { if (r.field === f.field) row = r; });
